@@ -1285,6 +1285,113 @@ body[data-season="stars"] { background-color: #e6dcc8; }
 .stage { overflow-x: hidden; }
 .orb-wrap { overflow: hidden; }
 
+/* ── v8.2 节日限定卡面特效 ── */
+.fx-snow .holo {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M10 3v14M3 10h14M5 5l10 10M15 5L5 15'/%3E%3Cpath d='M27 21v9M22.5 25.5h9M24 22.5l6 6M30 22.5l-6 6' stroke='%23dff1ff'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, rgba(180, 220, 255, .55), rgba(255, 255, 255, .3), rgba(160, 200, 255, .5));
+  background-size: 36px 36px, 300% 300%;
+  background-position: calc(var(--mx) * .3px) calc(var(--my) * .5px), calc(var(--mx) * 1%) calc(var(--my) * 1%);
+  mix-blend-mode: screen; opacity: .55;
+}
+.fx-firework .holo {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255, 210, 90, .8) 0 2px, transparent 3px),
+    repeating-conic-gradient(from 0deg at 25% 30%, rgba(255, 140, 90, .55) 0 4deg, transparent 4deg 18deg),
+    repeating-conic-gradient(from 10deg at 75% 62%, rgba(150, 200, 255, .55) 0 4deg, transparent 4deg 20deg),
+    linear-gradient(140deg, rgba(255, 120, 150, .3), rgba(120, 160, 255, .3));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 300% 300%;
+  background-position: 0 0, calc(var(--mx) * .2px) 0, calc(var(--my) * -.2px) 0, calc(var(--mx) * 1%) calc(var(--my) * 1%);
+  -webkit-mask-image: radial-gradient(circle at 25% 30%, #000 0 30%, transparent 46%), radial-gradient(circle at 75% 62%, #000 0 28%, transparent 44%);
+  mask-image: radial-gradient(circle at 25% 30%, #000 0 30%, transparent 46%), radial-gradient(circle at 75% 62%, #000 0 28%, transparent 44%);
+  mix-blend-mode: color-dodge; opacity: .7;
+}
+.fx-pumpkin .holo {
+  background:
+    radial-gradient(circle, #ffb347 0 1.4px, transparent 2px), radial-gradient(circle, #b98cff 0 1.2px, transparent 1.8px),
+    linear-gradient(135deg, rgba(255, 150, 60, .45), rgba(140, 80, 200, .45), rgba(255, 150, 60, .45));
+  background-size: 13px 13px, 9px 9px, 300% 300%;
+  background-position: calc(var(--mx) * .3px) calc(var(--my) * .3px), calc(var(--my) * -.25px) calc(var(--mx) * .2px), calc(var(--mx) * 1%) calc(var(--my) * 1%);
+  mix-blend-mode: color-dodge; opacity: .55;
+}
+.card.inview.fx-snow:not(.tilt):not(.live) .holo, .card.inview.fx-firework:not(.tilt):not(.live) .holo, .card.inview.fx-pumpkin:not(.tilt):not(.live) .holo { animation: fxIdle 8s ease-in-out infinite alternate; }
+
+/* ── v8.2 衣橱 / 节日 ── */
+.wd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.wd-tile { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 10px; background: #fffaf0; border: 2px solid var(--line); text-align: center; }
+.wd-tile.locked .wd-av { filter: grayscale(1) brightness(.75); opacity: .55; }
+.wd-av { width: 100%; aspect-ratio: 200 / 220; border-radius: 8px; overflow: hidden; }
+.wd-av svg { width: 100%; height: 100%; display: block; }
+.fest-panel { border-top: 6px solid var(--fc, var(--pink)); }
+.fest-task { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.fest-task b { flex: 1; }
+.fest-task.got { opacity: .6; }
+
+/* ── v8.2 演唱会 / 世界巡演 ── */
+.cc-list { display: grid; gap: 6px; margin: 10px 0; }
+.cc-item { display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 10px; background: #fffaf0; border: 1.5px solid var(--line); }
+.cc-item.t-vcr { background: #e9f3ff; border-style: dashed; }
+.cc-item.t-encore { background: #fff3c4; justify-content: center; }
+.cc-item.t-solo { background: #fff7e0; }
+.cc-no { width: 22px; flex: none; text-align: center; font-weight: 900; color: var(--muted); }
+.cc-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.cc-main b { font-family: var(--hand); font-size: 16px; }
+.cc-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cc-ctl select { flex: 1 1 110px; min-width: 0; padding: 4px 6px; font-size: 13px; }
+.cc-ops { display: flex; gap: 4px; flex: none; }
+.cc-curvebox { background: #fffaf0; border-radius: 10px; padding: 4px; margin: 8px 0; }
+.cc-curve { width: 100%; height: auto; display: block; }
+.wt-mapbox { padding: 8px; }
+.wt-map { width: 100%; height: auto; display: block; border-radius: 8px; }
+.wt-city { cursor: not-allowed; }
+.wt-city.open { cursor: pointer; }
+.wt-city.open:hover circle:first-child { r: 6; }
+.wt-pulse { animation: wtp 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes wtp { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ── v8.2 练习室 ── */
+.rh-stage { display: grid; justify-items: center; gap: 10px; }
+.rh-canvas { width: min(360px, 100%); height: auto; aspect-ratio: 360 / 520; border-radius: 12px; touch-action: none; box-shadow: 0 6px 18px rgba(30, 10, 40, .35); }
+.rh-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(360px, 100%); }
+.rh-pad { height: 64px; border-radius: 14px; border: 3px solid var(--pc); background: #fff; color: var(--pc); font: 900 20px/1 sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.rh-pad:active { background: var(--pc); color: #fff; }
+
+/* ── v8.2 运动会 ── */
+.is-medals { display: flex; flex-wrap: wrap; gap: 8px; }
+.is-medals span { background: #fff7e6; border: 1.5px dashed #e0c79a; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+.is-area { display: grid; justify-items: center; gap: 12px; margin-top: 12px; }
+.is-big { font: 900 22px/1.2 "PingFang SC", sans-serif; }
+.is-tap { min-width: 180px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.is-track { width: 100%; height: 22px; border-radius: 99px; background: #f1e4cc; border: 2px solid var(--ink); overflow: hidden; }
+.is-track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7cc96b, #3fb6a8); transition: width .08s; }
+.is-canvas { width: min(300px, 90vw); height: auto; aspect-ratio: 1; border-radius: 50%; background: #cfe7f5; }
+.is-arrow { width: 96px; height: 96px; border-radius: 20px; display: grid; place-items: center; font: 900 54px/1 sans-serif; background: #fffaf0; border: 3px solid var(--line); transition: .15s; }
+.is-arrow.on { background: #ffd3df; border-color: var(--pink); transform: scale(1.06); }
+.is-arrow.ok { background: #d7efa8; border-color: #4a8a2a; }
+.is-arrow.bad { background: #ffc9c9; border-color: #b8344f; }
+.is-pad { display: grid; grid-template-columns: repeat(4, 64px); gap: 8px; }
+.is-key { height: 56px; font-size: 26px; touch-action: manipulation; }
+.is-rope { position: relative; width: 100%; height: 14px; background: repeating-linear-gradient(45deg, #c9a06a 0 8px, #b08850 8px 16px); border-radius: 7px; }
+.is-rope::before { content: ""; position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 2px dashed #b8344f; }
+.is-rope b { position: absolute; top: -9px; width: 12px; height: 32px; margin-left: -6px; background: #ef6f93; border-radius: 4px; transition: left .08s; }
+.is-meter { position: relative; width: 100%; height: 22px; border-radius: 99px; background: #f1e4cc; border: 2px solid var(--ink); }
+.is-zone { position: absolute; left: 38%; width: 24%; top: 0; bottom: 0; background: #b9e6a3; }
+.is-meter i { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; background: var(--ink); border-radius: 2px; }
+
+/* ── v8.2 四格照相馆 / 好友互访 ── */
+.bt-out { display: grid; justify-items: center; gap: 10px; }
+.bt-img { width: min(320px, 90%); height: auto; box-shadow: 0 8px 20px rgba(60, 30, 20, .3); border-radius: 4px; }
+.vs-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border-top: 6px solid var(--vc); }
+.vs-info { flex: 1 1 200px; display: grid; gap: 4px; }
+.vs-info h2 { margin: 0; font-family: var(--hand); }
+.vs-team { display: flex; flex-wrap: wrap; gap: 10px; }
+.vs-mem { display: grid; justify-items: center; gap: 2px; width: 66px; text-align: center; font-size: 12px; }
+.vs-mem .mini-av { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; }
+.vs-mem .mini-av svg { width: 100%; height: 100%; }
+.vs-show { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important; }
+.vs-msg { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.vs-preview-t { margin: 18px 0 4px; font-family: var(--hand); color: var(--muted); }
+
 </style>
 </head>
 <body>
@@ -2812,6 +2919,9 @@ window.ROLES = {
 
   // ───── 服装：uniform 水手服 / stage 舞台装 / school 校服西装 / casual 卫衣 ─────
   var LOOKS=['uniform','stage','school','casual'];
+  var EXTRA=['idol','airport','sports','summer','hanbok','xmas','witch','valentine'];
+  var ALL_LOOKS=LOOKS.concat(EXTRA);
+  var HATS={xmas:'santa',witch:'witch',summer:'straw'};
   function outfit(t,look,id){
     var o=t.outfit,a=t.accent,s=[],B=G.body;
     if(look==='stage'){
@@ -2836,6 +2946,53 @@ window.ROLES = {
       s.push('<path d="M92,170 L90,192 M108,170 L110,192" stroke="#fff" stroke-width="2"/><circle cx="90" cy="194" r="2.2" fill="'+a+'"/><circle cx="110" cy="194" r="2.2" fill="'+a+'"/>');
       s.push('<path d="M76,204 Q100,198 124,204 L126,222 L74,222Z" fill="'+dk(hd,.06)+'" stroke="'+dk(o,.25)+'" stroke-width="1.4"/>');
       s.push('<path d="M100,184 C96,178 88,182 94,188 L100,193 L106,188 C112,182 104,178 100,184Z" fill="'+a+'"/>');
+    } else if(look==='idol'){
+      s.push('<path d="'+B+'" fill="#fbf7ee" stroke="#b9a77c" stroke-width="2"/>');
+      s.push('<path d="M100,166 L100,222" stroke="#d8c79a" stroke-width="1.5"/>');
+      s.push('<path d="M48,184 C56,172 70,168 80,168 L76,178 C66,178 56,182 50,190Z M152,184 C144,172 130,168 120,168 L124,178 C134,178 144,182 150,190Z" fill="#e3b341" stroke="#a87b12" stroke-width="1.2"/>');
+      s.push('<path d="M58,184 l0,8 M64,182 l0,8 M70,180 l0,8 M142,184 l0,8 M136,182 l0,8 M130,180 l0,8" stroke="#a87b12" stroke-width="1.5"/>');
+      [180,194,208].forEach(function(y){s.push('<circle cx="91" cy="'+y+'" r="2.6" fill="#e3b341"/><circle cx="109" cy="'+y+'" r="2.6" fill="#e3b341"/>');});
+      s.push('<path d="M70,168 L132,222 L120,222 L64,174Z" fill="'+a+'" opacity=".85"/>');
+    } else if(look==='airport'){
+      var coat=mix(o,'#c9a77c',.7);
+      s.push('<path d="'+B+'" fill="'+coat+'" stroke="'+dk(coat,.4)+'" stroke-width="2"/>');
+      s.push('<path d="M84,166 L100,222 L116,166 C110,162 90,162 84,166Z" fill="#fff" stroke="'+dk(coat,.3)+'" stroke-width="1.2"/>');
+      s.push('<path d="M84,166 L70,172 L90,212Z M116,166 L130,172 L110,212Z" fill="'+lt(coat,.15)+'" stroke="'+dk(coat,.45)+'" stroke-width="1.2" stroke-linejoin="round"/>');
+      s.push('<path d="M76,166 C86,176 114,176 124,166 C120,160 80,160 76,166Z" fill="'+a+'" stroke="'+dk(a,.35)+'" stroke-width="1.2"/><path d="M110,172 L116,200 L106,198Z" fill="'+a+'" stroke="'+dk(a,.35)+'" stroke-width="1"/>');
+      s.push('<text x="100" y="196" text-anchor="middle" font-size="8" font-weight="900" fill="'+dk(coat,.5)+'" font-family="Arial">LOVE</text>');
+    } else if(look==='sports'){
+      s.push('<path d="'+B+'" fill="'+o+'" stroke="'+dk(o,.45)+'" stroke-width="2"/>');
+      s.push('<path d="M48,190 C54,178 64,172 74,170 M52,196 C58,184 68,178 78,176 M152,190 C146,178 136,172 126,170 M148,196 C142,184 132,178 122,176" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>');
+      s.push('<path d="M86,164 L100,174 L114,164" stroke="#fff" stroke-width="3" fill="none"/><path d="M100,174 L100,222" stroke="'+dk(o,.4)+'" stroke-width="2"/><rect x="97" y="180" width="6" height="8" rx="2" fill="#ddd"/>');
+      s.push('<rect x="112" y="190" width="22" height="16" rx="3" fill="#fff" stroke="'+dk(o,.4)+'"/><text x="123" y="202" text-anchor="middle" font-size="10" font-weight="900" fill="'+a+'" font-family="Arial">1</text>');
+    } else if(look==='summer'){
+      s.push('<path d="'+B+'" fill="#fffdf6" stroke="'+dk(o,.3)+'" stroke-width="2"/>');
+      s.push('<defs><pattern id="'+id+'pd" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.2" fill="'+a+'"/><circle cx="10" cy="10" r="1.6" fill="'+lt(o,.2)+'"/></pattern></defs><path d="'+B+'" fill="url(#'+id+'pd)" opacity=".85"/>');
+      s.push('<path d="M70,170 C80,162 120,162 130,170" stroke="'+a+'" stroke-width="4" fill="none" stroke-linecap="round"/>');
+      for(var k=0;k<7;k++){var fx=72+k*9.3,fy=170+Math.sin(k)*2;s.push('<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="4.2" fill="'+['#ff8fb1','#ffd36e','#9be3c4','#ffb36e'][k%4]+'" stroke="#fff" stroke-width="1"/>');}
+    } else if(look==='hanbok'){
+      var jg=lt(a,.35), hb=mix(o,'#c9325a',.5);
+      s.push('<path d="'+B+'" fill="'+hb+'" stroke="'+dk(hb,.4)+'" stroke-width="2"/>');
+      s.push('<path d="M48,200 C52,180 70,166 100,164 C130,166 148,180 152,200 L148,206 C140,192 124,184 100,184 C76,184 60,192 52,206Z" fill="'+jg+'" stroke="'+dk(jg,.35)+'" stroke-width="1.6"/>');
+      s.push('<path d="M86,164 L104,184 L114,164" fill="none" stroke="#fff" stroke-width="5"/><path d="M86,164 L104,184" stroke="'+dk(jg,.35)+'" stroke-width="1"/>');
+      s.push('<path d="M104,184 C96,196 92,208 90,222 M104,184 C106,198 110,210 114,222" stroke="'+dk(a,.25)+'" stroke-width="5" fill="none" stroke-linecap="round"/>');
+      s.push('<path d="M50,206 l6,-6 M54,212 l6,-6 M150,206 l-6,-6 M146,212 l-6,-6" stroke="#ff8fb1" stroke-width="3"/>');
+    } else if(look==='xmas'){
+      s.push('<path d="'+B+'" fill="#d63a4a" stroke="#8f1f2c" stroke-width="2"/>');
+      s.push('<path d="M70,170 C82,160 118,160 130,170 C122,176 78,176 70,170Z" fill="#fff" stroke="#e8e0e0" stroke-width="1"/>');
+      s.push('<rect x="94" y="172" width="12" height="50" fill="#fff"/><circle cx="100" cy="186" r="2.4" fill="#2b8a4a"/><circle cx="100" cy="200" r="2.4" fill="#2b8a4a"/>');
+      s.push('<circle cx="100" cy="176" r="5" fill="#ffd34d" stroke="#b8860b" stroke-width="1.2"/><path d="M98,178 l4,0" stroke="#b8860b"/>');
+    } else if(look==='witch'){
+      s.push('<path d="'+B+'" fill="#3a2650" stroke="#1e1230" stroke-width="2"/>');
+      s.push('<path d="M66,176 L58,150 L84,166Z M134,176 L142,150 L116,166Z" fill="#5a3a7a" stroke="#1e1230" stroke-width="1.5" stroke-linejoin="round"/>');
+      s.push('<path d="M84,166 L100,188 L116,166" fill="'+lt(a,.2)+'" stroke="#1e1230" stroke-width="1.2"/>');
+      s.push('<polygon points="'+star(100,196,8,3.5)+'" fill="#ffd34d" stroke="#b8860b" stroke-width="1"/><path d="M80,208 l4,4 M120,212 l-4,4" stroke="#ffb36e" stroke-width="2"/>');
+    } else if(look==='valentine'){
+      var pk='#ff8fb5';
+      s.push('<path d="'+B+'" fill="'+pk+'" stroke="#c74a7a" stroke-width="2"/>');
+      s.push('<defs><pattern id="'+id+'ht" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8,12 C3,8 4,4 8,6 C12,4 13,8 8,12Z" fill="#fff" opacity=".5"/></pattern></defs><path d="'+B+'" fill="url(#'+id+'ht)"/>');
+      s.push('<path d="M100,186 C86,176 84,164 94,164 C98,164 100,168 100,170 C100,168 102,164 106,164 C116,164 114,176 100,186Z" fill="#fff" stroke="#c74a7a" stroke-width="1.2"/>');
+      s.push('<path d="M100,192 L88,186 L88,198Z M100,192 L112,186 L112,198Z" fill="#c74a7a"/><circle cx="100" cy="192" r="3.5" fill="#ffd0e4"/>');
     } else {
       s.push('<path d="'+B+'" fill="url(#'+id+'o)" stroke="'+dk(o,.45)+'" stroke-width="2"/>');
       s.push('<path d="M128,170 C146,180 156,198 160,222 L136,222 C138,200 134,184 128,170Z" fill="#000" opacity=".1"/>');
@@ -2845,13 +3002,22 @@ window.ROLES = {
     if(look!=='uniform')s.push('<path d="M128,170 C146,180 156,198 160,222 L136,222 C138,200 134,184 128,170Z" fill="#000" opacity=".1"/>');
     return s.join('');
   }
+  function hat(kind,a){
+    if(kind==='santa')return'<path d="M54,46 C62,14 118,4 168,26 C150,24 136,28 146,46 Z" fill="#d63a4a" stroke="#8f1f2c" stroke-width="2" stroke-linejoin="round"/><rect x="46" y="38" width="108" height="16" rx="8" fill="#fff" stroke="#e0d6d6" stroke-width="1.5"/><circle cx="170" cy="26" r="9" fill="#fff" stroke="#e0d6d6" stroke-width="1.5"/>';
+    if(kind==='witch')return'<ellipse cx="100" cy="46" rx="72" ry="12" fill="#3a2650" stroke="#1e1230" stroke-width="2"/><path d="M64,46 L94,4 Q104,-6 110,6 L136,46 Z" fill="#3a2650" stroke="#1e1230" stroke-width="2" stroke-linejoin="round"/><rect x="66" y="36" width="68" height="8" fill="'+a+'"/><polygon points="'+star(100,40,6,2.5)+'" fill="#ffd34d"/>';
+    if(kind==='straw')return'<ellipse cx="100" cy="42" rx="76" ry="14" fill="#efd28a" stroke="#b8933a" stroke-width="2"/><path d="M64,42 C66,14 134,14 136,42 Z" fill="#efd28a" stroke="#b8933a" stroke-width="2"/><path d="M65,36 C80,30 120,30 135,36 L135,42 C120,36 80,36 65,42Z" fill="'+a+'"/><path d="M70,48 l8,-2 M90,52 l8,-2 M112,52 l8,-2 M128,48 l8,-2" stroke="#c9a54a" stroke-width="1"/>';
+    return'';
+  }
   function storedLook(seed){
-    try{var st=window.Core&&window.Core.state();var v=st&&st.outfit&&st.outfit[seed];return LOOKS.indexOf(v)>=0?v:null;}catch(_){return null;}
+    try{var st=window.Core&&window.Core.state();var v=st&&st.outfit&&st.outfit[seed];return ALL_LOOKS.indexOf(v)>=0?v:null;}catch(_){return null;}
   }
 
   // ───── B 精修版 ─────
   function refined(seed,c1,c2,opts){
-    var t=T(seed,c1,c2),look=(opts&&opts.outfit)||storedLook(seed)||t.look,id=t.id,s=[],OL=dk(t.h1,.55),SO=dk(t.skin,.38),SS=mix(t.skin,'#d98a8a',.28);
+    var t=T(seed,c1,c2);
+    if(opts&&opts.eye)t.eyeStyle=opts.eye;
+    if(opts&&opts.mouth)t.mouth=opts.mouth;
+    var look=(opts&&opts.outfit)||storedLook(seed)||t.look,id=t.id,s=[],OL=dk(t.h1,.55),SO=dk(t.skin,.38),SS=mix(t.skin,'#d98a8a',.28);
     s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><defs>'+
       '<linearGradient id="'+id+'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+lt(c1,.55)+'"/><stop offset="1" stop-color="'+lt(c2,.35)+'"/></linearGradient>'+
       '<linearGradient id="'+id+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lt(t.h2,.1)+'"/><stop offset=".35" stop-color="'+t.h1+'"/><stop offset="1" stop-color="'+dk(t.h1,.25)+'"/></linearGradient>'+
@@ -2867,7 +3033,8 @@ window.ROLES = {
     s.push('<g class="av-back">'+backHair(t,HF,hs));
     if(t.back==='long'||t.back==='bob')s.push('<path d="M60,130 C58,160 62,190 70,210 M140,130 C142,160 138,190 130,210" stroke="'+dk(t.h1,.35)+'" stroke-width="1.6" fill="none" opacity=".6"/>');
     s.push(ties(t,t.accent)+'</g>');
-    s.push(catEars(t,t.h1,OL));
+    var hk=HATS[look];
+    if(!hk)s.push(catEars(t,t.h1,OL));
     s.push('<rect x="91" y="138" width="18" height="30" rx="6" fill="'+t.skin+'" stroke="'+SO+'" stroke-width="1.4"/><path d="M91,140 L109,140 L109,152 Q100,158 91,152Z" fill="'+SS+'" opacity=".7"/>');
     s.push(outfit(t,look,id));
     s.push('<path d="'+G.face+'" fill="'+t.skin+'" stroke="'+SO+'" stroke-width="1.8"/>');
@@ -2875,7 +3042,7 @@ window.ROLES = {
     s.push('<g clip-path="url(#'+id+'fc)"><path d="'+BANG[t.bangs]+'" transform="translate(0,7)" fill="'+SS+'" opacity=".55"/><path d="M60,128 C72,146 88,150 100,150 C112,150 128,146 140,128 L140,160 L60,160Z" fill="'+SS+'" opacity=".25"/></g>');
     function eye(cx,o){
       var e=[];
-      if(t.eyeStyle==='happy'){e.push('<path d="M'+(cx-12)+',110 C'+(cx-6)+',97 '+(cx+6)+',97 '+(cx+12)+',110" stroke="#2a1a30" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M'+(cx+11*o)+',106 l'+(4*o)+',-3" stroke="#2a1a30" stroke-width="2" stroke-linecap="round"/>');return e.join('');}
+      if(t.eyeStyle==='happy'||(t.eyeStyle==='wink'&&o<0)){e.push('<path d="M'+(cx-12)+',110 C'+(cx-6)+',97 '+(cx+6)+',97 '+(cx+12)+',110" stroke="#2a1a30" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M'+(cx+11*o)+',106 l'+(4*o)+',-3" stroke="#2a1a30" stroke-width="2" stroke-linecap="round"/>');return e.join('');}
       e.push('<ellipse cx="'+cx+'" cy="107" rx="11.5" ry="14" fill="#fff"/>');
       e.push('<path d="M'+(cx-11)+',103 C'+(cx-6)+',96 '+(cx+6)+',96 '+(cx+11)+',103 L'+(cx+11)+',99 L'+(cx-11)+',99Z" fill="'+SS+'" opacity=".5"/>');
       e.push('<ellipse cx="'+cx+'" cy="108.5" rx="9.6" ry="12.4" fill="url(#'+id+'ir)" stroke="'+dk(t.eye,.6)+'" stroke-width="1"/>');
@@ -2900,12 +3067,12 @@ window.ROLES = {
     s.push('<path d="M70,62 C74,52 80,44 88,40 M96,64 C96,52 100,42 106,36 M124,62 C122,52 118,44 112,38" stroke="'+dk(t.h1,.35)+'" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round"/>');
     s.push('<path d="M60,50 C76,36 124,36 140,50" stroke="#fff" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round" stroke-dasharray="14 6"/>');
     s.push('<path d="'+G.side+'" fill="'+HF+'"'+hs+'/></g>');
-    s.push(acc(t,dk(t.accent,.45),1.6));
+    if(hk)s.push(hat(hk,t.accent));else s.push(acc(t,dk(t.accent,.45),1.6));
     s.push('</svg>');return s.join('');
   }
 
 
-  window.Avatar = { svg: refined, LOOKS: LOOKS, lookOf: function (seed) { return storedLook(seed) || T(seed, '#ffffff', '#ffffff').look; }, autoLook: function (seed) { return T(seed, '#ffffff', '#ffffff').look; } };
+  window.Avatar = { svg: refined, LOOKS: LOOKS, lookOf: function (seed) { return storedLook(seed) || T(seed, '#ffffff', '#ffffff').look; }, autoLook: function (seed) { return T(seed, '#ffffff', '#ffffff').look; }, ALL_LOOKS: ALL_LOOKS, EXTRA: EXTRA };
 })();
 
 </script>
@@ -3320,7 +3487,7 @@ window.ROLES = {
   // ───────── 存档 ─────────
   function defaultState() {
     return { gems: START_GEMS, streak: 0, pulls: 0, pity: 0, owned: {}, lastClaim: '', banner: 'all', byRarity: { SSR: 0, SR: 0, R: 0, N: 0 },
-      draft: { groupName: '', colorIdx: 0, history: [] }, draftRun: null, cardFx: {}, outfit: {}, bond: {}, book: {}, debut: {}, season: 'auto', music: {},
+      draft: { groupName: '', colorIdx: 0, history: [] }, draftRun: null, cardFx: {}, outfit: {}, bond: {}, book: {}, debut: {}, season: 'auto', music: {}, ward: {}, fest: {}, concert: {}, rhythm: {}, isac: {}, booth: {}, visit: {},
       shards: 0, wish: [], fav: [], ach: {}, sound: true, train: {}, team: null, tour: null, chart: null, show: null, events: null,
       missions: { date: '', p: {}, c: {} },
       comeback: null, disc: null, fandom: null, awards: null, solo: null, cp: null,
@@ -3473,7 +3640,7 @@ window.ROLES = {
       art.appendChild(el('div', 'initial', '?'));
     } else {
       var av = el('div', 'avatar');
-      av.innerHTML = window.Avatar.svg(card.id, card.group.c1, card.group.c2);
+      av.innerHTML = window.Avatar.svg(card.id, card.group.c1, card.group.c2, opts.look ? { outfit: opts.look } : undefined);
       art.appendChild(av);
     }
     inner.appendChild(art);
@@ -3502,8 +3669,8 @@ window.ROLES = {
       var sk = el('div', 'sticker s' + (h % 4), STK[h % STK.length]);
       art.appendChild(sk);
     }
-    if (window.FX) window.FX.decorate(root, card, opts.locked);
-    if (window.Bond) window.Bond.decorate(root, card, opts.locked);
+    if (window.FX) window.FX.decorate(root, card, opts.locked, opts.fx);
+    if (window.Bond && !opts.guest) window.Bond.decorate(root, card, opts.locked);
     return root;
   }
 
@@ -9339,6 +9506,1486 @@ window.SONGS = {
 </script>
 <script>
 /*
+ * v8.2 衣橱 + 节日限定活动
+ *   衣橱：基础 4 套免费；打歌服 / 机场私服 / 运动服 / 夏日装 从「服装扭蛋机」抽；
+ *         韩服（春节）、情人节、万圣节、圣诞装 只在对应节日活动里拿。运动服也能靠运动会金牌拿。
+ *   节日活动：按日期自动开启（春节 1/20–2/20、情人节 2/7–2/21、夏日祭 7/15–8/31、万圣节 10/20–11/5、圣诞 12/1–12/31），
+ *         每日任务拿代币 → 活动商店换限定装扮 / 限定卡面特效；还有节日限定扭蛋。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+
+  var LN = { uniform: '水手服', stage: '舞台装', school: '校服西装', casual: '卫衣便服', idol: '白金打歌服', airport: '机场私服', sports: '运动服', summer: '夏日花环', hanbok: '新年韩服', xmas: '圣诞装', witch: '万圣节魔女', valentine: '情人节甜心' };
+  var BASE = ['uniform', 'stage', 'school', 'casual'];
+  var GACHA = ['idol', 'airport', 'sports', 'summer'];
+  var HOW = { idol: '服装扭蛋机', airport: '服装扭蛋机', sports: '服装扭蛋机 / 运动会金牌', summer: '服装扭蛋机 / 夏日祭', hanbok: '春节活动', xmas: '圣诞活动', witch: '万圣节活动', valentine: '情人节活动' };
+  var GACHA_COST = 200;
+
+  var EVENTS = [
+    { id: 'newyear', name: '春节', icon: '🧧', from: [1, 20], to: [2, 20], look: 'hanbok', fx: 'firework', color: '#d63a4a', desc: '新年快乐！穿上韩服给大家拜年' },
+    { id: 'valentine', name: '情人节', icon: '💝', from: [2, 7], to: [2, 21], look: 'valentine', fx: 'heart', color: '#ff7fae', desc: '甜甜的巧克力和满屏爱心' },
+    { id: 'summer', name: '夏日祭', icon: '🎆', from: [7, 15], to: [8, 31], look: 'summer', fx: 'firework', color: '#ffb347', desc: '花环、草帽和夜空里的烟花' },
+    { id: 'halloween', name: '万圣节', icon: '🎃', from: [10, 20], to: [11, 5], look: 'witch', fx: 'pumpkin', color: '#7b4bb3', desc: '不给糖就捣蛋！魔女装限时登场' },
+    { id: 'xmas', name: '圣诞节', icon: '🎄', from: [12, 1], to: [12, 31], look: 'xmas', fx: 'snow', color: '#2b8a4a', desc: '圣诞老人帽、雪花卡面，一起过圣诞' }
+  ];
+  var FX_NAME = { firework: '烟花', heart: '爱心', pumpkin: '南瓜糖果', snow: '雪花' };
+  var TASKS = [
+    { id: 'login', name: '每日签到', n: 1, tok: 10 },
+    { id: 'pull', name: '抽卡 10 次', n: 10, tok: 20 },
+    { id: 'cover', name: '翻唱 1 首歌', n: 1, tok: 20 },
+    { id: 'talk', name: '和成员打招呼 1 次', n: 1, tok: 15 },
+    { id: 'concert', name: '开 1 场演唱会 / 巡演', n: 1, tok: 25 }
+  ];
+  var SPIN_COST = 150;
+
+  function W() { return U.sub('ward', { own: {}, spins: 0 }); }
+  function F() { return U.sub('fest', { tok: {}, day: '', prog: {}, got: {}, bought: {}, fx: {}, title: {} }); }
+
+  function owned(look) { return BASE.indexOf(look) >= 0 || !!W().own[look]; }
+  function unlock(look, quiet) {
+    if (owned(look)) return false;
+    W().own[look] = C.today(); C.save();
+    if (!quiet) C.toast('解锁新服装：' + LN[look] + '！可以在大图或衣橱里换上');
+    return true;
+  }
+  function fxOwned(fx) { return !!F().fx[fx]; }
+
+  // ── 当前活动（按日期） ──
+  function md(d) { return [d.getMonth() + 1, d.getDate()]; }
+  function inRange(e, d) {
+    var m = md(d), v = m[0] * 100 + m[1], a = e.from[0] * 100 + e.from[1], b = e.to[0] * 100 + e.to[1];
+    return v >= a && v <= b;
+  }
+  var forced = null;
+  function current() {
+    if (forced) return EVENTS.filter(function (e) { return e.id === forced; })[0] || null;
+    var d = new Date();
+    return EVENTS.filter(function (e) { return inRange(e, d); })[0] || null;
+  }
+  function nextEvent() {
+    var d = new Date(), best = null, bd = 1e9;
+    EVENTS.forEach(function (e) {
+      var y = d.getFullYear(), t = new Date(y, e.from[0] - 1, e.from[1]);
+      if (t < d) t = new Date(y + 1, e.from[0] - 1, e.from[1]);
+      var dd = (t - d) / 864e5; if (dd < bd) { bd = dd; best = e; }
+    });
+    return { e: best, days: Math.ceil(bd) };
+  }
+  function prog() {
+    var f = F(), e = current();
+    if (!e) return null;
+    if (f.day !== C.today()) { f.day = C.today(); f.prog = {}; f.got = {}; }
+    if (f.tok[e.id] === undefined) f.tok[e.id] = 0;
+    return f;
+  }
+  function track(id, n) {
+    var e = current(); if (!e) return;
+    var f = prog();
+    f.prog[id] = (f.prog[id] || 0) + (n || 1);
+  }
+  // 监听游戏里的事件，自动推进任务
+  if (window.Meta && Meta.event) {
+    var orig = Meta.event;
+    Meta.event = function (name, p) {
+      var r = orig.apply(this, arguments);
+      try {
+        if (name === 'pull') track('pull', (p && p.n) || 1);
+        else if (name === 'cover') track('cover');
+        else if (name === 'talk') track('talk');
+        else if (name === 'concert' || name === 'world') track('concert');
+      } catch (_) { }
+      return r;
+    };
+  }
+
+  // ── 衣橱页 ──
+  function sampleCard() {
+    var t = window.Team ? Team._state() : null, s = C.state();
+    var id = t && t.slots && t.slots[0];
+    if (id && s.owned[id]) return C.BY_ID[id];
+    return C.CARDS.filter(function (c) { return s.owned[c.id]; })[0] || C.CARDS[0];
+  }
+  function renderWard(box, rerender) {
+    var s = C.state(), w = W(), card = sampleCard();
+    var all = window.Avatar && Avatar.ALL_LOOKS ? Avatar.ALL_LOOKS : BASE;
+    var got = all.filter(owned).length;
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '衣橱'));
+    p.appendChild(el('p', '', '收集到的服装可以给任何成员换上（在图鉴大图里单独换，或在这里一键给整个队伍换）。基础 4 套免费；其他从服装扭蛋机、节日活动、运动会拿。上传了照片的卡看不到换装。'));
+    U.stat(p, [['已收集', got + ' / ' + all.length], ['扭蛋次数', w.spins || 0]]);
+    var gb = el('button', 'btn primary', '🎰 服装扭蛋机（◆' + GACHA_COST + '）');
+    gb.onclick = function () {
+      if (s.gems < GACHA_COST) { C.toast('钻石不够'); return; }
+      var pool = GACHA.filter(function (l) { return !owned(l); });
+      var e = current();
+      if (e && !owned(e.look)) pool.push(e.look);
+      s.gems -= GACHA_COST; w.spins = (w.spins || 0) + 1;
+      if (!pool.length) { s.gems += 100; C.toast('扭蛋机里的衣服都收集齐了，退还 ◆100'); }
+      else if (Math.random() < .55 || pool.length === 1 && Math.random() < .7) { var l = pool[Math.floor(Math.random() * pool.length)]; unlock(l); }
+      else { var g = 60 + Math.floor(Math.random() * 60); s.gems += g; C.toast('这次扭到了零钱袋：◆' + g); }
+      C.save(); C.refreshHUD(); rerender();
+    };
+    p.appendChild(gb);
+    box.appendChild(p);
+    var p2 = el('div', 'panel');
+    p2.appendChild(el('h2', '', '全部服装'));
+    var grid = el('div', 'wd-grid');
+    all.forEach(function (look) {
+      var on = owned(look);
+      var tile = el('div', 'wd-tile' + (on ? '' : ' locked'));
+      var av = el('div', 'wd-av');
+      av.innerHTML = window.Avatar.svg(card.id, card.group.c1, card.group.c2, { outfit: look });
+      tile.appendChild(av);
+      tile.appendChild(el('b', '', LN[look] || look));
+      tile.appendChild(el('small', 'muted', on ? (BASE.indexOf(look) >= 0 ? '基础款' : '已拥有') : '获取：' + (HOW[look] || '活动')));
+      if (on) {
+        var b = el('button', 'btn small', '全队换上');
+        b.onclick = function () {
+          var t = window.Team ? Team._state() : { slots: [] };
+          s.outfit = s.outfit || {};
+          (t.slots || []).forEach(function (id) { if (s.owned[id]) s.outfit[id] = look; });
+          C.save(); C.toast('队伍已换上「' + LN[look] + '」'); C.refreshAll();
+        };
+        tile.appendChild(b);
+      }
+      grid.appendChild(tile);
+    });
+    p2.appendChild(grid);
+    var rs = el('button', 'btn small', '全队换回默认服装');
+    rs.onclick = function () { var t = window.Team ? Team._state() : { slots: [] }; (t.slots || []).forEach(function (id) { if (s.outfit) delete s.outfit[id]; }); C.save(); C.refreshAll(); C.toast('已换回默认'); };
+    p2.appendChild(rs);
+    box.appendChild(p2);
+  }
+
+  // ── 节日活动页 ──
+  function renderFest(box, rerender) {
+    var e = current(), s = C.state();
+    var p = el('div', 'panel fest-panel');
+    if (!e) {
+      var nx = nextEvent();
+      p.appendChild(el('h2', '', '节日活动'));
+      p.appendChild(el('p', '', '现在没有进行中的节日活动。下一个是 ' + nx.e.icon + ' ' + nx.e.name + '，大约 ' + nx.days + ' 天后开始。'));
+      p.appendChild(el('p', 'hint', '全年活动：' + EVENTS.map(function (x) { return x.icon + x.name + '（' + x.from.join('/') + '–' + x.to.join('/') + '）'; }).join('　')));
+      box.appendChild(p); return;
+    }
+    var f = prog();
+    p.style.setProperty('--fc', e.color);
+    p.appendChild(el('h2', '', e.icon + ' ' + e.name + '限定活动'));
+    p.appendChild(el('p', '', e.desc + '。活动到 ' + e.to[0] + ' 月 ' + e.to[1] + ' 日结束。'));
+    U.stat(p, [['活动代币', '🎟️ ' + f.tok[e.id]], ['限定服装', owned(e.look) ? '已拥有' : '未拥有'], ['限定特效', fxOwned(e.fx) ? '已拥有' : '未拥有']]);
+    box.appendChild(p);
+    // 任务
+    var p1 = el('div', 'panel');
+    p1.appendChild(el('h2', '', '每日任务'));
+    TASKS.forEach(function (t) {
+      var have = Math.min(t.n, t.id === 'login' ? 1 : (f.prog[t.id] || 0)), done = have >= t.n, got = f.got[t.id];
+      var r = el('div', 'fest-task' + (got ? ' got' : ''));
+      r.appendChild(el('b', '', t.name));
+      r.appendChild(el('span', 'muted', t.id === 'login' ? '' : have + ' / ' + t.n));
+      var b = el('button', 'btn small' + (done && !got ? ' primary' : ''), got ? '已领取' : '🎟️ +' + t.tok);
+      b.disabled = got || !done;
+      b.onclick = function () { f.got[t.id] = 1; f.tok[e.id] += t.tok; C.save(); rerender(); };
+      r.appendChild(b);
+      p1.appendChild(r);
+    });
+    box.appendChild(p1);
+    // 商店
+    var p2 = el('div', 'panel');
+    p2.appendChild(el('h2', '', '活动商店'));
+    var items = [
+      { id: 'look', name: '限定服装：' + LN[e.look], cost: 120, ok: !owned(e.look), buy: function () { unlock(e.look); } },
+      { id: 'fx', name: '限定卡面特效：' + FX_NAME[e.fx], cost: 80, ok: !fxOwned(e.fx), buy: function () { F().fx[e.fx] = C.today(); C.toast('解锁卡面特效「' + FX_NAME[e.fx] + '」，在大图里选择'); } },
+      { id: 'title', name: '限定称号：' + e.name + '应援团', cost: 50, ok: !F().title[e.id], buy: function () { F().title[e.id] = e.name + '应援团'; C.toast('获得称号「' + e.name + '应援团」，会显示在好友互访主页上'); } },
+      { id: 'gems', name: '节日红包 ◆300（每天 1 次）', cost: 40, ok: F().bought['gems|' + C.today()] !== 1, buy: function () { U.addGems(300); F().bought['gems|' + C.today()] = 1; } }
+    ];
+    items.forEach(function (it) {
+      var r = el('div', 'fest-task');
+      r.appendChild(el('b', '', it.name));
+      var b = el('button', 'btn small' + (it.ok ? ' primary' : ''), it.ok ? '🎟️ ' + it.cost : '已拥有');
+      b.disabled = !it.ok || f.tok[e.id] < it.cost;
+      b.onclick = function () { f.tok[e.id] -= it.cost; it.buy(); C.save(); C.refreshHUD(); rerender(); };
+      r.appendChild(b);
+      p2.appendChild(r);
+    });
+    box.appendChild(p2);
+    // 限定扭蛋
+    var p3 = el('div', 'panel');
+    p3.appendChild(el('h2', '', e.icon + ' 节日限定扭蛋'));
+    p3.appendChild(el('p', '', '每次 ◆' + SPIN_COST + '：大概率拿到活动代币，小概率直接抽中限定服装或限定特效。'));
+    var sp = el('button', 'btn primary', '扭一次（◆' + SPIN_COST + '）');
+    sp.onclick = function () {
+      if (s.gems < SPIN_COST) { C.toast('钻石不够'); return; }
+      s.gems -= SPIN_COST;
+      var r = Math.random(), msg;
+      if (r < .08 && !owned(e.look)) { unlock(e.look, true); msg = '大奖！限定服装「' + LN[e.look] + '」'; }
+      else if (r < .18 && !fxOwned(e.fx)) { F().fx[e.fx] = C.today(); msg = '限定卡面特效「' + FX_NAME[e.fx] + '」'; }
+      else { var tk = 20 + Math.floor(Math.random() * 41); f.tok[e.id] += tk; msg = '活动代币 🎟️ ' + tk; }
+      C.toast('扭到了：' + msg);
+      if (window.Sound) Sound.play('claim');
+      C.save(); C.refreshHUD(); rerender();
+    };
+    p3.appendChild(sp);
+    box.appendChild(p3);
+  }
+
+  function titles() { return Object.keys(F().title).map(function (k) { return F().title[k]; }); }
+
+  if (window.Meta && Meta.ACH) {
+    Meta.ACH.push({ id: 'ward8', name: '时尚达人', desc: '衣橱收集 8 套服装', reward: 300, cur: function () { return (window.Avatar && Avatar.ALL_LOOKS ? Avatar.ALL_LOOKS : BASE).filter(owned).length; }, max: 8 });
+    Meta.ACH.push({ id: 'fest1', name: '节日气氛组', desc: '在任意节日活动里换到一件限定物品', reward: 200, test: function (s) { return !!(s.fest && (Object.keys(s.fest.fx || {}).length || Object.keys(s.fest.title || {}).length)) || ['hanbok', 'xmas', 'witch', 'valentine'].some(function (l) { return s.ward && s.ward.own && s.ward.own[l]; }); } });
+  }
+
+  window.Festival = {
+    renderWard: renderWard, renderFest: renderFest, owned: owned, unlock: unlock, fxOwned: fxOwned, current: current, titles: titles,
+    LN: LN, EVENTS: EVENTS, _force: function (id) { forced = id; }
+  };
+})();
+
+</script>
+<script>
+/*
+ * v8.2 演唱会编排 + 世界巡演地图
+ *   演唱会：自己排歌单（顺序、改编、舞台特效、Solo、VCR 换装、安可），模拟一条观众热度曲线并打分，可生成演唱会海报。
+ *   世界巡演：用保存好的歌单去各个城市开唱，每座城市口味不同，达到门槛就点亮城市（最多 3 星），点亮全部拿「世界巡演」称号。
+ * 歌曲只用歌名（来自唱片架），热度、评分、观众反应都是游戏里的虚构内容。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+  var FXS = [
+    { id: '', n: '无特效', cost: 0 }, { id: 'lift', n: '升降台', cost: 2 }, { id: 'fire', n: '烟火', cost: 3 },
+    { id: 'confetti', n: '彩带', cost: 1 }, { id: 'laser', n: '激光', cost: 2 }
+  ];
+  var FX_BY = {}; FXS.forEach(function (f) { FX_BY[f.id] = f; });
+  var BUDGET = 8, MIN_SONGS = 5, MAX_ITEMS = 14, DAILY = 2, WORLD_DAILY = 3;
+  var TAGN = { d: '强舞曲', b: '抒情', r: 'Hip-hop', c: '可爱', g: 'Girl Crush', o: '复古', m: '梦幻', f: '清新' };
+
+  var CITIES = [
+    { id: 'seoul', n: '首尔', x: 307, y: 52, like: 'dg', th: 62, need: 0, reg: '亚洲' },
+    { id: 'tokyo', n: '东京', x: 320, y: 55, like: 'cm', th: 64, need: 0, reg: '亚洲' },
+    { id: 'taipei', n: '台北', x: 301, y: 66, like: 'fc', th: 65, need: 1, reg: '亚洲' },
+    { id: 'hongkong', n: '香港', x: 292, y: 69, like: 'od', th: 66, need: 1, reg: '亚洲' },
+    { id: 'bangkok', n: '曼谷', x: 280, y: 77, like: 'dg', th: 67, need: 2, reg: '亚洲' },
+    { id: 'manila', n: '马尼拉', x: 303, y: 76, like: 'bc', th: 68, need: 2, reg: '亚洲' },
+    { id: 'singapore', n: '新加坡', x: 284, y: 89, like: 'fm', th: 69, need: 3, reg: '亚洲' },
+    { id: 'sydney', n: '悉尼', x: 331, y: 124, like: 'fd', th: 71, need: 4, reg: '大洋洲' },
+    { id: 'auckland', n: '奥克兰', x: 352, y: 127, like: 'fb', th: 72, need: 4, reg: '大洋洲' },
+    { id: 'la', n: '洛杉矶', x: 62, y: 56, like: 'rg', th: 74, need: 6, reg: '美洲' },
+    { id: 'nyc', n: '纽约', x: 106, y: 49, like: 'gr', th: 76, need: 7, reg: '美洲' },
+    { id: 'mexico', n: '墨西哥城', x: 81, y: 71, like: 'dc', th: 76, need: 7, reg: '美洲' },
+    { id: 'saopaulo', n: '圣保罗', x: 133, y: 114, like: 'do', th: 78, need: 8, reg: '美洲' },
+    { id: 'london', n: '伦敦', x: 180, y: 38, like: 'ob', th: 80, need: 10, reg: '欧洲' },
+    { id: 'paris', n: '巴黎', x: 183, y: 42, like: 'mb', th: 81, need: 10, reg: '欧洲' },
+    { id: 'berlin', n: '柏林', x: 194, y: 37, like: 'gd', th: 82, need: 11, reg: '欧洲' },
+    { id: 'dubai', n: '迪拜', x: 235, y: 65, like: 'gm', th: 84, need: 13, reg: '中东' }
+  ];
+  var LAND = [
+    'M18,28 L46,18 L82,14 L112,16 L128,26 L120,36 L110,46 L102,56 L94,62 L86,72 L80,68 L72,62 L62,58 L50,50 L36,42 L24,38 Z',
+    'M116,8 L136,6 L146,14 L134,22 L120,18 Z',
+    'M86,72 L94,74 L98,80 L92,82 L86,78 Z',
+    'M98,82 L114,80 L132,90 L142,102 L134,120 L124,136 L114,152 L108,142 L106,120 L98,100 Z',
+    'M166,32 L180,26 L196,24 L214,28 L212,38 L200,44 L186,48 L172,46 Z',
+    'M174,34 L178,30 L180,38 L176,40 Z',
+    'M170,54 L194,50 L214,58 L224,74 L216,96 L206,116 L198,126 L190,112 L184,94 L172,80 Z',
+    'M212,26 L250,16 L300,16 L344,24 L336,38 L322,46 L314,56 L304,66 L296,72 L286,82 L276,78 L264,66 L248,62 L234,60 L222,48 Z',
+    'M228,58 L244,60 L252,70 L246,76 L236,70 Z',
+    'M258,64 L270,66 L272,78 L266,84 L260,76 Z',
+    'M316,46 L322,48 L324,58 L318,60 Z',
+    'M282,86 L298,88 L306,92 L292,96 L280,92 Z',
+    'M300,106 L322,100 L340,104 L346,118 L336,128 L318,128 L304,122 Z',
+    'M350,122 L356,120 L358,128 L353,133 Z'
+  ];
+
+  function S() { return U.sub('concert', { list: [], best: 0, last: null, cities: {}, wN: 0, world: 0 }); }
+
+  function songOf(it) { return window.Music ? Music.find(it.k) : null; }
+  function energy(song, arr) {
+    if (/^(ballad|acoustic|jazz|acap)$/.test(arr)) return .3;
+    if (/^(edm|rock|hiphop)$/.test(arr)) return .9;
+    var t = song.tags || 'f', e = 0;
+    t.split('').forEach(function (c) { e += /[dgr]/.test(c) ? .9 : /[cof]/.test(c) ? .6 : .3; });
+    return e / t.length;
+  }
+  function quality(song, arr, members) {
+    var w = Music.finalW(song, arr || 'orig'), q = 0;
+    Object.keys(w).forEach(function (k) { q += w[k] * (window.Tour ? Tour.teamVal(members, k) : 60); });
+    return q;
+  }
+  function budgetUsed(list) { return list.reduce(function (t, it) { return t + ((FX_BY[it.fx] || {}).cost || 0); }, 0); }
+
+  // 模拟一场演唱会：返回逐首热度、事件和总分
+  function simulate(list, members, city) {
+    var heat = 50, pts = [], notes = [], qs = [], bonus = 0, highRun = 0, lowRun = 0, afterVcr = false, encore = false, songs = 0, main = [];
+    var encIdx = list.map(function (x) { return x.type; }).indexOf('encore');
+    list.forEach(function (it, i) {
+      if (it.type === 'vcr') { heat -= 5; afterVcr = true; pts.push({ h: heat, label: 'VCR' }); return; }
+      if (it.type === 'encore') {
+        encore = true;
+        var rest = list.slice(i + 1).filter(function (x) { return x.type === 'song' || x.type === 'solo'; }).length;
+        if (rest) { heat += 8; notes.push('全场喊安可 +8'); } else { heat -= 5; notes.push('喊了安可却没有安可曲 −5'); }
+        pts.push({ h: heat, label: '安可' }); return;
+      }
+      var song = songOf(it); if (!song) return;
+      songs++;
+      var E = energy(song, it.arr || 'orig'), q;
+      if (it.type === 'solo') {
+        var m = members.filter(function (x) { return x.card.id === it.m; })[0] || members[0];
+        var w = Music.finalW(song, it.arr || 'orig'); q = 0;
+        Object.keys(w).forEach(function (k) { q += w[k] * m.stats[k]; });
+        q += 3;
+      } else q = quality(song, it.arr, members);
+      qs.push(q);
+      var d = (40 + 60 * E - heat) * .5 + (q - 75) * .18;
+      var f = FX_BY[it.fx] || FX_BY[''], fxb = 0;
+      if (f.id === 'lift') fxb = 4;
+      if (f.id === 'fire' || f.id === 'laser') fxb = E >= .6 ? (f.id === 'fire' ? 6 : 5) : 1;
+      if (f.id === 'confetti') { var lastMain = encIdx >= 0 ? i === encIdx - 1 : false, lastAll = i === list.length - 1; fxb = (lastMain || lastAll) ? 6 : 1; }
+      d += fxb;
+      var lab = song.t;
+      if (E >= .6) { highRun++; lowRun = 0; } else if (E <= .35) { lowRun++; highRun = 0; } else { highRun = 0; lowRun = 0; }
+      if (highRun >= 4) { d -= 6; notes.push('连续 4 首强舞曲，观众有点累 −6'); highRun = 2; }
+      if (lowRun >= 3) { d -= 6; notes.push('抒情太多有点闷 −6'); lowRun = 1; }
+      if (afterVcr) { d += 4; notes.push('VCR 后换装登场 +4'); afterVcr = false; }
+      if (songs === 1 && E >= .6) { d += 4; notes.push('开场炸裂 +4'); }
+      if (it.type === 'solo') notes.push('Solo 舞台粉丝尖叫');
+      if (song.mine) { d += 3; notes.push('首唱原创《' + song.t + '》+3'); }
+      if (city && city.like.split('').some(function (c) { return (song.tags || '').indexOf(c) >= 0; })) { d += 2; }
+      heat = Math.max(5, Math.min(100, heat + d));
+      pts.push({ h: heat, label: lab, solo: it.type === 'solo' });
+      if (!encore) main.push(heat);
+    });
+    if (!encore && songs) { notes.push('没有安排安可'); }
+    var avgH = pts.length ? pts.reduce(function (t, p) { return t + p.h; }, 0) / pts.length : 0;
+    var peak = pts.reduce(function (m, p) { return Math.max(m, p.h); }, 0);
+    var avgQ = qs.length ? qs.reduce(function (t, x) { return t + x; }, 0) / qs.length : 0;
+    var lastH = pts.length ? pts[pts.length - 1].h : 0;
+    var score = .38 * avgH + .32 * avgQ + .15 * peak + .15 * lastH;
+    if (songs < MIN_SONGS) { score -= (MIN_SONGS - songs) * 6; notes.push('歌太少了（至少 ' + MIN_SONGS + ' 首）'); }
+    if (city) {
+      var likeN = list.filter(function (it) { var s = songOf(it); return s && city.like.split('').some(function (c) { return (s.tags || '').indexOf(c) >= 0; }); }).length;
+      var lb = Math.min(8, likeN * 1.5);
+      if (lb) { score += lb; notes.push(city.n + '观众喜欢' + city.like.split('').map(function (c) { return TAGN[c]; }).join(' / ') + ' +' + lb.toFixed(1)); }
+    }
+    score += U.gauss() * 2;
+    score = Math.max(0, Math.min(100, Math.round(score * 10) / 10));
+    var grade = score >= 92 ? 'S' : score >= 82 ? 'A' : score >= 70 ? 'B' : 'C';
+    var uniq = []; notes.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
+    return { pts: pts, score: score, grade: grade, notes: uniq, avgH: Math.round(avgH), peak: Math.round(peak), avgQ: Math.round(avgQ * 10) / 10, songs: songs };
+  }
+
+  function curve(pts) {
+    var W = 640, H = 200, n = Math.max(2, pts.length), pad = 26;
+    var xs = function (i) { return pad + i * (W - pad * 2) / (n - 1); }, ys = function (h) { return H - 20 - h * (H - 40) / 100; };
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + xs(i).toFixed(1) + ',' + ys(p.h).toFixed(1); }).join(' ');
+    var area = d + ' L' + xs(pts.length - 1).toFixed(1) + ',' + (H - 20) + ' L' + pad + ',' + (H - 20) + ' Z';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="cc-curve"><defs><linearGradient id="ccg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6f93" stop-opacity=".55"/><stop offset="1" stop-color="#ef6f93" stop-opacity="0"/></linearGradient></defs>';
+    [25, 50, 75].forEach(function (g) { s += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + ys(g) + '" y2="' + ys(g) + '" stroke="#dccfb4" stroke-dasharray="4 4"/>'; });
+    s += '<path d="' + area + '" fill="url(#ccg)"/><path d="' + d + '" fill="none" stroke="#ef6f93" stroke-width="3" stroke-linejoin="round"/>';
+    pts.forEach(function (p, i) {
+      var sp = p.label === 'VCR' || p.label === '安可';
+      s += '<circle cx="' + xs(i).toFixed(1) + '" cy="' + ys(p.h).toFixed(1) + '" r="' + (sp ? 5 : 4) + '" fill="' + (sp ? '#5aa7ff' : p.solo ? '#f6c840' : '#fff') + '" stroke="#ef6f93" stroke-width="2"/>';
+      if (sp) s += '<text x="' + xs(i).toFixed(1) + '" y="' + (ys(p.h) - 9).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#3b2c26">' + p.label + '</text>';
+    });
+    s += '<text x="4" y="' + ys(100) + '" font-size="10" fill="#8b7766">热</text><text x="4" y="' + ys(0) + '" font-size="10" fill="#8b7766">冷</text></svg>';
+    return s;
+  }
+
+  // ───── 演唱会编排 ─────
+  var addKey = '', lastRes = null;
+  function renderConcert(box, rerender) {
+    var s = S(), cur = U.team();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '演唱会编排'));
+    p.appendChild(el('p', '', '自己排一场演唱会：歌单顺序、改编、舞台特效（预算 ' + BUDGET + ' 点）、成员 Solo、VCR 换装和安可。好的节奏是：开场炸场 → 中段有起伏 → 安可前推到高潮 → 安可收尾。连续太多强舞曲或抒情都会让观众疲惫。'));
+    if (!cur) { p.appendChild(el('p', 'hint', '先在「队伍」页组好队伍。')); box.appendChild(p); return; }
+    if (!window.Music) { box.appendChild(p); return; }
+    box.appendChild(p);
+    var list = s.list;
+    var unl = Music.songs().filter(function (sg) { return C.CARDS.some(function (c) { return c.group.id === sg.g.id && C.state().owned[c.id]; }); });
+    var mine = (C.state().music && C.state().music.orig || []).map(function (o) { return Music.find('orig#' + o.id); }).filter(Boolean);
+    var pool = mine.concat(unl);
+    if (!pool.length) { box.appendChild(el('p', 'hint', '还没有解锁歌曲。')); return; }
+    if (!pool.some(function (x) { return x.key === addKey; })) addKey = pool[0].key;
+    // 添加区
+    var p1 = el('div', 'panel');
+    var hd = el('div', 'pick-head');
+    hd.appendChild(el('h2', '', '歌单（' + list.filter(function (x) { return x.type === 'song' || x.type === 'solo'; }).length + ' 首 · 特效 ' + budgetUsed(list) + '/' + BUDGET + '）'));
+    var clr = el('button', 'btn small', '清空');
+    clr.onclick = function () { if (list.length && !confirm('清空歌单？')) return; s.list = []; lastRes = null; C.save(); rerender(); };
+    hd.appendChild(clr);
+    p1.appendChild(hd);
+    var add = el('div', 'row');
+    var sel = el('select', 'fdinput mu-sel');
+    pool.forEach(function (sg) { var o = new Option((sg.mine ? '★ ' : '') + sg.t + ' · ' + (sg.mine ? '原创' : sg.g.name), sg.key); if (sg.key === addKey) o.selected = true; sel.appendChild(o); });
+    sel.onchange = function () { addKey = sel.value; };
+    add.appendChild(sel);
+    function push(it) { if (list.length >= MAX_ITEMS) { C.toast('最多 ' + MAX_ITEMS + ' 项'); return; } list.push(it); lastRes = null; C.save(); rerender(); }
+    var b1 = el('button', 'btn small primary', '＋ 加歌'); b1.onclick = function () { push({ type: 'song', k: addKey, arr: 'orig', fx: '' }); };
+    var b2 = el('button', 'btn small', '＋ Solo'); b2.onclick = function () { push({ type: 'solo', k: addKey, arr: 'orig', fx: '', m: cur.members[0].card.id }); };
+    var b3 = el('button', 'btn small', '＋ VCR 换装'); b3.onclick = function () { if (list.filter(function (x) { return x.type === 'vcr'; }).length >= 2) { C.toast('VCR 最多 2 段'); return; } push({ type: 'vcr' }); };
+    var b4 = el('button', 'btn small', '＋ 安可分界'); b4.onclick = function () { if (list.some(function (x) { return x.type === 'encore'; })) { C.toast('已经有安可分界了'); return; } push({ type: 'encore' }); };
+    var b5 = el('button', 'btn small', '🎲 自动排一场'); b5.onclick = function () { s.list = autoList(pool, cur.members); lastRes = null; C.save(); rerender(); };
+    [b1, b2, b3, b4, b5].forEach(function (b) { add.appendChild(b); });
+    p1.appendChild(add);
+    // 列表
+    var ol = el('div', 'cc-list');
+    list.forEach(function (it, i) {
+      var row = el('div', 'cc-item t-' + it.type);
+      row.appendChild(el('span', 'cc-no', it.type === 'song' || it.type === 'solo' ? String(list.slice(0, i + 1).filter(function (x) { return x.type === 'song' || x.type === 'solo'; }).length) : ''));
+      var main = el('div', 'cc-main');
+      if (it.type === 'vcr') main.appendChild(el('b', '', '🎬 VCR · 换装时间'));
+      else if (it.type === 'encore') main.appendChild(el('b', '', '— 安可 ENCORE —'));
+      else {
+        var sg = songOf(it);
+        main.appendChild(el('b', '', (it.type === 'solo' ? '⭐ Solo · ' : '') + (sg ? sg.t : '（歌曲不可用）')));
+        main.appendChild(el('small', 'muted', sg ? (sg.mine ? '原创' : sg.g.name) : ''));
+        var ctl = el('div', 'cc-ctl');
+        var as = el('select', 'fdinput');
+        Music.ARR.forEach(function (a) { var o = new Option(a.name, a.id); if ((it.arr || 'orig') === a.id) o.selected = true; as.appendChild(o); });
+        as.onchange = function () { it.arr = as.value; lastRes = null; C.save(); };
+        var fs = el('select', 'fdinput');
+        FXS.forEach(function (f) { var o = new Option(f.n + (f.cost ? '（' + f.cost + '点）' : ''), f.id); if ((it.fx || '') === f.id) o.selected = true; fs.appendChild(o); });
+        fs.onchange = function () {
+          var old = it.fx; it.fx = fs.value;
+          if (budgetUsed(list) > BUDGET) { it.fx = old; fs.value = old || ''; C.toast('特效预算不够了（' + BUDGET + ' 点）'); return; }
+          lastRes = null; C.save(); rerender();
+        };
+        ctl.appendChild(as); ctl.appendChild(fs);
+        if (it.type === 'solo') {
+          var ms = el('select', 'fdinput');
+          cur.members.forEach(function (m) { var o = new Option(m.name, m.card.id); if (it.m === m.card.id) o.selected = true; ms.appendChild(o); });
+          ms.onchange = function () { it.m = ms.value; lastRes = null; C.save(); };
+          ctl.appendChild(ms);
+        }
+        main.appendChild(ctl);
+      }
+      row.appendChild(main);
+      var ops = el('div', 'cc-ops');
+      var up = el('button', 'tmini', '↑'); up.disabled = i === 0; up.onclick = function () { var t = list[i - 1]; list[i - 1] = list[i]; list[i] = t; lastRes = null; C.save(); rerender(); };
+      var dn = el('button', 'tmini', '↓'); dn.disabled = i === list.length - 1; dn.onclick = function () { var t = list[i + 1]; list[i + 1] = list[i]; list[i] = t; lastRes = null; C.save(); rerender(); };
+      var rm = el('button', 'tmini x', '✕'); rm.onclick = function () { list.splice(i, 1); lastRes = null; C.save(); rerender(); };
+      ops.appendChild(up); ops.appendChild(dn); ops.appendChild(rm);
+      row.appendChild(ops);
+      ol.appendChild(row);
+    });
+    if (!list.length) ol.appendChild(el('p', 'hint', '歌单还是空的。可以一首首加，也可以先「🎲 自动排一场」再改。'));
+    p1.appendChild(ol);
+    if (list.length) {
+      var pre = simulate(list, cur.members);
+      var cv = el('div', 'cc-curvebox'); cv.innerHTML = curve(pre.pts);
+      p1.appendChild(el('h4', '', '预计热度曲线（彩排）'));
+      p1.appendChild(cv);
+    }
+    var left = U.roll(s, 'cc', DAILY);
+    var go = el('button', 'btn big primary', '🎤 开演！' + (left > 0 ? '（今天还有 ' + left + ' 场奖励）' : '（今天奖励已领完）'));
+    go.disabled = !list.length;
+    go.onclick = function () {
+      var res = simulate(list, cur.members), extra = [];
+      if (U.roll(s, 'cc', DAILY) > 0) {
+        s.ccN++;
+        var gems = Math.round(res.score * 4), fans = Math.round(res.score * 12);
+        U.addGems(gems); U.addFans(fans); extra.push('◆' + gems + '　粉丝 +' + fans);
+      } else extra.push('今天的演唱会奖励已领完，这场是加场练习。');
+      if (res.score > s.best) { s.best = res.score; extra.push('刷新演唱会最高分！'); }
+      s.last = { score: res.score, grade: res.grade, date: C.today() };
+      lastRes = { res: res, extra: extra };
+      C.save(); C.refreshHUD();
+      if (window.Meta) Meta.event('concert', { grade: res.grade });
+      if (window.Sound) Sound.play('win');
+      rerender();
+      setTimeout(function () { var r = document.querySelector('.cc-result'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    };
+    p1.appendChild(go);
+    box.appendChild(p1);
+    if (lastRes) resultBox(box, lastRes.res, lastRes.extra, list, null);
+  }
+  function resultBox(box, res, extra, list, city) {
+    var p = el('div', 'panel cc-result');
+    var hd = el('div', 'mu-rhead');
+    hd.appendChild(el('div', 'mu-grade g' + res.grade, res.grade));
+    var t = el('div');
+    t.appendChild(el('h2', '', (city ? city.n + '站 · ' : '') + '演唱会结果 ' + res.score));
+    t.appendChild(el('p', 'muted', '平均热度 ' + res.avgH + ' · 最高 ' + res.peak + ' · 舞台完成度 ' + res.avgQ));
+    hd.appendChild(t);
+    p.appendChild(hd);
+    var cv = el('div', 'cc-curvebox'); cv.innerHTML = curve(res.pts); p.appendChild(cv);
+    res.notes.forEach(function (n) { p.appendChild(el('p', '', '· ' + n)); });
+    (extra || []).forEach(function (n) { p.appendChild(el('p', 'mu-rew', n)); });
+    var pb = el('button', 'btn', '🖼️ 生成演唱会海报');
+    pb.onclick = function () { poster(res, list, city); };
+    p.appendChild(pb);
+    box.appendChild(p);
+  }
+  function autoList(pool, members) {
+    var scored = pool.map(function (sg) { return { sg: sg, e: energy(sg, 'orig'), q: quality(sg, 'orig', members) }; }).sort(function (a, b) { return b.q - a.q; });
+    var hi = scored.filter(function (x) { return x.e >= .6; }), lo = scored.filter(function (x) { return x.e < .6; });
+    var pick = function (arr) { return arr.length ? arr.shift().sg.key : (scored.length ? scored[0].sg.key : null); };
+    var L = [];
+    var seq = ['h', 'h', 'l', 'h', 'vcr', 'l', 'h', 'h', 'encore', 'l', 'h'];
+    seq.forEach(function (x, i) {
+      if (x === 'vcr' || x === 'encore') { L.push({ type: x }); return; }
+      var k = pick(x === 'h' ? hi : lo) || pick(x === 'h' ? lo : hi);
+      if (!k) return;
+      var it = { type: 'song', k: k, arr: 'orig', fx: '' };
+      if (i === 0) it.fx = 'fire';
+      if (i === 7) it.fx = 'confetti';
+      if (i === 3) it.fx = 'laser';
+      if (i === 6) { it.type = 'solo'; it.m = members[0].card.id; }
+      L.push(it);
+    });
+    return L;
+  }
+  function poster(res, list, city) {
+    var col = (C.state().debut && C.state().debut.color) || '#ef6f93';
+    var W = 1080, H = 1500, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120c22'); g.addColorStop(1, '#3a1840');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // 舞台光束
+    for (var i = 0; i < 6; i++) {
+      x.save(); x.globalAlpha = .12; x.fillStyle = i % 2 ? col : '#ffffff';
+      x.beginPath(); x.moveTo(W / 2 + (i - 2.5) * 60, 0); x.lineTo(W / 2 + (i - 2.5) * 260 - 120, 760); x.lineTo(W / 2 + (i - 2.5) * 260 + 120, 760); x.closePath(); x.fill(); x.restore();
+    }
+    for (var j = 0; j < 220; j++) { x.fillStyle = ['#ffd34d', col, '#9fd0ff', '#ffffff'][j % 4]; x.globalAlpha = .5 + Math.random() * .5; x.beginPath(); x.arc(Math.random() * W, 600 + Math.random() * 200, 2 + Math.random() * 2, 0, 7); x.fill(); }
+    x.globalAlpha = 1;
+    x.textAlign = 'center'; x.fillStyle = '#fff';
+    x.font = '800 34px "PingFang SC","Microsoft YaHei",sans-serif';
+    x.fillText(U.teamName(), W / 2, 120);
+    x.font = '900 96px "Arial Black",sans-serif'; x.fillStyle = col;
+    x.fillText(city ? 'WORLD TOUR' : 'LIVE CONCERT', W / 2, 230);
+    x.font = '800 40px "PingFang SC","Microsoft YaHei",sans-serif'; x.fillStyle = '#fff';
+    x.fillText((city ? 'in ' + city.n + ' · ' : '') + C.today().replace(/-/g, '.') + ' · ' + res.grade + ' ' + res.score, W / 2, 295);
+    // 热度曲线
+    var pts = res.pts, n = Math.max(2, pts.length), cx0 = 120, cx1 = W - 120, cy0 = 380, cy1 = 560;
+    x.strokeStyle = col; x.lineWidth = 6; x.lineJoin = 'round'; x.beginPath();
+    pts.forEach(function (p, i) { var px = cx0 + i * (cx1 - cx0) / (n - 1), py = cy1 - p.h / 100 * (cy1 - cy0); if (i) x.lineTo(px, py); else x.moveTo(px, py); });
+    x.stroke();
+    x.font = '600 22px sans-serif'; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('观众热度', W / 2, 600);
+    // 歌单
+    var y = 860, k = 0;
+    x.font = '900 40px "PingFang SC","Microsoft YaHei",sans-serif'; x.fillStyle = '#fff'; x.fillText('SETLIST', W / 2, 820);
+    list.forEach(function (it) {
+      var label;
+      if (it.type === 'vcr') label = '— VCR —';
+      else if (it.type === 'encore') label = '— ENCORE —';
+      else { var sg = songOf(it); if (!sg) return; k++; var a = Music.ARR.filter(function (q) { return q.id === (it.arr || 'orig'); })[0]; label = k + '. ' + sg.t + (a && a.ver ? ' (' + a.ver + ')' : '') + (it.type === 'solo' ? ' ★Solo' : ''); }
+      x.font = (it.type === 'song' || it.type === 'solo' ? '700 34px' : '600 26px') + ' "PingFang SC","Microsoft YaHei",sans-serif';
+      x.fillStyle = it.type === 'encore' ? '#ffd34d' : it.type === 'vcr' ? '#9fd0ff' : '#fff';
+      x.fillText(label, W / 2, y); y += it.type === 'song' || it.type === 'solo' ? 46 : 40;
+    });
+    x.font = '500 22px sans-serif'; x.fillStyle = 'rgba(255,255,255,.55)';
+    x.fillText('K-POP 女团抽卡 · 游戏内虚构演唱会（仅歌名，不含音源）', W / 2, H - 40);
+    var url = cv.toDataURL('image/png');
+    var ov = el('div', 'bond-ov'), bx = el('div', 'debut-box');
+    var im = new Image(); im.src = url; im.className = 'debut-img'; bx.appendChild(im);
+    var row = el('div', 'row');
+    var sv = el('button', 'btn primary', '保存图片'); sv.onclick = function () { var a = document.createElement('a'); a.href = url; a.download = U.teamName() + '-演唱会.png'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
+    var cl = el('button', 'btn', '关闭'); cl.onclick = function () { ov.remove(); };
+    row.appendChild(sv); row.appendChild(cl); bx.appendChild(row);
+    bx.appendChild(el('p', 'muted small', '手机上如果点「保存」没反应，长按图片就能保存。'));
+    ov.appendChild(bx); ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+
+  // ───── 世界巡演 ─────
+  var sel = '', worldRes = null;
+  function lit() { var c = S().cities; return Object.keys(c).filter(function (k) { return c[k] > 0; }).length; }
+  function renderWorld(box, rerender) {
+    var s = S(), cur = U.team(), n = lit();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '世界巡演'));
+    p.appendChild(el('p', '', '用「演唱会编排」里保存的歌单去各个城市开唱。每座城市的观众口味不同，歌单里有他们喜欢的风格会加分；分数达到门槛就点亮城市，越高星越多。点亮的城市越多，能去的地方越远。'));
+    U.stat(p, [['已点亮', n + ' / ' + CITIES.length], ['总星数', Object.keys(s.cities).reduce(function (t, k) { return t + (s.cities[k] || 0); }, 0) + ' / ' + CITIES.length * 3]]);
+    if (s.world) p.appendChild(el('p', 'mu-rew', '🌍 已完成世界巡演！'));
+    box.appendChild(p);
+    // 地图
+    var mp = el('div', 'panel wt-mapbox');
+    var svg = '<svg viewBox="0 0 360 160" class="wt-map"><rect width="360" height="160" rx="8" fill="#cfe7f5"/>';
+    for (var gx = 0; gx < 360; gx += 30) svg += '<line x1="' + gx + '" x2="' + gx + '" y1="0" y2="160" stroke="#fff" stroke-opacity=".35"/>';
+    for (var gy = 0; gy < 160; gy += 30) svg += '<line y1="' + gy + '" y2="' + gy + '" x1="0" x2="360" stroke="#fff" stroke-opacity=".35"/>';
+    LAND.forEach(function (d) { svg += '<path d="' + d + '" fill="#f4e6c8" stroke="#c9b48a" stroke-width="1" stroke-linejoin="round"/>'; });
+    CITIES.forEach(function (c) {
+      var st = s.cities[c.id] || 0, open = n >= c.need, on = sel === c.id;
+      var fill = st ? '#ef6f93' : open ? '#fff' : '#b9b0a0';
+      svg += '<g class="wt-city' + (open ? ' open' : '') + '" data-id="' + c.id + '"><circle cx="' + c.x + '" cy="' + c.y + '" r="' + (on ? 5.5 : 4) + '" fill="' + fill + '" stroke="#3b2c26" stroke-width="1.2"/>';
+      if (st) svg += '<circle cx="' + c.x + '" cy="' + c.y + '" r="8" fill="none" stroke="#ef6f93" stroke-opacity=".6" class="wt-pulse"/>';
+      svg += '<text x="' + c.x + '" y="' + (c.y - 7) + '" font-size="6.5" text-anchor="middle" fill="#3b2c26" font-weight="700">' + c.n + (st ? ' ' + '★'.repeat(st) : '') + '</text></g>';
+    });
+    svg += '</svg>';
+    mp.innerHTML = svg;
+    mp.querySelector('svg').addEventListener('click', function (e) {
+      var g = e.target.closest('.wt-city'); if (!g) return;
+      sel = g.getAttribute('data-id'); worldRes = null; rerender();
+    });
+    box.appendChild(mp);
+    // 城市详情
+    var city = CITIES.filter(function (c) { return c.id === sel; })[0];
+    var p2 = el('div', 'panel');
+    if (!city) { p2.appendChild(el('p', 'hint', '点地图上的城市查看详情。白点 = 可以去，灰点 = 还要再点亮更多城市，粉点 = 已点亮。')); box.appendChild(p2); return; }
+    var st = s.cities[city.id] || 0, open = n >= city.need;
+    p2.appendChild(el('h2', '', city.n + '（' + city.reg + '）' + (st ? ' ' + '★'.repeat(st) : '')));
+    p2.appendChild(el('p', '', '观众口味：' + city.like.split('').map(function (c) { return TAGN[c]; }).join(' / ') + '　|　点亮门槛 ' + city.th + ' 分（' + (city.th + 6) + ' 分 2 星，' + (city.th + 12) + ' 分 3 星）'));
+    if (!open) { p2.appendChild(el('p', 'hint', '还需要再点亮 ' + (city.need - n) + ' 座城市才能来这里。')); box.appendChild(p2); return; }
+    if (!cur) { p2.appendChild(el('p', 'hint', '先在「队伍」页组好队伍。')); box.appendChild(p2); return; }
+    var songs = s.list.filter(function (x) { return x.type === 'song' || x.type === 'solo'; }).length;
+    if (songs < MIN_SONGS) { p2.appendChild(el('p', 'hint', '先去「演唱会」排一份至少 ' + MIN_SONGS + ' 首歌的歌单。')); box.appendChild(p2); return; }
+    var pre = simulate(s.list, cur.members, city);
+    p2.appendChild(el('p', 'muted', '用当前歌单预估：约 ' + Math.round(pre.score) + ' 分（实际演出会有发挥波动）'));
+    var left = U.roll(s, 'wt', WORLD_DAILY);
+    var go = el('button', 'btn big primary', '✈️ 出发去' + city.n + '（今天还能巡演 ' + Math.max(0, left) + ' 次）');
+    go.disabled = left <= 0;
+    go.onclick = function () {
+      s.wtN++;
+      var res = simulate(s.list, cur.members, city), extra = [];
+      var stars = res.score >= city.th + 12 ? 3 : res.score >= city.th + 6 ? 2 : res.score >= city.th ? 1 : 0;
+      var prev = s.cities[city.id] || 0;
+      if (stars > prev) {
+        s.cities[city.id] = stars;
+        var g = (prev ? 0 : 150 + city.th * 2) + (stars === 3 && prev < 3 ? 200 : 0);
+        if (g) { U.addGems(g); extra.push('◆' + g); }
+        extra.push(prev ? city.n + ' 升到 ' + stars + ' 星！' : '点亮 ' + city.n + '！' + '★'.repeat(stars));
+      } else if (!stars) extra.push('差一点！门槛是 ' + city.th + ' 分，试试调整歌单，加入' + city.like.split('').map(function (c) { return TAGN[c]; }).join(' / ') + '风格的歌。');
+      else extra.push('这次 ' + stars + ' 星，没有超过之前的成绩。');
+      U.addFans(Math.round(res.score * 15));
+      if (!s.world && lit() >= CITIES.length) { s.world = 1; U.addGems(1000); extra.push('🌍 点亮全部城市，完成世界巡演！◆1000'); }
+      worldRes = { res: res, extra: extra, city: city };
+      C.save(); C.refreshHUD();
+      if (window.Meta) Meta.event('world', { stars: stars });
+      if (window.Sound) Sound.play(stars ? 'win' : 'lose');
+      rerender();
+      setTimeout(function () { var r = document.querySelector('.cc-result'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    };
+    p2.appendChild(go);
+    box.appendChild(p2);
+    if (worldRes && worldRes.city.id === city.id) resultBox(box, worldRes.res, worldRes.extra, s.list, city);
+  }
+
+  if (window.Meta && Meta.ACH) {
+    Meta.ACH.push({ id: 'concert1', name: '第一场演唱会', desc: '开 1 场演唱会', reward: 150, test: function (s) { return !!(s.concert && s.concert.last); } });
+    Meta.ACH.push({ id: 'world5', name: '飞行常客', desc: '世界巡演点亮 5 座城市', reward: 300, cur: function (s) { var c = (s.concert && s.concert.cities) || {}; return Object.keys(c).filter(function (k) { return c[k] > 0; }).length; }, max: 5 });
+    Meta.ACH.push({ id: 'worldAll', name: '世界巡演', desc: '点亮全部城市', reward: 800, test: function (s) { return !!(s.concert && s.concert.world); } });
+  }
+
+  window.Concert = { renderConcert: renderConcert, renderWorld: renderWorld, simulate: simulate, CITIES: CITIES, autoList: autoList };
+})();
+
+</script>
+<script>
+/*
+ * v8.2 练习室节奏挑战（音游）
+ *   鼓点和旋律全部由浏览器现场合成（原创节拍），不使用任何真实歌曲。
+ *   四条轨道：电脑按 D F J K，手机点下面的四个按钮（或直接点轨道）。
+ *   判定：Perfect ±60ms / Great ±120ms / Good ±180ms。成绩好可以拿钻石，并让陪练成员好感度 +2。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+  var LANES = 4, KEYS = ['d', 'f', 'j', 'k'], COLORS = ['#ef6f93', '#f6c840', '#5aa7ff', '#7cc96b'];
+  var DIFF = [
+    { id: 'easy', n: '简单', bpm: 96, dens: .45, dbl: 0, speed: 1.8 },
+    { id: 'normal', n: '普通', bpm: 112, dens: .7, dbl: .08, speed: 1.45 },
+    { id: 'hard', n: '困难', bpm: 128, dens: .9, dbl: .2, speed: 1.15 }
+  ];
+  var BEATS = 64, DAILY = 3, REW = { S: 150, A: 100, B: 50, C: 15 };
+  var SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+  function S() { return U.sub('rhythm', { best: {}, plays: 0, partner: '' }); }
+
+  var ac = null, game = null, diffI = 1, mute = false;
+  function ctx() {
+    if (!ac) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function noiseBuf(a) {
+    var b = a.createBuffer(1, a.sampleRate * .3, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  var nb = null;
+  function kick(a, t) { var o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .18); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .25); }
+  function snare(a, t) { var s = a.createBufferSource(); s.buffer = nb; var f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1200; var g = a.createGain(); g.gain.setValueAtTime(.45, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); s.connect(f).connect(g).connect(a.destination); s.start(t); s.stop(t + .2); }
+  function hat(a, t, v) { var s = a.createBufferSource(); s.buffer = nb; var f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; var g = a.createGain(); g.gain.setValueAtTime(v || .14, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); s.connect(f).connect(g).connect(a.destination); s.start(t); s.stop(t + .06); }
+  function bass(a, t, f0, d) { var o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = f0; g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); }
+  function blip(a, t, f0) { var o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = f0; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .14); }
+
+  function chart(d, seed) {
+    var r = U.rngSeed('rh|' + d.id + '|' + seed), notes = [], spb = 60 / d.bpm;
+    for (var b = 4; b < BEATS; b++) {
+      var sub = b % 8 === 7 ? [0, .5] : [0];
+      if (d.id === 'hard' && b % 4 === 1) sub = [0, .5];
+      sub.forEach(function (o) {
+        if (r() > d.dens && o === 0 && b % 2) return;
+        if (r() > d.dens) return;
+        var lane = Math.floor(r() * LANES);
+        notes.push({ t: (b + o) * spb, lane: lane, hit: null });
+        if (r() < d.dbl) notes.push({ t: (b + o) * spb, lane: (lane + 2) % LANES, hit: null });
+      });
+    }
+    return notes;
+  }
+
+  function judge(dt) { dt = Math.abs(dt); return dt <= .06 ? 'Perfect' : dt <= .12 ? 'Great' : dt <= .18 ? 'Good' : null; }
+  var PTS = { Perfect: 100, Great: 70, Good: 40 };
+
+  function start(canvas, onEnd) {
+    var a = ctx(); if (!a) { C.toast('这个浏览器不支持网页音频'); return; }
+    if (!nb) nb = noiseBuf(a);
+    var d = DIFF[diffI], spb = 60 / d.bpm, lead = 2.0;
+    var t0 = a.currentTime + lead;
+    var notes = chart(d, Date.now() % 1000);
+    if (!mute) {
+      var prog = [130.81, 130.81, 174.61, 196];
+      for (var b = 0; b < BEATS + 2; b++) {
+        var t = t0 + b * spb;
+        if (b % 2 === 0) kick(a, t); else snare(a, t);
+        hat(a, t + spb / 2, .1); hat(a, t, .06);
+        if (b % 2 === 0) bass(a, t, prog[Math.floor(b / 8) % 4], spb * 1.6);
+      }
+    }
+    game = { a: a, t0: t0, notes: notes, d: d, score: 0, combo: 0, maxCombo: 0, cnt: { Perfect: 0, Great: 0, Good: 0, Miss: 0 }, fx: [], end: t0 + BEATS * spb + 1, canvas: canvas, onEnd: onEnd, press: [0, 0, 0, 0] };
+    requestAnimationFrame(loop);
+  }
+  function hit(lane) {
+    if (!game) return;
+    var g = game, now = g.a.currentTime - g.t0, best = null, bd = 1;
+    g.press[lane] = performance.now();
+    g.notes.forEach(function (n) { if (n.lane === lane && !n.hit) { var dt = n.t - now; if (Math.abs(dt) < bd) { bd = Math.abs(dt); best = n; } } });
+    if (!best) return;
+    var j = judge(best.t - now);
+    if (!j) return;
+    best.hit = j; g.cnt[j]++; g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
+    g.score += PTS[j] + Math.min(50, g.combo);
+    g.fx.push({ j: j, lane: lane, at: performance.now() });
+    if (!mute) blip(g.a, g.a.currentTime, SCALE[(lane + g.combo) % SCALE.length]);
+  }
+  function loop() {
+    if (!game) return;
+    var g = game, cv = g.canvas;
+    if (!cv.isConnected) { game = null; return; }
+    var x = cv.getContext('2d'), W = cv.width, H = cv.height, now = g.a.currentTime - g.t0;
+    var hitY = H - 70, lw = W / LANES, speed = g.d.speed;
+    x.clearRect(0, 0, W, H);
+    var bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1f1530'); bg.addColorStop(1, '#3b2346');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    for (var l = 0; l < LANES; l++) {
+      x.fillStyle = performance.now() - g.press[l] < 120 ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.03)';
+      x.fillRect(l * lw + 2, 0, lw - 4, H);
+    }
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.globalAlpha = .8; x.beginPath(); x.moveTo(0, hitY); x.lineTo(W, hitY); x.stroke(); x.globalAlpha = 1;
+    for (var l2 = 0; l2 < LANES; l2++) {
+      x.strokeStyle = COLORS[l2]; x.lineWidth = 3; x.beginPath(); x.arc(l2 * lw + lw / 2, hitY, 20, 0, 7); x.stroke();
+      x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '700 14px sans-serif'; x.textAlign = 'center'; x.fillText(KEYS[l2].toUpperCase(), l2 * lw + lw / 2, H - 22);
+    }
+    g.notes.forEach(function (n) {
+      if (n.hit) return;
+      var dt = n.t - now;
+      if (dt < -.18) { n.hit = 'Miss'; g.cnt.Miss++; g.combo = 0; g.fx.push({ j: 'Miss', lane: n.lane, at: performance.now() }); return; }
+      var y = hitY - dt / speed * hitY;
+      if (y < -30) return;
+      var cx = n.lane * lw + lw / 2;
+      x.fillStyle = COLORS[n.lane]; x.beginPath(); x.arc(cx, y, 18, 0, 7); x.fill();
+      x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(cx - 5, y - 5, 5, 0, 7); x.fill();
+    });
+    g.fx = g.fx.filter(function (f) { return performance.now() - f.at < 500; });
+    g.fx.forEach(function (f) {
+      var k = (performance.now() - f.at) / 500;
+      x.globalAlpha = 1 - k; x.fillStyle = f.j === 'Perfect' ? '#ffd34d' : f.j === 'Great' ? '#9fe0ff' : f.j === 'Good' ? '#c8f0b0' : '#ff8080';
+      x.font = '900 18px sans-serif'; x.textAlign = 'center'; x.fillText(f.j, f.lane * lw + lw / 2, hitY - 34 - k * 24);
+      x.globalAlpha = 1;
+    });
+    x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = '800 18px sans-serif'; x.fillText(String(g.score), 12, 28);
+    if (g.combo > 2) { x.textAlign = 'center'; x.font = '900 26px sans-serif'; x.fillStyle = '#ffd34d'; x.fillText(g.combo + ' COMBO', W / 2, 60); }
+    if (now < 0) { x.textAlign = 'center'; x.font = '900 48px sans-serif'; x.fillStyle = '#fff'; x.fillText(String(Math.ceil(-now)), W / 2, H / 2); }
+    if (g.a.currentTime > g.end) { var res = finish(); game = null; g.onEnd(res); return; }
+    requestAnimationFrame(loop);
+  }
+  function finish() {
+    var g = game, total = g.notes.length || 1;
+    var acc = (g.cnt.Perfect + g.cnt.Great * .7 + g.cnt.Good * .4) / total * 100;
+    var grade = acc >= 95 ? 'S' : acc >= 85 ? 'A' : acc >= 70 ? 'B' : 'C';
+    return { score: g.score, acc: Math.round(acc * 10) / 10, grade: grade, cnt: g.cnt, maxCombo: g.maxCombo, total: total, diff: g.d.id };
+  }
+
+  var lastRes = null;
+  function render(box, rerender) {
+    var s = S(), cur = U.team();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '练习室 · 节奏挑战'));
+    p.appendChild(el('p', '', '彩色音符落到白线时按对应轨道：电脑按 D F J K，手机点下面的四个按钮。鼓点和旋律都是游戏现场合成的原创节拍，不是任何真实歌曲。每天前 ' + DAILY + ' 次有奖励，陪练的成员好感度 +2。'));
+    var row = el('div', 'row');
+    DIFF.forEach(function (d, i) { var b = el('button', 'chip' + (diffI === i ? ' active' : ''), d.n + '（' + d.bpm + ' BPM）'); b.onclick = function () { diffI = i; rerender(); }; row.appendChild(b); });
+    p.appendChild(row);
+    if (cur) {
+      var ps = el('select', 'fdinput');
+      cur.members.forEach(function (m) { var o = new Option('陪练：' + m.name, m.card.id); if (s.partner === m.card.id) o.selected = true; ps.appendChild(o); });
+      if (!cur.members.some(function (m) { return m.card.id === s.partner; })) s.partner = cur.members[0].card.id;
+      ps.onchange = function () { s.partner = ps.value; C.save(); };
+      p.appendChild(ps);
+    }
+    var mt = el('label', 'check'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !mute; cb.onchange = function () { mute = !cb.checked; }; mt.appendChild(cb); mt.appendChild(document.createTextNode(' 播放节拍声音'));
+    p.appendChild(mt);
+    var bests = DIFF.map(function (d) { var b = s.best[d.id]; return d.n + ' ' + (b ? b.grade + ' ' + b.acc + '%' : '—'); }).join('　');
+    p.appendChild(el('p', 'hint', '最佳：' + bests));
+    box.appendChild(p);
+    var stage = el('div', 'panel rh-stage');
+    var cv = el('canvas', 'rh-canvas'); cv.width = 360; cv.height = 520;
+    stage.appendChild(cv);
+    var pads = el('div', 'rh-pads');
+    for (var i = 0; i < LANES; i++) {
+      (function (l) {
+        var b = el('button', 'rh-pad', KEYS[l].toUpperCase()); b.style.setProperty('--pc', COLORS[l]);
+        b.addEventListener('pointerdown', function (e) { e.preventDefault(); hit(l); });
+        pads.appendChild(b);
+      })(i);
+    }
+    stage.appendChild(pads);
+    cv.addEventListener('pointerdown', function (e) { var r = cv.getBoundingClientRect(); hit(Math.min(LANES - 1, Math.floor((e.clientX - r.left) / r.width * LANES))); });
+    var go = el('button', 'btn big primary', game ? '演奏中…' : '▶ 开始');
+    go.disabled = !!game;
+    go.onclick = function () {
+      go.disabled = true; go.textContent = '演奏中…'; lastRes = null;
+      var old = box.querySelector('.rh-result'); if (old) old.remove();
+      start(cv, function (res) {
+        var extra = [];
+        var b = s.best[res.diff];
+        if (!b || res.acc > b.acc) { s.best[res.diff] = { acc: res.acc, grade: res.grade, score: res.score }; extra.push('刷新最佳成绩！'); }
+        if (U.roll(s, 'rh', DAILY) > 0) {
+          s.rhN++;
+          var mult = res.diff === 'hard' ? 1.5 : res.diff === 'easy' ? .7 : 1, gems = Math.round(REW[res.grade] * mult);
+          U.addGems(gems); extra.push('◆' + gems);
+          if (window.Bond && s.partner) { Bond.add(s.partner, 2); extra.push((C.BY_ID[s.partner] ? C.BY_ID[s.partner].member.name : '') + ' 好感度 +2'); }
+        } else extra.push('今天的练习奖励已领完，这次是自由练习。');
+        s.plays = (s.plays || 0) + 1;
+        C.save(); C.refreshHUD();
+        if (window.Meta) Meta.event('rhythm', { grade: res.grade });
+        lastRes = { res: res, extra: extra };
+        rerender();
+      });
+    };
+    stage.appendChild(go);
+    box.appendChild(stage);
+    if (lastRes) {
+      var r = lastRes.res, rp = el('div', 'panel rh-result');
+      var hd = el('div', 'mu-rhead'); hd.appendChild(el('div', 'mu-grade g' + r.grade, r.grade));
+      var t = el('div'); t.appendChild(el('h2', '', '准确率 ' + r.acc + '%')); t.appendChild(el('p', 'muted', '分数 ' + r.score + ' · 最大连击 ' + r.maxCombo + ' / ' + r.total)); hd.appendChild(t);
+      rp.appendChild(hd);
+      rp.appendChild(el('p', '', 'Perfect ' + r.cnt.Perfect + ' · Great ' + r.cnt.Great + ' · Good ' + r.cnt.Good + ' · Miss ' + r.cnt.Miss));
+      lastRes.extra.forEach(function (e) { rp.appendChild(el('p', 'mu-rew', e)); });
+      box.appendChild(rp);
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!game || e.repeat) return;
+    var i = KEYS.indexOf((e.key || '').toLowerCase());
+    if (i >= 0) { e.preventDefault(); hit(i); }
+  });
+
+  if (window.Meta && Meta.ACH) {
+    Meta.ACH.push({ id: 'rhythmS', name: '节奏大师', desc: '节奏挑战拿到一次 S', reward: 300, test: function (s) { var b = (s.rhythm && s.rhythm.best) || {}; return Object.keys(b).some(function (k) { return b[k].grade === 'S'; }); } });
+  }
+  window.Rhythm = { render: render, _chart: chart, _hit: hit, _judge: judge, _state: function () { return game; } };
+})();
+
+</script>
+<script>
+/*
+ * v8.2 偶像运动会（游戏里的虚构赛事，每个游戏年度一届）
+ *   短跑：5 秒内狂点 · 射箭：晃动的准星对准靶心按下 · 韵律体操：记住箭头顺序再按出来 · 拔河：在绿色区域里按「嘿咻」
+ *   最终成绩 = 你的操作 60% + 选手能力 40%，和 3 支虚构队伍比名次，拿金银铜牌。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+  var EV = [
+    { id: 'sprint', n: '短跑 60m', icon: '🏃', key: 'dance', desc: '5 秒内尽可能快地点「冲！」（电脑可以按空格）' },
+    { id: 'archery', n: '射箭', icon: '🏹', key: 'visual', desc: '准星会晃来晃去，瞄准靶心时按「放箭」，一共 3 箭' },
+    { id: 'gym', n: '韵律体操', icon: '🎀', key: 'charm', desc: '记住依次亮起的箭头，再按同样的顺序点出来，一共 3 轮' },
+    { id: 'tug', n: '拔河', icon: '🪢', key: 'steady', desc: '指针在绿色区域时按「嘿咻！」用力，8 秒后看绳子在哪边' }
+  ];
+  var NPC = ['Nova Girls', 'PINKY', 'Velvet Moon', 'LUNA-Q', 'ZERO SEVEN', 'Candy Rush', 'Starry 9', 'Mellow Bee'];
+  var DAILY = 3, MEDAL = { 1: { n: '金牌', e: '🥇', g: 150 }, 2: { n: '银牌', e: '🥈', g: 80 }, 3: { n: '铜牌', e: '🥉', g: 40 } };
+
+  function S() { return U.sub('isac', { years: {}, golds: 0, runner: {} }); }
+  function year() { return (C.state().awards && C.state().awards.year) || 1; }
+  function Y() { var s = S(), y = year(); if (!s.years[y]) s.years[y] = {}; return s.years[y]; }
+  function th() { return window.Tour ? Tour.VENUES[Tour.tier()].th : 60; }
+
+  var cur = 'sprint', play = null, last = null;
+  function athlete(team, ev) {
+    if (ev.key === 'steady') return null;
+    var id = S().runner[ev.id];
+    return team.members.filter(function (m) { return m.card.id === id; })[0] || team.members.slice().sort(function (a, b) { return b.stats[ev.key] - a.stats[ev.key]; })[0];
+  }
+  function statOf(team, ev) {
+    if (ev.key === 'steady') return window.Tour ? Tour.teamVal(team.members, 'steady') : 60;
+    return athlete(team, ev).stats[ev.key];
+  }
+  function finishEvent(ev, skill, team, rerender) {
+    var stat = statOf(team, ev), mine = .6 * skill + .4 * stat;
+    var T = th(), r = U.rngSeed('isac|' + year() + '|' + ev.id + '|' + Date.now());
+    var names = NPC.slice().sort(function () { return r() - .5; }).slice(0, 3);
+    var rows = names.map(function (n) { return { n: n, v: Math.round((T * .55 + 18 + r() * 22) * 10) / 10 }; });
+    rows.push({ n: U.teamName(), v: Math.round(mine * 10) / 10, me: true });
+    rows.sort(function (a, b) { return b.v - a.v; });
+    var rank = rows.map(function (x) { return !!x.me; }).indexOf(true) + 1;
+    var y = Y(), prev = y[ev.id], extra = [];
+    if (!prev || rank < prev.rank) y[ev.id] = { rank: rank, v: Math.round(mine * 10) / 10 };
+    var s = S();
+    if (U.roll(s, 'is_' + ev.id, DAILY) > 0) {
+      s['is_' + ev.id + 'N']++;
+      if (MEDAL[rank]) { U.addGems(MEDAL[rank].g); extra.push(MEDAL[rank].e + ' ' + MEDAL[rank].n + ' ◆' + MEDAL[rank].g); }
+      else extra.push('第 4 名，下次加油！');
+      U.addFans(Math.round(mine * 4));
+    } else extra.push('今天这个项目的奖励已领完，这次是友谊赛。');
+    if (rank === 1) {
+      s.golds = (s.golds || 0) + 1;
+      if (window.Festival && Festival.unlock('sports', true)) extra.push('第一块金牌！解锁服装「运动服」');
+      if (window.Bond) { var a = athlete(team, ev); if (a) Bond.add(a.card.id, 3, true); }
+    }
+    last = { ev: ev.id, skill: Math.round(skill), stat: Math.round(stat), rows: rows, rank: rank, extra: extra };
+    C.save(); C.refreshHUD();
+    if (window.Meta) Meta.event('isac', { rank: rank });
+    if (window.Sound) Sound.play(rank === 1 ? 'win' : rank <= 3 ? 'claim' : 'lose');
+    play = null; rerender();
+  }
+
+  // ── 四个小游戏 ──
+  function gameSprint(area, done) {
+    var taps = 0, t0 = 0, end = 5000, runner = el('div', 'is-track'), bar = el('i'), cnt = el('b', 'is-big', '准备…');
+    runner.appendChild(bar); area.appendChild(cnt); area.appendChild(runner);
+    var btn = el('button', 'btn big primary is-tap', '冲！');
+    area.appendChild(btn);
+    function tap(e) { if (e) e.preventDefault(); if (!t0) return; taps++; bar.style.width = Math.min(100, taps * 2.5) + '%'; }
+    btn.addEventListener('pointerdown', tap);
+    var key = function (e) { if (e.code === 'Space') tap(e); }; document.addEventListener('keydown', key);
+    var k = 3; var iv = setInterval(function () {
+      if (k > 0) { cnt.textContent = String(k); k--; return; }
+      if (!t0) { t0 = performance.now(); cnt.textContent = 'GO!'; return; }
+      var left = end - (performance.now() - t0);
+      cnt.textContent = (Math.max(0, left) / 1000).toFixed(1) + ' 秒 · ' + taps + ' 下';
+      if (left <= 0) { clearInterval(iv); document.removeEventListener('keydown', key); btn.disabled = true; done(Math.min(100, taps * 2.5)); }
+    }, 100);
+    return function () { clearInterval(iv); document.removeEventListener('keydown', key); };
+  }
+  function gameArchery(area, done) {
+    var cv = el('canvas', 'is-canvas'); cv.width = 300; cv.height = 300; area.appendChild(cv);
+    var info = el('b', 'is-big', '第 1 / 3 箭'); area.appendChild(info);
+    var btn = el('button', 'btn big primary is-tap', '🏹 放箭'); area.appendChild(btn);
+    var shots = [], t0 = performance.now(), raf = 0, x = cv.getContext('2d');
+    function pos(t) { var k = t / 1000; return { x: 150 + Math.sin(k * 1.7) * 95 + Math.sin(k * 4.3) * 18, y: 150 + Math.cos(k * 1.3) * 85 + Math.sin(k * 3.1) * 20 }; }
+    function draw() {
+      x.clearRect(0, 0, 300, 300);
+      [['#fff', 140], ['#3b2c26', 112], ['#5aa7ff', 84], ['#ef6f93', 56], ['#f6c840', 28]].forEach(function (c) { x.fillStyle = c[0]; x.beginPath(); x.arc(150, 150, c[1], 0, 7); x.fill(); });
+      shots.forEach(function (s) { x.fillStyle = '#2b2b3a'; x.beginPath(); x.arc(s.x, s.y, 5, 0, 7); x.fill(); });
+      var p = pos(performance.now() - t0);
+      x.strokeStyle = '#111'; x.lineWidth = 2.5; x.beginPath(); x.arc(p.x, p.y, 14, 0, 7); x.moveTo(p.x - 22, p.y); x.lineTo(p.x + 22, p.y); x.moveTo(p.x, p.y - 22); x.lineTo(p.x, p.y + 22); x.stroke();
+      raf = requestAnimationFrame(draw);
+    }
+    draw();
+    btn.onclick = function () {
+      var p = pos(performance.now() - t0); shots.push(p);
+      if (shots.length < 3) { info.textContent = '第 ' + (shots.length + 1) + ' / 3 箭'; return; }
+      btn.disabled = true; cancelAnimationFrame(raf); draw(); cancelAnimationFrame(raf);
+      var pts = shots.reduce(function (t, s) { var d = Math.hypot(s.x - 150, s.y - 150); return t + Math.max(0, 10 - Math.floor(d / 14)); }, 0);
+      info.textContent = '总环数 ' + pts + ' / 30';
+      setTimeout(function () { done(pts / 30 * 100); }, 700);
+    };
+    return function () { cancelAnimationFrame(raf); };
+  }
+  function gameGym(area, done) {
+    var A = ['←', '↑', '→', '↓'], info = el('b', 'is-big', '看好箭头…'), show = el('div', 'is-arrow', ''), pad = el('div', 'is-pad');
+    area.appendChild(info); area.appendChild(show); area.appendChild(pad);
+    var round = 0, lens = [4, 5, 6], seq = [], input = [], okN = 0, totN = 0, timers = [], accepting = false;
+    A.forEach(function (a, i) { var b = el('button', 'btn is-key', a); b.onclick = function () { press(i); }; pad.appendChild(b); });
+    var key = function (e) { var m = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, ArrowDown: 3 }[e.key]; if (m !== undefined) { e.preventDefault(); press(m); } };
+    document.addEventListener('keydown', key);
+    function next() {
+      if (round >= lens.length) { document.removeEventListener('keydown', key); done(okN / totN * 100); return; }
+      seq = []; input = []; accepting = false;
+      for (var i = 0; i < lens[round]; i++) seq.push(Math.floor(Math.random() * 4));
+      info.textContent = '第 ' + (round + 1) + ' 轮：记住 ' + seq.length + ' 个箭头';
+      seq.forEach(function (v, i) {
+        timers.push(setTimeout(function () { show.textContent = A[v]; show.classList.add('on'); }, 600 + i * 650));
+        timers.push(setTimeout(function () { show.textContent = ''; show.classList.remove('on'); }, 600 + i * 650 + 420));
+      });
+      timers.push(setTimeout(function () { accepting = true; info.textContent = '轮到你了！按出刚才的顺序'; }, 600 + seq.length * 650));
+    }
+    function press(v) {
+      if (!accepting) return;
+      var i = input.length; input.push(v); totN++;
+      if (seq[i] === v) okN++;
+      show.textContent = A[v]; show.className = 'is-arrow on ' + (seq[i] === v ? 'ok' : 'bad');
+      if (input.length >= seq.length) { accepting = false; round++; timers.push(setTimeout(function () { show.className = 'is-arrow'; show.textContent = ''; next(); }, 600)); }
+    }
+    next();
+    return function () { timers.forEach(clearTimeout); document.removeEventListener('keydown', key); };
+  }
+  function gameTug(area, done) {
+    var info = el('b', 'is-big', '准备…'), meter = el('div', 'is-meter'), zone = el('span', 'is-zone'), needle = el('i'), rope = el('div', 'is-rope'), knot = el('b');
+    meter.appendChild(zone); meter.appendChild(needle); rope.appendChild(knot);
+    area.appendChild(info); area.appendChild(rope); area.appendChild(meter);
+    var btn = el('button', 'btn big primary is-tap', '嘿咻！'); area.appendChild(btn);
+    var posv = 0, t0 = 0, raf = 0, k = 3, iv;
+    function frame() {
+      var t = (performance.now() - t0) / 1000;
+      var ph = (Math.sin(t * 3.2) + 1) / 2; needle.style.left = (ph * 100) + '%'; needle.dataset.ph = ph;
+      posv -= .09; posv = Math.max(-50, Math.min(50, posv));
+      knot.style.left = (50 + posv) + '%';
+      var left = 8 - t; info.textContent = Math.max(0, left).toFixed(1) + ' 秒';
+      if (left <= 0) { btn.disabled = true; done(Math.max(0, Math.min(100, 50 + posv * 1.4))); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function tap(e) { if (e) e.preventDefault(); if (!t0) return; var ph = +needle.dataset.ph || 0; posv += (ph > .38 && ph < .62) ? 3.2 : .6; }
+    btn.addEventListener('pointerdown', tap);
+    var key = function (e) { if (e.code === 'Space') tap(e); }; document.addEventListener('keydown', key);
+    iv = setInterval(function () { if (k > 0) { info.textContent = String(k); k--; return; } clearInterval(iv); t0 = performance.now(); frame(); }, 600);
+    return function () { clearInterval(iv); cancelAnimationFrame(raf); document.removeEventListener('keydown', key); };
+  }
+  var GAMES = { sprint: gameSprint, archery: gameArchery, gym: gameGym, tug: gameTug };
+
+  var stopFn = null;
+  function render(box, rerender) {
+    if (stopFn) { stopFn(); stopFn = null; }
+    var team = U.team(), y = Y(), s = S();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '偶像运动会 · 第 ' + year() + ' 届'));
+    p.appendChild(el('p', '', '一年一届的虚构运动会。四个项目各凭操作和选手能力拿名次（操作 60% + 能力 40%），每个项目每天前 ' + DAILY + ' 次有奖励。第一块金牌解锁服装「运动服」。'));
+    var tbl = el('div', 'is-medals');
+    EV.forEach(function (e) { var r = y[e.id]; tbl.appendChild(el('span', '', e.icon + ' ' + e.n + '：' + (r ? (MEDAL[r.rank] ? MEDAL[r.rank].e : '第 ' + r.rank + ' 名') : '—'))); });
+    p.appendChild(tbl);
+    box.appendChild(p);
+    if (!team) { box.appendChild(el('p', 'hint', '先在「队伍」页组好队伍。')); return; }
+    var chips = el('div', 'chips');
+    EV.forEach(function (e) { var b = el('button', 'chip' + (cur === e.id ? ' active' : ''), e.icon + ' ' + e.n); b.onclick = function () { cur = e.id; play = null; last = null; rerender(); }; chips.appendChild(b); });
+    box.appendChild(chips);
+    var ev = EV.filter(function (e) { return e.id === cur; })[0];
+    var p2 = el('div', 'panel is-stage');
+    p2.appendChild(el('h2', '', ev.icon + ' ' + ev.n));
+    p2.appendChild(el('p', '', ev.desc));
+    if (ev.key !== 'steady') {
+      var a = athlete(team, ev);
+      var sel = el('select', 'fdinput');
+      team.members.forEach(function (m) { var o = new Option('出战：' + m.name + '（' + (window.Stats ? Stats.CN[ev.key] : ev.key) + ' ' + Math.round(m.stats[ev.key]) + '）', m.card.id); if (a && a.card.id === m.card.id) o.selected = true; sel.appendChild(o); });
+      sel.onchange = function () { s.runner[ev.id] = sel.value; C.save(); };
+      p2.appendChild(sel);
+    } else p2.appendChild(el('p', 'muted', '全队一起上，看全队综合实力 ' + Math.round(statOf(team, ev))));
+    var area = el('div', 'is-area');
+    p2.appendChild(area);
+    if (!play) {
+      var go = el('button', 'btn big primary', '开始比赛（今天还有 ' + Math.max(0, U.roll(s, 'is_' + ev.id, DAILY)) + ' 次奖励）');
+      go.onclick = function () { play = ev.id; last = null; rerender(); };
+      area.appendChild(go);
+    } else {
+      stopFn = GAMES[ev.id](area, function (skill) { stopFn = null; finishEvent(ev, skill, team, rerender); });
+    }
+    box.appendChild(p2);
+    if (last && last.ev === ev.id) {
+      var rp = el('div', 'panel');
+      rp.appendChild(el('h2', '', (MEDAL[last.rank] ? MEDAL[last.rank].e + ' ' + MEDAL[last.rank].n : '第 ' + last.rank + ' 名')));
+      rp.appendChild(el('p', 'muted', '操作 ' + last.skill + ' · 能力 ' + last.stat));
+      last.rows.forEach(function (r, i) { rp.appendChild(el('p', r.me ? 'mu-rew' : '', (i + 1) + '. ' + r.n + '　' + r.v)); });
+      last.extra.forEach(function (e) { rp.appendChild(el('p', 'mu-rew', e)); });
+      box.appendChild(rp);
+    }
+  }
+
+  if (window.Meta && Meta.ACH) {
+    Meta.ACH.push({ id: 'isacGold', name: '运动会冠军', desc: '在偶像运动会拿到 1 块金牌', reward: 200, cur: function (s) { return (s.isac && s.isac.golds) || 0; }, max: 1 });
+  }
+  window.ISAC = { render: render, EV: EV, _finish: finishEvent };
+})();
+
+</script>
+<script>
+/*
+ * v8.2 人生四格照相馆
+ *   选 1～4 位成员、选相框，一次拍 4 格（比心 / 耶 / 眨眼 / 可爱 四种姿势），生成一张能保存的四格照。
+ *   画面用的是卡面立绘（自己上传过照片的成员会用照片）。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+  var FRAMES = [
+    { id: 'pink', n: '粉色甜心', bg: '#ffd3df', ink: '#c2456a', deco: '♥' },
+    { id: 'mono', n: '黑白经典', bg: '#1f1f24', ink: '#ffffff', deco: '★' },
+    { id: 'film', n: '复古胶片', bg: '#3b2c26', ink: '#f6d26a', deco: '✦' },
+    { id: 'sky', n: '天空蓝', bg: '#cfe4fb', ink: '#3f6fd8', deco: '☁' },
+    { id: 'lemon', n: '柠檬汽水', bg: '#fff0a8', ink: '#c98a00', deco: '✿' }
+  ];
+  var POSES = [
+    { id: 'heart', n: '比心', eye: 'happy', mouth: 'smile', deco: 'heart' },
+    { id: 'v', n: '耶', eye: 'round', mouth: 'open', deco: 'v' },
+    { id: 'wink', n: '眨眼', eye: 'wink', mouth: 'cat', deco: 'star' },
+    { id: 'cute', n: '可爱', eye: 'happy', mouth: 'cat', deco: 'blush' }
+  ];
+  function S() { return U.sub('booth', { pick: [], frame: 'pink', shots: 0 }); }
+  function loadImg(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
+  function svgImg(svg) { return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
+  function cover(x, im, dx, dy, dw, dh) {
+    var s = Math.max(dw / im.width, dh * .94 / im.height), w = im.width * s, h = im.height * s;
+    x.save(); x.beginPath(); x.rect(dx, dy, dw, dh); x.clip(); x.drawImage(im, dx + (dw - w) / 2, dy + dh - h, w, h); x.restore();
+  }
+  function heart(x, cx, cy, r, col) {
+    x.fillStyle = col; x.beginPath(); x.moveTo(cx, cy + r * .9);
+    x.bezierCurveTo(cx - r * 1.6, cy - r * .2, cx - r * .6, cy - r * 1.3, cx, cy - r * .4);
+    x.bezierCurveTo(cx + r * .6, cy - r * 1.3, cx + r * 1.6, cy - r * .2, cx, cy + r * .9); x.fill();
+  }
+  function star(x, cx, cy, R, col) {
+    x.fillStyle = col; x.beginPath();
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * .45 : R; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+    x.closePath(); x.fill();
+  }
+
+  function shoot(cards, frame) {
+    var W = 640, FW = 560, FH = 400, GAP = 26, TOP = 70, H = TOP + 4 * FH + 3 * GAP + 150;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var jobs = [];
+    POSES.forEach(function (p) {
+      cards.forEach(function (c) { jobs.push(svgImg(window.Avatar.svg(c.id, c.group.c1, c.group.c2, { eye: p.eye, mouth: p.mouth }))); });
+    });
+    var photos = Promise.all(cards.map(function (c) { return C.findImage(c).then(function (u) { return u ? loadImg(u) : null; }); }));
+    return Promise.all([Promise.all(jobs), photos]).then(function (r) {
+      var imgs = r[0], ph = r[1];
+      x.fillStyle = frame.bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = frame.ink; x.textAlign = 'center';
+      x.font = '900 34px "Arial Black","PingFang SC",sans-serif'; x.fillText('PHOTO BOOTH', W / 2, 48);
+      POSES.forEach(function (p, pi) {
+        var fy = TOP + pi * (FH + GAP), fx = (W - FW) / 2;
+        x.fillStyle = '#fff'; x.fillRect(fx, fy, FW, FH);
+        var n = cards.length, cw = FW / n;
+        cards.forEach(function (c, ci) {
+          var im = ph[ci] || imgs[pi * n + ci];
+          x.save(); x.translate(fx + ci * cw + cw / 2, fy + FH / 2); x.rotate(((pi + ci) % 3 - 1) * .02); x.translate(-(fx + ci * cw + cw / 2), -(fy + FH / 2));
+          if (im) cover(x, im, fx + ci * cw, fy, cw, FH);
+          x.restore();
+          var cx = fx + ci * cw + cw / 2;
+          if (p.deco === 'heart') { heart(x, cx + cw * .28, fy + FH * .7, Math.min(26, cw * .12), '#ff5f8f'); heart(x, cx - cw * .3, fy + FH * .25, Math.min(16, cw * .08), '#ff9ec4'); }
+          if (p.deco === 'v') { x.font = '900 ' + Math.round(Math.min(46, cw * .22)) + 'px sans-serif'; x.fillStyle = '#ffd34d'; x.strokeStyle = '#3b2c26'; x.lineWidth = 3; x.strokeText('V', cx + cw * .28, fy + FH * .78); x.fillText('V', cx + cw * .28, fy + FH * .78); }
+          if (p.deco === 'star') { star(x, cx + cw * .3, fy + FH * .22, Math.min(22, cw * .1), '#ffd34d'); star(x, cx - cw * .32, fy + FH * .7, Math.min(14, cw * .07), '#fff6b8'); }
+          if (p.deco === 'blush') { x.globalAlpha = .55; x.fillStyle = '#ff7c9c'; x.beginPath(); x.ellipse(cx - cw * .17, fy + FH * .58, cw * .07, cw * .035, 0, 0, 7); x.ellipse(cx + cw * .17, fy + FH * .58, cw * .07, cw * .035, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+        });
+        x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(fx + 10, fy + FH - 34, 70, 24);
+        x.fillStyle = '#fff'; x.font = '700 15px "PingFang SC","Microsoft YaHei",sans-serif'; x.textAlign = 'center'; x.fillText(p.n, fx + 45, fy + FH - 17);
+      });
+      var by = TOP + 4 * FH + 3 * GAP;
+      x.fillStyle = frame.ink; x.textAlign = 'center';
+      x.font = '900 30px "PingFang SC","Microsoft YaHei",sans-serif';
+      x.fillText(cards.map(function (c) { return c.member.name; }).join(' · '), W / 2, by + 56);
+      x.font = '600 22px sans-serif'; x.fillText(C.today().replace(/-/g, '.') + '　' + frame.deco + ' ' + U.teamName(), W / 2, by + 96);
+      x.font = '500 15px sans-serif'; x.globalAlpha = .7; x.fillText('K-POP 女团抽卡 · 四格照相馆', W / 2, by + 128); x.globalAlpha = 1;
+      for (var i = 0; i < 10; i++) { x.fillStyle = frame.ink; x.globalAlpha = .35; x.font = '700 20px sans-serif'; x.fillText(frame.deco, 20 + Math.random() * (W - 40), 14 + Math.random() * 40); }
+      x.globalAlpha = 1;
+      try { return cv.toDataURL('image/png'); } catch (e) { return null; }
+    });
+  }
+
+  var gfilter = '', lastUrl = null;
+  function render(box, rerender) {
+    var s = S(), st = C.state();
+    s.pick = s.pick.filter(function (id) { return st.owned[id] && C.BY_ID[id]; });
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '人生四格照相馆'));
+    p.appendChild(el('p', '', '选 1～4 位成员和相框，一次拍 4 格：比心、耶、眨眼、可爱。拍好可以保存到相册。立绘会换上她们现在的服装；上传过照片的成员会用照片。'));
+    var chosen = el('div', 'mu-chosen');
+    s.pick.forEach(function (id) { var c = C.BY_ID[id]; var ch = el('span', 'mu-chip', c.member.name + ' ✕'); ch.onclick = function () { s.pick.splice(s.pick.indexOf(id), 1); C.save(); rerender(); }; chosen.appendChild(ch); });
+    if (!s.pick.length) chosen.appendChild(el('span', 'muted', '还没选人'));
+    p.appendChild(chosen);
+    var tools = el('div', 'row');
+    var gs = el('select', 'fdinput');
+    gs.appendChild(new Option('从哪个团挑人？', ''));
+    C.GROUPS.forEach(function (g) { var n = C.CARDS.filter(function (c) { return c.group.id === g.id && st.owned[c.id]; }).length; if (n) { var o = new Option(g.name + '（' + n + '）', g.id); if (gfilter === g.id) o.selected = true; gs.appendChild(o); } });
+    gs.onchange = function () { gfilter = gs.value; rerender(); };
+    tools.appendChild(gs);
+    var tm = el('button', 'btn small', '用队伍前 4 人');
+    tm.onclick = function () { var t = window.Team ? Team._state() : { slots: [] }; s.pick = (t.slots || []).filter(function (id) { return st.owned[id]; }).slice(0, 4); C.save(); rerender(); };
+    tools.appendChild(tm);
+    p.appendChild(tools);
+    if (gfilter) {
+      var row = el('div', 'mu-pickrow');
+      C.CARDS.filter(function (c) { return c.group.id === gfilter && st.owned[c.id]; }).forEach(function (c) {
+        var on = s.pick.indexOf(c.id) >= 0;
+        var b = el('button', 'chip' + (on ? ' on' : ''), c.member.name);
+        b.onclick = function () { if (on) s.pick.splice(s.pick.indexOf(c.id), 1); else if (s.pick.length >= 4) { C.toast('最多 4 人'); return; } else s.pick.push(c.id); C.save(); rerender(); };
+        row.appendChild(b);
+      });
+      p.appendChild(row);
+    }
+    p.appendChild(el('h4', '', '相框'));
+    var fr = el('div', 'fx-chips');
+    FRAMES.forEach(function (f) { var b = el('button', 'chip' + (s.frame === f.id ? ' on' : ''), f.deco + ' ' + f.n); b.onclick = function () { s.frame = f.id; C.save(); rerender(); }; fr.appendChild(b); });
+    p.appendChild(fr);
+    var go = el('button', 'btn big primary', '📸 咔嚓！拍四格');
+    go.disabled = !s.pick.length;
+    go.onclick = function () {
+      go.disabled = true; go.textContent = '冲洗中…';
+      var frame = FRAMES.filter(function (f) { return f.id === s.frame; })[0] || FRAMES[0];
+      shoot(s.pick.map(function (id) { return C.BY_ID[id]; }), frame).then(function (url) {
+        s.shots = (s.shots || 0) + 1; C.save();
+        lastUrl = url;
+        if (window.Meta) Meta.event('booth');
+        if (window.Sound) Sound.play('claim');
+        rerender();
+      });
+    };
+    p.appendChild(go);
+    box.appendChild(p);
+    if (lastUrl) {
+      var p2 = el('div', 'panel bt-out');
+      var im = new Image(); im.src = lastUrl; im.className = 'bt-img'; p2.appendChild(im);
+      var r = el('div', 'row');
+      var sv = el('button', 'btn primary', '保存图片'); sv.onclick = function () { var a = document.createElement('a'); a.href = lastUrl; a.download = '四格照-' + C.today() + '.png'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); };
+      var again = el('button', 'btn', '再拍一张'); again.onclick = function () { go.click(); };
+      r.appendChild(sv); r.appendChild(again); p2.appendChild(r);
+      p2.appendChild(el('p', 'muted small', '手机上如果点「保存」没反应，长按图片就能保存。'));
+      box.appendChild(p2);
+    }
+  }
+  if (window.Meta && Meta.ACH) Meta.ACH.push({ id: 'booth1', name: '咔嚓！', desc: '在四格照相馆拍 1 张照片', reward: 100, cur: function (s) { return (s.booth && s.booth.shots) || 0; }, max: 1 });
+  window.Booth = { render: render, shoot: shoot };
+})();
+
+</script>
+<script>
+/*
+ * v8.2 好友互访（不需要服务器）
+ *   主页码：把你的队伍、队徽、展示柜里的小卡、最佳翻唱、称号压成一段文字，发给朋友；朋友粘贴就能逛你的主页。
+ *   留言码：逛朋友主页时可以写一句留言，生成留言码发回给对方，对方粘贴后就会出现在留言板上。
+ *   主页码里只有游戏里的数据（卡的编号、分数等），不包含你上传的照片。
+ */
+(function () {
+  'use strict';
+  var C = window.Core, U = window.HubUtil, el = C.el;
+  var MAX_SHOW = 9;
+
+  function S() {
+    var v = U.sub('visit', { pid: '', show: [], msgs: [], seen: {} });
+    if (!v.pid) { v.pid = Math.random().toString(36).slice(2, 10); C.save(); }
+    return v;
+  }
+  // ── 编码 ──
+  function b64u(bytes) { var s = '', CH = 0x8000; for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var bin = atob(t), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  function stream(bytes, St) { var cs = new St('deflate-raw'), w = cs.writable.getWriter(); w.write(bytes); w.close(); return new Response(cs.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+  function pack(prefix, obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (window.CompressionStream) return stream(bytes, CompressionStream).then(function (z) { return prefix + 'Z-' + b64u(z); }, function () { return prefix + 'J-' + b64u(bytes); });
+    return Promise.resolve(prefix + 'J-' + b64u(bytes));
+  }
+  function unpack(prefix, text) {
+    text = String(text || '').replace(/\s+/g, '');
+    var m = new RegExp('^' + prefix + '([ZJ])-([A-Za-z0-9_-]+)$').exec(text);
+    if (!m) return Promise.reject(new Error('格式不对，请检查有没有复制完整'));
+    var bytes; try { bytes = unb64u(m[2]); } catch (e) { return Promise.reject(new Error('内容不完整，可能少复制了一段')); }
+    var p = m[1] === 'J' ? Promise.resolve(bytes) : (window.DecompressionStream ? stream(bytes, DecompressionStream) : Promise.reject(new Error('这个浏览器太旧，读不了，换新版 Chrome / Safari 试试')));
+    return p.then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }).catch(function (e) { throw e && e.message && /浏览器/.test(e.message) ? e : new Error('内容无法解析，可能复制不完整'); });
+  }
+
+  // ── 我的主页数据 ──
+  function autoShow() {
+    var st = C.state(), R = { SSR: 3, SR: 2, R: 1, N: 0 };
+    var fav = (st.fav || []).filter(function (id) { return st.owned[id]; });
+    var rest = C.CARDS.filter(function (c) { return st.owned[c.id] && fav.indexOf(c.id) < 0; })
+      .sort(function (a, b) { return (window.Bond ? Bond.pts(b.id) - Bond.pts(a.id) : 0) || R[b.rarity] - R[a.rarity] || (st.owned[b.id] - st.owned[a.id]); })
+      .map(function (c) { return c.id; });
+    return fav.concat(rest).slice(0, MAX_SHOW);
+  }
+  function showList() { var v = S(), st = C.state(); var l = v.show.filter(function (id) { return st.owned[id]; }); return l.length ? l : autoShow(); }
+  function profile() {
+    var st = C.state(), v = S(), t = window.Team ? Team._state() : { slots: [], pos: [] }, d = st.debut || {};
+    var fx = st.cardFx || {}, look = st.outfit || {};
+    var covers = ((st.music && st.music.covers) || []).slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (c) { return [c.t, c.ver, c.score, c.grade, c.by]; });
+    var ach = st.ach ? Object.keys(st.ach).length : 0;
+    return {
+      v: 1, p: v.pid, n: U.teamName(), c: d.color || '#ef6f93', sh: d.shape || 'circle', ic: d.icon || '', sl: (d.slogan || '').slice(0, 30), dd: d.date || '',
+      t: (t.slots || []).slice(0, 12).map(function (id, i) { return [id, (t.pos || [])[i] || 'free', look[id] || '']; }),
+      s: showList().map(function (id) { return [id, st.owned[id] || 1, fx[id] || '', look[id] || '', window.Bond ? Bond.level(id) : 0]; }),
+      o: C.CARDS.filter(function (c) { return st.owned[c.id]; }).length, a: ach,
+      cv: covers, mt: window.Music ? Music.mainTitle() : '',
+      w: st.concert && st.concert.cities ? Object.keys(st.concert.cities).filter(function (k) { return st.concert.cities[k] > 0; }).length : 0,
+      ti: window.Festival ? Festival.titles().slice(0, 3) : [], at: C.today()
+    };
+  }
+
+  // ── 渲染一个主页（自己预览 / 朋友的） ──
+  var PN = { vocal: '主唱', dance: '主舞', rap: 'Rap', visual: '门面', charm: 'C 位', free: '成员' };
+  function profileEl(pr, guest) {
+    var wrap = el('div', 'vs-profile');
+    wrap.style.setProperty('--vc', pr.c || '#ef6f93');
+    var head = el('div', 'panel vs-head');
+    var emb = el('div', 'debut-emb');
+    if (window.Debut) emb.innerHTML = Debut.emblem({ color: pr.c, shape: pr.sh, icon: pr.ic }, pr.n);
+    head.appendChild(emb);
+    var info = el('div', 'vs-info');
+    info.appendChild(el('h2', '', pr.n || '神秘女团'));
+    if (pr.sl) info.appendChild(el('p', 'muted', '「' + pr.sl + '」'));
+    var tags = el('div', 'mu-tags');
+    (pr.ti || []).forEach(function (t) { tags.appendChild(el('span', 'mu-tag', '🏅 ' + t)); });
+    if (pr.mt) tags.appendChild(el('span', 'mu-tag', '💿 主打《' + pr.mt + '》'));
+    if (pr.dd) tags.appendChild(el('span', 'mu-tag', '🎉 出道 ' + pr.dd));
+    info.appendChild(tags);
+    head.appendChild(info);
+    wrap.appendChild(head);
+    var stp = el('div', 'panel');
+    U.stat(stp, [['收集', (pr.o || 0) + ' / ' + C.CARDS.length], ['成就', pr.a || 0], ['巡演城市', pr.w || 0]]);
+    wrap.appendChild(stp);
+    if (pr.t && pr.t.length) {
+      var tp = el('div', 'panel');
+      tp.appendChild(el('h3', '', '队伍阵容'));
+      var row = el('div', 'vs-team');
+      pr.t.forEach(function (x) {
+        var c = C.BY_ID[x[0]]; if (!c) return;
+        var m = el('div', 'vs-mem');
+        var av = el('div', 'mini-av'); av.innerHTML = window.Avatar.svg(c.id, c.group.c1, c.group.c2, x[2] ? { outfit: x[2] } : undefined);
+        m.appendChild(av); m.appendChild(el('b', '', c.member.name)); m.appendChild(el('small', 'muted', PN[x[1]] || '成员'));
+        row.appendChild(m);
+      });
+      tp.appendChild(row);
+      wrap.appendChild(tp);
+    }
+    if (pr.s && pr.s.length) {
+      var sp = el('div', 'panel');
+      sp.appendChild(el('h3', '', '展示柜'));
+      var g = el('div', 'grid vs-show');
+      pr.s.forEach(function (x) {
+        var c = C.BY_ID[x[0]]; if (!c) return;
+        var ce = C.cardEl(c, { count: x[1], fx: x[2] || 'auto', look: x[3] || null, guest: guest, noPhoto: guest });
+        if (guest && x[4]) { var h = el('div', 'bond-heart', '♥' + x[4]); ce.appendChild(h); }
+        g.appendChild(ce);
+      });
+      sp.appendChild(g);
+      wrap.appendChild(sp);
+    }
+    if (pr.cv && pr.cv.length) {
+      var cp = el('div', 'panel');
+      cp.appendChild(el('h3', '', '最佳翻唱'));
+      pr.cv.forEach(function (c) {
+        var a = window.Music ? Music.ARR.filter(function (q) { return q.id === c[1]; })[0] : null;
+        var r = el('p', '', '《' + c[0] + '》' + (a && a.ver ? '(' + a.ver + ')' : '') + '　'); r.appendChild(el('span', 'mu-best g' + c[3], c[3] + ' ' + c[2])); r.appendChild(el('small', 'muted', '　原唱 ' + c[4]));
+        cp.appendChild(r);
+      });
+      wrap.appendChild(cp);
+    }
+    return wrap;
+  }
+
+  var mode = 'mine', visitPr = null, visitErr = '', showEdit = false, gf = '';
+  function render(box, rerender) {
+    var v = S();
+    U.chips(box, [{ id: 'mine', label: '我的主页' }, { id: 'visit', label: '逛朋友主页' }], mode, function (id) { mode = id; rerender(); });
+    if (mode === 'mine') renderMine(box, rerender); else renderVisit(box, rerender);
+  }
+  function renderMine(box, rerender) {
+    var v = S(), st = C.state();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '我的主页'));
+    p.appendChild(el('p', '', '把主页码发给朋友（微信、私信都行），对方在「逛朋友主页」里粘贴就能看到你的队伍、展示柜和最佳翻唱。主页码只包含游戏数据，不包含你上传的照片。'));
+    var row = el('div', 'row');
+    var cp = el('button', 'btn primary', '复制主页码');
+    var ta = el('textarea', 'codebox'); ta.rows = 3; ta.readOnly = true; ta.className = 'codebox hidden';
+    cp.onclick = function () {
+      pack('KGP1', profile()).then(function (code) {
+        ta.value = code; ta.classList.remove('hidden'); ta.select();
+        var ok = function () { C.toast('主页码已复制（' + Math.round(code.length / 102.4) / 10 + ' KB）'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () { try { document.execCommand('copy'); } catch (_) { } ok(); });
+        else { try { document.execCommand('copy'); } catch (_) { } ok(); }
+      });
+    };
+    var ed = el('button', 'btn', showEdit ? '完成' : '编辑展示柜');
+    ed.onclick = function () { showEdit = !showEdit; if (showEdit && !v.show.length) v.show = autoShow(); rerender(); };
+    row.appendChild(cp); row.appendChild(ed);
+    p.appendChild(row); p.appendChild(ta);
+    box.appendChild(p);
+    if (showEdit) {
+      var pe = el('div', 'panel');
+      pe.appendChild(el('h3', '', '展示柜（最多 ' + MAX_SHOW + ' 张，点卡片放入 / 取出）'));
+      var gs = el('select', 'fdinput');
+      gs.appendChild(new Option('选择一个团', ''));
+      C.GROUPS.forEach(function (g) { var n = C.CARDS.filter(function (c) { return c.group.id === g.id && st.owned[c.id]; }).length; if (n) { var o = new Option(g.name + '（' + n + '）', g.id); if (gf === g.id) o.selected = true; gs.appendChild(o); } });
+      gs.onchange = function () { gf = gs.value; rerender(); };
+      pe.appendChild(gs);
+      var chosen = el('div', 'mu-chosen');
+      v.show.forEach(function (id) { var c = C.BY_ID[id]; if (!c) return; var ch = el('span', 'mu-chip', c.member.name + ' ✕'); ch.onclick = function () { v.show.splice(v.show.indexOf(id), 1); C.save(); rerender(); }; chosen.appendChild(ch); });
+      pe.appendChild(chosen);
+      if (gf) {
+        var rw = el('div', 'mu-pickrow');
+        C.CARDS.filter(function (c) { return c.group.id === gf && st.owned[c.id]; }).forEach(function (c) {
+          var on = v.show.indexOf(c.id) >= 0, b = el('button', 'chip' + (on ? ' on' : ''), c.member.name);
+          b.onclick = function () { if (on) v.show.splice(v.show.indexOf(c.id), 1); else if (v.show.length >= MAX_SHOW) { C.toast('最多 ' + MAX_SHOW + ' 张'); return; } else v.show.push(c.id); C.save(); rerender(); };
+          rw.appendChild(b);
+        });
+        pe.appendChild(rw);
+      }
+      box.appendChild(pe);
+    }
+    // 留言板
+    var mp = el('div', 'panel');
+    mp.appendChild(el('h3', '', '留言板（' + v.msgs.length + '）'));
+    var mi = el('textarea', 'codebox'); mi.rows = 2; mi.placeholder = '朋友发来的留言码（KGM1- 开头）粘贴到这里';
+    mp.appendChild(mi);
+    var ib = el('button', 'btn small', '收下留言');
+    ib.onclick = function () {
+      unpack('KGM1', mi.value).then(function (m) {
+        if (!m || m.to !== v.pid) { C.toast('这条留言不是写给你的主页的'); return; }
+        var key = m.id || (m.f + m.at + m.t);
+        if (v.seen[key]) { C.toast('这条留言已经收过了'); return; }
+        v.seen[key] = 1; v.msgs.unshift({ f: String(m.f || '神秘访客').slice(0, 16), t: String(m.t || '').slice(0, 80), at: m.at || C.today() });
+        if (v.msgs.length > 40) v.msgs.length = 40;
+        C.save(); C.toast('收到一条留言！'); rerender();
+      }, function (e) { C.toast(e.message); });
+    };
+    mp.appendChild(ib);
+    v.msgs.forEach(function (m) { var r = el('div', 'vs-msg'); r.appendChild(el('b', '', m.f)); r.appendChild(el('span', '', m.t)); r.appendChild(el('small', 'muted', m.at)); mp.appendChild(r); });
+    box.appendChild(mp);
+    box.appendChild(el('h3', 'vs-preview-t', '预览：朋友看到的样子'));
+    box.appendChild(profileEl(profile(), false));
+  }
+  function renderVisit(box, rerender) {
+    var v = S();
+    var p = el('div', 'panel');
+    p.appendChild(el('h2', '', '逛朋友主页'));
+    var ta = el('textarea', 'codebox'); ta.rows = 3; ta.placeholder = '把朋友的主页码（KGP1- 开头）粘贴到这里';
+    p.appendChild(ta);
+    var b = el('button', 'btn primary', '去逛逛');
+    b.onclick = function () {
+      unpack('KGP1', ta.value).then(function (pr) {
+        if (!pr || !pr.n) throw new Error('内容不完整');
+        visitPr = pr; visitErr = ''; if (window.Meta) Meta.event('visit'); C.state().visit.visited = (C.state().visit.visited || 0) + 1; C.save(); rerender();
+      }, function (e) { visitPr = null; visitErr = e.message; rerender(); });
+    };
+    p.appendChild(b);
+    if (visitErr) p.appendChild(el('p', 'hint', visitErr));
+    box.appendChild(p);
+    if (!visitPr) return;
+    if (visitPr.p === v.pid) box.appendChild(el('p', 'hint', '这是你自己的主页码哦。'));
+    box.appendChild(profileEl(visitPr, true));
+    var mp = el('div', 'panel');
+    mp.appendChild(el('h3', '', '给 TA 留言'));
+    var nm = el('input', 'fdinput'); nm.type = 'text'; nm.maxLength = 16; nm.placeholder = '你的名字'; nm.value = U.teamName();
+    var tx = el('input', 'fdinput'); tx.type = 'text'; tx.maxLength = 80; tx.placeholder = '想说的话（最多 80 字）';
+    mp.appendChild(nm); mp.appendChild(tx);
+    var out = el('textarea', 'codebox hidden'); out.rows = 2; out.readOnly = true;
+    var gb = el('button', 'btn small', '生成留言码');
+    gb.onclick = function () {
+      if (!tx.value.trim()) { C.toast('先写点什么吧'); return; }
+      pack('KGM1', { to: visitPr.p, f: nm.value.trim() || '神秘访客', t: tx.value.trim(), at: C.today(), id: Math.random().toString(36).slice(2, 10) }).then(function (code) {
+        out.value = code; out.classList.remove('hidden'); out.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { C.toast('留言码已复制，发给 TA 吧'); }, function () { });
+      });
+    };
+    mp.appendChild(gb); mp.appendChild(out);
+    mp.appendChild(el('p', 'muted small', '把留言码发给 TA，TA 在「我的主页 → 留言板」里粘贴就能看到。'));
+    box.appendChild(mp);
+  }
+  if (window.Meta && Meta.ACH) Meta.ACH.push({ id: 'visit1', name: '串门', desc: '逛 1 次朋友的主页', reward: 100, cur: function (s) { return (s.visit && s.visit.visited) || 0; }, max: 1 });
+  window.Visit = { render: render, profile: profile, pack: pack, unpack: unpack };
+})();
+
+</script>
+<script>
+/*
  * 「活动」「粉丝」两个页面的总控：每个页面里用小标签切换不同的玩法。
  */
 (function () {
@@ -9353,7 +11000,12 @@ window.SONGS = {
         { id: 'cb', label: '回归打歌', mod: function () { return window.Comeback; } },
         { id: 'disc', label: '专辑小卡', mod: function () { return window.Album; } },
         { id: 'solo', label: '个人活动', mod: function () { return window.Solo; } },
-        { id: 'aw', label: '颁奖典礼', mod: function () { return window.Awards; } }
+        { id: 'aw', label: '颁奖典礼', mod: function () { return window.Awards; } },
+        { id: 'concert', label: '演唱会', mod: function () { return window.Concert; }, fn: 'renderConcert' },
+        { id: 'world', label: '世界巡演', mod: function () { return window.Concert; }, fn: 'renderWorld' },
+        { id: 'rhythm', label: '练习室', mod: function () { return window.Rhythm; } },
+        { id: 'isac', label: '运动会', mod: function () { return window.ISAC; } },
+        { id: 'fest', label: '节日活动', mod: function () { return window.Festival; }, fn: 'renderFest' }
       ]
     },
     fan: {
@@ -9361,7 +11013,10 @@ window.SONGS = {
       subs: [
         { id: 'fd', label: '粉丝团', mod: function () { return window.Fandom; } },
         { id: 'fc', label: '直拍', mod: function () { return window.Fandom; }, fn: 'renderFancam' },
-        { id: 'cp', label: '搭档 CP', mod: function () { return window.CP; } }
+        { id: 'cp', label: '搭档 CP', mod: function () { return window.CP; } },
+        { id: 'ward', label: '衣橱', mod: function () { return window.Festival; }, fn: 'renderWard' },
+        { id: 'booth', label: '四格照相馆', mod: function () { return window.Booth; } },
+        { id: 'visit', label: '好友互访', mod: function () { return window.Visit; } }
       ]
     },
     music: {
@@ -9419,7 +11074,7 @@ window.SONGS = {
 
   var LIST = [
     ['auto', '自动'], ['rainbow', '彩虹镭射'], ['glitter', '碎钻闪粉'],
-    ['star', '星光'], ['gold', '金箔'], ['heart', '爱心'], ['gloss', '亮面'], ['none', '无']
+    ['star', '星光'], ['gold', '金箔'], ['heart', '爱心'], ['snow', '雪花'], ['firework', '烟花'], ['pumpkin', '南瓜糖果'], ['gloss', '亮面'], ['none', '无']
   ];
   var AUTO = { SSR: 'rainbow', SR: 'star', R: 'gloss', N: 'gloss' };
   var ALL = LIST.map(function (x) { return 'fx-' + x[0]; });
@@ -9441,15 +11096,18 @@ window.SONGS = {
     ents.forEach(function (e) { e.target.classList.toggle('inview', e.isIntersecting); });
   }, { rootMargin: '60px' }) : null;
 
-  function apply(root, card) {
+  function apply(root, card, ov) {
     ALL.forEach(function (c) { root.classList.remove(c); });
-    root.classList.add('fx-' + fxOf(card));
+    ov = ov || root.getAttribute('data-fxov');
+    var v = ov && ov !== 'auto' ? ov : (ov === 'auto' ? (AUTO[card.rarity] || 'gloss') : fxOf(card));
+    root.classList.add('fx-' + v);
   }
 
-  function decorate(root, card, locked) {
+  function decorate(root, card, locked, ov) {
     if (locked) return;
     var inn = root.querySelector('.card-in');
     if (!inn) return;
+    if (ov) root.setAttribute('data-fxov', ov);
     apply(root, card);
     inn.appendChild(el('div', 'holo'));
     inn.appendChild(el('div', 'glare'));
@@ -9585,7 +11243,9 @@ window.SONGS = {
       chips.innerHTML = '';
       var cur = choice(card);
       LIST.forEach(function (it) {
-        if (it[0] === 'heart' && !(window.Bond && Bond.level(card.id) >= 3) && cur !== 'heart') return;
+        var FE = window.Festival;
+        if (it[0] === 'heart' && !(window.Bond && Bond.level(card.id) >= 3) && !(FE && FE.fxOwned('heart')) && cur !== 'heart') return;
+        if (/^(snow|firework|pumpkin)$/.test(it[0]) && !(FE && FE.fxOwned(it[0])) && cur !== it[0]) return;
         var label = it[0] === 'auto' ? '自动（' + (LIST.filter(function (x) { return x[0] === (AUTO[card.rarity] || 'gloss'); })[0][1]) + '）' : it[1];
         var b = el('button', 'chip' + (cur === it[0] ? ' on' : ''), label);
         b.onclick = function () {
@@ -9606,11 +11266,11 @@ window.SONGS = {
     if (window.Avatar && Avatar.LOOKS) {
       box.appendChild(el('h4', '', '换装'));
       var oc = el('div', 'fx-chips');
-      var LN = { uniform: '水手服', stage: '舞台装', school: '校服西装', casual: '卫衣便服' };
+      var LN = (window.Festival && Festival.LN) || { uniform: '水手服', stage: '舞台装', school: '校服西装', casual: '卫衣便服' };
       function drawO() {
         oc.innerHTML = '';
         var s = C.state(), cur = (s.outfit || {})[card.id] || '';
-        [['', '默认（' + LN[Avatar.autoLook(card.id)] + '）']].concat(Avatar.LOOKS.map(function (k) { return [k, LN[k]]; })).forEach(function (it) {
+        [['', '默认（' + LN[Avatar.autoLook(card.id)] + '）']].concat((Avatar.ALL_LOOKS || Avatar.LOOKS).filter(function (k) { return !window.Festival || Festival.owned(k) || cur === k; }).map(function (k) { return [k, LN[k]]; })).forEach(function (it) {
           var b = el('button', 'chip' + (cur === it[0] ? ' on' : ''), it[1]);
           b.onclick = function () {
             s.outfit = s.outfit || {};
@@ -9819,6 +11479,7 @@ window.SONGS = {
     b.talk[card.id] = C.today();
     add(card.id, TALK);
     C.save();
+    if (window.Meta) Meta.event('talk');
     return true;
   }
   function gift(card) {
