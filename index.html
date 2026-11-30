@@ -2713,20 +2713,48 @@ window.ROLES = {
   // ───────── 图片：自动查找 images/团/成员.扩展名 ─────────
   var IMG_CACHE = {};
   var EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+  // 本地直接打开（file://）：逐个试扩展名，不走网络，没有成本。
+  // 放到网上（http/https，例如 GitHub Pages）：不能盲探，一次设置页就是上千个 404 请求，会被限流。
+  // 这时只读一份 images/manifest.json（里面列出真正存在的图片，如 "blackpink/jisoo.jpg"）；没有这份文件就不查图。
+  var IMG_MODE = null;
+  function imageMode() {
+    if (IMG_MODE) return IMG_MODE;
+    if (location.protocol === 'file:') { IMG_MODE = Promise.resolve({ probe: true }); return IMG_MODE; }
+    IMG_MODE = fetch('images/manifest.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var files = j && (Array.isArray(j) ? j : j.files);
+        if (!files) return { none: true };
+        var set = {}; files.forEach(function (f) { set[String(f).toLowerCase()] = String(f); });
+        return { set: set };
+      })
+      .catch(function () { return { none: true }; });
+    return IMG_MODE;
+  }
   function findImage(card) {
     if (IMG_CACHE[card.id]) return IMG_CACHE[card.id];
     var p = (window.Photos ? window.Photos.get(card.id) : Promise.resolve(null)).then(function (mine) {
       if (mine) return mine;
-      return new Promise(function (resolve) {
-      var i = 0;
-      (function next() {
-        if (i >= EXTS.length) return resolve(null);
-        var url = 'images/' + card.group.id + '/' + card.member.id + '.' + EXTS[i++];
-        var im = new Image();
-        im.onload = function () { resolve(url); };
-        im.onerror = next;
-        im.src = url;
-      })();
+      return imageMode().then(function (mode) {
+        if (mode.none) return null;
+        if (mode.set) {
+          for (var k = 0; k < EXTS.length; k++) {
+            var key = (card.group.id + '/' + card.member.id + '.' + EXTS[k]).toLowerCase();
+            if (mode.set[key]) return 'images/' + mode.set[key];
+          }
+          return null;
+        }
+        return new Promise(function (resolve) {
+          var i = 0;
+          (function next() {
+            if (i >= EXTS.length) return resolve(null);
+            var url = 'images/' + card.group.id + '/' + card.member.id + '.' + EXTS[i++];
+            var im = new Image();
+            im.onload = function () { resolve(url); };
+            im.onerror = next;
+            im.src = url;
+          })();
+        });
       });
     });
     IMG_CACHE[card.id] = p;
