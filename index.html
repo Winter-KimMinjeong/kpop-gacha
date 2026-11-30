@@ -988,10 +988,10 @@ input[type=checkbox] { accent-color: var(--pink); }
  *   id      英文小写，同时也是 images/ 下的文件夹名
  *   name    卡面上显示的团名
  *   cn      中文名（可选）
- *   gen     代际，2~6
- *   rarity  稀有度：SSR / SR / R / N（同一个团的成员稀有度相同）
+ *   gen     代际，2~6（二代2007–09、三代2010–13、四代2014–18、五代2019–20，另含 IZ*ONE/fromis_9/IVE/LE SSERAFIM/NewJeans/NMIXX/Kep1er，六代2021起）
+ *   rarity  团标签 = 团里最高的成员稀有度（仅用于显示，抽卡以成员自己的 rarity 为准）
  *   c1, c2  卡面渐变色
- *   members 成员列表：id（图片文件名，小写英文）、name（显示名）、cn（可选，常用中文名）、
+ *   members 成员列表：id（图片文件名，小写英文）、rarity（该成员个人稀有度，按人气+能力评定）、name（显示名）、cn（可选，常用中文名）、
  *           former（可选，true 表示已离团的前成员，卡面会标注）
  *
  * 想加团、改稀有度、增减成员，改这个文件后刷新网页即可。
@@ -1003,664 +1003,664 @@ input[type=checkbox] { accent-color: var(--pink); }
 window.GROUPS = [
   // ───────── 二代 ─────────
   { id: 'snsd', name: '少女时代', cn: 'Girls\' Generation', gen: 2, rarity: 'SSR', c1: '#ff8fc0', c2: '#b78cff', members: [
-    { id: 'taeyeon', name: 'Taeyeon', cn: '泰妍' },
-    { id: 'sunny', name: 'Sunny', cn: '顺圭' },
-    { id: 'tiffany', name: 'Tiffany', cn: '美英' },
-    { id: 'hyoyeon', name: 'Hyoyeon', cn: '孝渊' },
-    { id: 'yuri', name: 'Yuri', cn: '俞利' },
-    { id: 'sooyoung', name: 'Sooyoung', cn: '秀英' },
-    { id: 'yoona', name: 'Yoona', cn: '允儿' },
-    { id: 'seohyun', name: 'Seohyun', cn: '徐贤' }
+    { id: 'taeyeon', rarity: 'SSR', name: 'Taeyeon', cn: '泰妍' },
+    { id: 'sunny', rarity: 'SR', name: 'Sunny', cn: '顺圭' },
+    { id: 'tiffany', rarity: 'SSR', name: 'Tiffany', cn: '美英' },
+    { id: 'hyoyeon', rarity: 'SSR', name: 'Hyoyeon', cn: '孝渊' },
+    { id: 'yuri', rarity: 'SR', name: 'Yuri', cn: '俞利' },
+    { id: 'sooyoung', rarity: 'SSR', name: 'Sooyoung', cn: '秀英' },
+    { id: 'yoona', rarity: 'SSR', name: 'Yoona', cn: '允儿' },
+    { id: 'seohyun', rarity: 'SR', name: 'Seohyun', cn: '徐贤' }
   ]},
   { id: '2ne1', name: '2NE1', gen: 2, rarity: 'SSR', c1: '#ff2e7e', c2: '#2a1a3a', members: [
-    { id: 'cl', name: 'CL', cn: '李彩麟' },
-    { id: 'minzy', name: 'Minzy', cn: '孔玟智' },
-    { id: 'bom', name: 'Bom', cn: '朴春' },
-    { id: 'dara', name: 'Dara' }
+    { id: 'cl', rarity: 'SSR', name: 'CL', cn: '李彩麟' },
+    { id: 'minzy', rarity: 'SSR', name: 'Minzy', cn: '孔玟智' },
+    { id: 'bom', rarity: 'SR', name: 'Bom', cn: '朴春' },
+    { id: 'dara', rarity: 'SSR', name: 'Dara' }
   ]},
   { id: 'wondergirls', name: 'Wonder Girls', gen: 2, rarity: 'SR', c1: '#ff6a5a', c2: '#ffb36b', members: [
-    { id: 'sunye', name: 'Sunye', cn: '闵先艺' },
-    { id: 'sunmi', name: 'Sunmi', cn: '李宣美' },
-    { id: 'yubin', name: 'Yubin', cn: '金婑斌' },
-    { id: 'yenny', name: 'Yenny', cn: '朴誉恩' },
-    { id: 'sohee', name: 'Sohee', cn: '安昭熙' },
-    { id: 'hyerim', name: 'Hyerim', cn: '禹惠林' }
+    { id: 'sunye', rarity: 'SR', name: 'Sunye', cn: '闵先艺' },
+    { id: 'sunmi', rarity: 'SR', name: 'Sunmi', cn: '李宣美' },
+    { id: 'yubin', rarity: 'SR', name: 'Yubin', cn: '金婑斌' },
+    { id: 'yenny', rarity: 'R', name: 'Yenny', cn: '朴誉恩' },
+    { id: 'sohee', rarity: 'SR', name: 'Sohee', cn: '安昭熙' },
+    { id: 'hyerim', rarity: 'R', name: 'Hyerim', cn: '禹惠林' }
   ]},
   { id: 'kara', name: 'KARA', gen: 2, rarity: 'SR', c1: '#ff9ac6', c2: '#ffd1e6', members: [
-    { id: 'gyuri', name: 'Gyuri', cn: '朴奎利' },
-    { id: 'seungyeon', name: 'Seungyeon', cn: '韩胜妍' },
-    { id: 'nicole', name: 'Nicole', cn: '郑妮可' },
-    { id: 'jiyoung', name: 'Jiyoung', cn: '姜智英' },
-    { id: 'youngji', name: 'Youngji', cn: '许英智' }
+    { id: 'gyuri', rarity: 'R', name: 'Gyuri', cn: '朴奎利' },
+    { id: 'seungyeon', rarity: 'R', name: 'Seungyeon', cn: '韩胜妍' },
+    { id: 'nicole', rarity: 'SR', name: 'Nicole', cn: '郑妮可' },
+    { id: 'jiyoung', rarity: 'SR', name: 'Jiyoung', cn: '姜智英' },
+    { id: 'youngji', rarity: 'SR', name: 'Youngji', cn: '许英智' }
   ]},
-  { id: 'fx', name: 'f(x)', gen: 2, rarity: 'SR', c1: '#6fd3ff', c2: '#a58bff', members: [
-    { id: 'victoria', name: 'Victoria', cn: '宋茜' },
-    { id: 'amber', name: 'Amber', cn: '刘逸云' },
-    { id: 'luna', name: 'Luna' },
-    { id: 'krystal', name: 'Krystal', cn: '郑秀晶' }
+  { id: 'fx', name: 'f(x)', gen: 2, rarity: 'SSR', c1: '#6fd3ff', c2: '#a58bff', members: [
+    { id: 'victoria', rarity: 'SSR', name: 'Victoria', cn: '宋茜' },
+    { id: 'amber', rarity: 'SR', name: 'Amber', cn: '刘逸云' },
+    { id: 'luna', rarity: 'SR', name: 'Luna' },
+    { id: 'krystal', rarity: 'SSR', name: 'Krystal', cn: '郑秀晶' }
   ]},
-  { id: 'tara', name: 'T-ara', gen: 2, rarity: 'R', c1: '#ff7aa8', c2: '#ffcf70', members: [
-    { id: 'boram', name: 'Boram', cn: '全宝蓝' },
-    { id: 'qri', name: 'Qri', cn: '李居丽' },
-    { id: 'soyeon', name: 'Soyeon', cn: '朴素妍' },
-    { id: 'eunjung', name: 'Eunjung', cn: '含恩静' },
-    { id: 'hyomin', name: 'Hyomin', cn: '朴孝敏' },
-    { id: 'jiyeon', name: 'Jiyeon', cn: '朴智妍' }
+  { id: 'tara', name: 'T-ara', gen: 2, rarity: 'SSR', c1: '#ff7aa8', c2: '#ffcf70', members: [
+    { id: 'boram', rarity: 'SSR', name: 'Boram', cn: '全宝蓝' },
+    { id: 'qri', rarity: 'SSR', name: 'Qri', cn: '李居丽' },
+    { id: 'soyeon', rarity: 'SSR', name: 'Soyeon', cn: '朴素妍' },
+    { id: 'eunjung', rarity: 'SSR', name: 'Eunjung', cn: '含恩静' },
+    { id: 'hyomin', rarity: 'SSR', name: 'Hyomin', cn: '朴孝敏' },
+    { id: 'jiyeon', rarity: 'SSR', name: 'Jiyeon', cn: '朴智妍' }
   ]},
-  { id: '4minute', name: '4minute', gen: 2, rarity: 'R', c1: '#c35cff', c2: '#ff7ab8', members: [
-    { id: 'hyuna', name: 'HyunA', cn: '金泫雅' },
-    { id: 'jihyun', name: 'Jihyun', cn: '南智贤' },
-    { id: 'gayoon', name: 'Gayoon', cn: '许嘉允' },
-    { id: 'jiyoon', name: 'Jiyoon', cn: '全智允' },
-    { id: 'sohyun', name: 'Sohyun', cn: '权昭贤' }
+  { id: '4minute', name: '4minute', gen: 2, rarity: 'SSR', c1: '#c35cff', c2: '#ff7ab8', members: [
+    { id: 'hyuna', rarity: 'SSR', name: 'HyunA', cn: '金泫雅' },
+    { id: 'jihyun', rarity: 'R', name: 'Jihyun', cn: '南智贤' },
+    { id: 'gayoon', rarity: 'R', name: 'Gayoon', cn: '许嘉允' },
+    { id: 'jiyoon', rarity: 'R', name: 'Jiyoon', cn: '全智允' },
+    { id: 'sohyun', rarity: 'R', name: 'Sohyun', cn: '权昭贤' }
   ]},
 
   // ───────── 三代 ─────────
-  { id: 'blackpink', name: 'BLACKPINK', gen: 3, rarity: 'SSR', c1: '#ff4fa3', c2: '#1c1c28', members: [
-    { id: 'jisoo', name: 'Jisoo', cn: '金智秀' },
-    { id: 'jennie', name: 'Jennie', cn: '金珍妮' },
-    { id: 'rose', name: 'Rosé', cn: '朴彩英' },
-    { id: 'lisa', name: 'Lisa', cn: '丽莎' }
+  { id: 'blackpink', name: 'BLACKPINK', gen: 4, rarity: 'SSR', c1: '#ff4fa3', c2: '#1c1c28', members: [
+    { id: 'jisoo', rarity: 'SSR', name: 'Jisoo', cn: '金智秀' },
+    { id: 'jennie', rarity: 'SSR', name: 'Jennie', cn: '金珍妮' },
+    { id: 'rose', rarity: 'SSR', name: 'Rosé', cn: '朴彩英' },
+    { id: 'lisa', rarity: 'SSR', name: 'Lisa', cn: '丽莎' }
   ]},
-  { id: 'twice', name: 'TWICE', gen: 3, rarity: 'SSR', c1: '#ff7bb5', c2: '#ffc56b', members: [
-    { id: 'nayeon', name: 'Nayeon', cn: '林娜琏' },
-    { id: 'jeongyeon', name: 'Jeongyeon', cn: '俞定延' },
-    { id: 'momo', name: 'Momo', cn: '平井桃' },
-    { id: 'sana', name: 'Sana', cn: '凑崎纱夏' },
-    { id: 'jihyo', name: 'Jihyo', cn: '朴志效' },
-    { id: 'mina', name: 'Mina', cn: '名井南' },
-    { id: 'dahyun', name: 'Dahyun', cn: '金多贤' },
-    { id: 'chaeyoung', name: 'Chaeyoung', cn: '孙彩瑛' },
-    { id: 'tzuyu', name: 'Tzuyu', cn: '周子瑜' }
+  { id: 'twice', name: 'TWICE', gen: 4, rarity: 'SSR', c1: '#ff7bb5', c2: '#ffc56b', members: [
+    { id: 'nayeon', rarity: 'SSR', name: 'Nayeon', cn: '林娜琏' },
+    { id: 'jeongyeon', rarity: 'SSR', name: 'Jeongyeon', cn: '俞定延' },
+    { id: 'momo', rarity: 'SSR', name: 'Momo', cn: '平井桃' },
+    { id: 'sana', rarity: 'SSR', name: 'Sana', cn: '凑崎纱夏' },
+    { id: 'jihyo', rarity: 'SSR', name: 'Jihyo', cn: '朴志效' },
+    { id: 'mina', rarity: 'SSR', name: 'Mina', cn: '名井南' },
+    { id: 'dahyun', rarity: 'SSR', name: 'Dahyun', cn: '金多贤' },
+    { id: 'chaeyoung', rarity: 'SSR', name: 'Chaeyoung', cn: '孙彩瑛' },
+    { id: 'tzuyu', rarity: 'SSR', name: 'Tzuyu', cn: '周子瑜' }
   ]},
-  { id: 'redvelvet', name: 'Red Velvet', gen: 3, rarity: 'SSR', c1: '#ff3d63', c2: '#ffb3c6', members: [
-    { id: 'irene', name: 'Irene', cn: '裴珠泫' },
-    { id: 'seulgi', name: 'Seulgi', cn: '姜涩琪' },
-    { id: 'wendy', name: 'Wendy', cn: '孙胜完' },
-    { id: 'joy', name: 'Joy', cn: '朴秀荣' },
-    { id: 'yeri', name: 'Yeri', cn: '金艺琳' }
+  { id: 'redvelvet', name: 'Red Velvet', gen: 4, rarity: 'SSR', c1: '#ff3d63', c2: '#ffb3c6', members: [
+    { id: 'irene', rarity: 'SSR', name: 'Irene', cn: '裴珠泫' },
+    { id: 'seulgi', rarity: 'SSR', name: 'Seulgi', cn: '姜涩琪' },
+    { id: 'wendy', rarity: 'SSR', name: 'Wendy', cn: '孙胜完' },
+    { id: 'joy', rarity: 'SSR', name: 'Joy', cn: '朴秀荣' },
+    { id: 'yeri', rarity: 'SR', name: 'Yeri', cn: '金艺琳' }
   ]},
-  { id: 'mamamoo', name: 'MAMAMOO', gen: 3, rarity: 'SR', c1: '#ffc83d', c2: '#ff6b6b', members: [
-    { id: 'solar', name: 'Solar', cn: '颂乐' },
-    { id: 'moonbyul', name: 'Moonbyul', cn: '玟星' },
-    { id: 'wheein', name: 'Wheein', cn: '辉人' },
-    { id: 'hwasa', name: 'Hwasa', cn: '华莎' }
+  { id: 'mamamoo', name: 'MAMAMOO', gen: 4, rarity: 'SSR', c1: '#ffc83d', c2: '#ff6b6b', members: [
+    { id: 'solar', rarity: 'SSR', name: 'Solar', cn: '颂乐' },
+    { id: 'moonbyul', rarity: 'SSR', name: 'Moonbyul', cn: '玟星' },
+    { id: 'wheein', rarity: 'SSR', name: 'Wheein', cn: '辉人' },
+    { id: 'hwasa', rarity: 'SSR', name: 'Hwasa', cn: '华莎' }
   ]},
-  { id: 'gfriend', name: 'GFRIEND', gen: 3, rarity: 'SR', c1: '#7fb2ff', c2: '#c9d9ff', members: [
-    { id: 'sowon', name: 'Sowon' },
-    { id: 'yerin', name: 'Yerin' },
-    { id: 'eunha', name: 'Eunha' },
-    { id: 'yuju', name: 'Yuju' },
-    { id: 'sinb', name: 'SinB' },
-    { id: 'umji', name: 'Umji' }
+  { id: 'gfriend', name: 'GFRIEND', gen: 4, rarity: 'SR', c1: '#7fb2ff', c2: '#c9d9ff', members: [
+    { id: 'sowon', rarity: 'R', name: 'Sowon' },
+    { id: 'yerin', rarity: 'SR', name: 'Yerin' },
+    { id: 'eunha', rarity: 'R', name: 'Eunha' },
+    { id: 'yuju', rarity: 'R', name: 'Yuju' },
+    { id: 'sinb', rarity: 'SR', name: 'SinB' },
+    { id: 'umji', rarity: 'R', name: 'Umji' }
   ]},
-  { id: 'apink', name: 'Apink', gen: 3, rarity: 'SR', c1: '#ff9ec7', c2: '#ffd9e8', members: [
-    { id: 'chorong', name: 'Chorong', cn: '朴初珑' },
-    { id: 'bomi', name: 'Bomi', cn: '尹普美' },
-    { id: 'eunji', name: 'Eunji', cn: '郑恩地' },
-    { id: 'namjoo', name: 'Namjoo', cn: '金南珠' },
-    { id: 'naeun', name: 'Naeun', cn: '孙娜恩', former: true },
-    { id: 'hayoung', name: 'Hayoung', cn: '吴夏荣' }
+  { id: 'apink', name: 'Apink', gen: 3, rarity: 'SSR', c1: '#ff9ec7', c2: '#ffd9e8', members: [
+    { id: 'chorong', rarity: 'SR', name: 'Chorong', cn: '朴初珑' },
+    { id: 'bomi', rarity: 'SR', name: 'Bomi', cn: '尹普美' },
+    { id: 'eunji', rarity: 'SSR', name: 'Eunji', cn: '郑恩地' },
+    { id: 'namjoo', rarity: 'SR', name: 'Namjoo', cn: '金南珠' },
+    { id: 'naeun', rarity: 'SSR', name: 'Naeun', cn: '孙娜恩', former: true },
+    { id: 'hayoung', rarity: 'R', name: 'Hayoung', cn: '吴夏荣' }
   ]},
-  { id: 'ohmygirl', name: 'Oh My Girl', gen: 3, rarity: 'R', c1: '#ffb15a', c2: '#ff8fb1', members: [
-    { id: 'hyojung', name: 'Hyojung' },
-    { id: 'mimi', name: 'Mimi' },
-    { id: 'yooa', name: 'YooA' },
-    { id: 'seunghee', name: 'Seunghee' },
-    { id: 'jiho', name: 'Jiho', former: true },
-    { id: 'yubin', name: 'Yubin' },
-    { id: 'arin', name: 'Arin', cn: '崔乂园' }
+  { id: 'ohmygirl', name: 'Oh My Girl', gen: 4, rarity: 'SR', c1: '#ffb15a', c2: '#ff8fb1', members: [
+    { id: 'hyojung', rarity: 'R', name: 'Hyojung' },
+    { id: 'mimi', rarity: 'SR', name: 'Mimi' },
+    { id: 'yooa', rarity: 'SR', name: 'YooA' },
+    { id: 'seunghee', rarity: 'R', name: 'Seunghee' },
+    { id: 'jiho', rarity: 'R', name: 'Jiho', former: true },
+    { id: 'yubin', rarity: 'N', name: 'Yubin' },
+    { id: 'arin', rarity: 'R', name: 'Arin', cn: '崔乂园' }
   ]},
-  { id: 'wjsn', name: 'WJSN', cn: '宇宙少女', gen: 3, rarity: 'R', c1: '#6bc4ff', c2: '#8a7bff', members: [
-    { id: 'seola', name: 'Seola' },
-    { id: 'exy', name: 'Exy' },
-    { id: 'bona', name: 'Bona' },
-    { id: 'soobin', name: 'Soobin' },
-    { id: 'luda', name: 'Luda' },
-    { id: 'dawon', name: 'Dawon' },
-    { id: 'eunseo', name: 'Eunseo' },
-    { id: 'yeoreum', name: 'Yeoreum' },
-    { id: 'dayoung', name: 'Dayoung' },
-    { id: 'yeonjung', name: 'Yeonjung' },
-    { id: 'xuanyi', name: 'Xuanyi', cn: '吴宣仪', former: true },
-    { id: 'chengxiao', name: 'Cheng Xiao', cn: '程潇', former: true },
-    { id: 'meiqi', name: 'Meiqi', cn: '孟美岐', former: true }
+  { id: 'wjsn', name: 'WJSN', cn: '宇宙少女', gen: 4, rarity: 'SR', c1: '#6bc4ff', c2: '#8a7bff', members: [
+    { id: 'seola', rarity: 'N', name: 'Seola' },
+    { id: 'exy', rarity: 'R', name: 'Exy' },
+    { id: 'bona', rarity: 'SR', name: 'Bona' },
+    { id: 'soobin', rarity: 'R', name: 'Soobin' },
+    { id: 'luda', rarity: 'N', name: 'Luda' },
+    { id: 'dawon', rarity: 'R', name: 'Dawon' },
+    { id: 'eunseo', rarity: 'R', name: 'Eunseo' },
+    { id: 'yeoreum', rarity: 'R', name: 'Yeoreum' },
+    { id: 'dayoung', rarity: 'R', name: 'Dayoung' },
+    { id: 'yeonjung', rarity: 'R', name: 'Yeonjung' },
+    { id: 'xuanyi', rarity: 'R', name: 'Xuanyi', cn: '吴宣仪', former: true },
+    { id: 'chengxiao', rarity: 'R', name: 'Cheng Xiao', cn: '程潇', former: true },
+    { id: 'meiqi', rarity: 'R', name: 'Meiqi', cn: '孟美岐', former: true }
   ]},
 
   // ───────── 四代 ─────────
-  { id: 'aespa', name: 'aespa', gen: 4, rarity: 'SSR', c1: '#6c7cff', c2: '#7fe3ff', members: [
-    { id: 'karina', name: 'Karina', cn: '柳智敏' },
-    { id: 'giselle', name: 'Giselle', cn: '内永枝利' },
-    { id: 'winter', name: 'Winter', cn: '金旼炡' },
-    { id: 'ningning', name: 'Ningning', cn: '宁艺卓' }
+  { id: 'aespa', name: 'aespa', gen: 5, rarity: 'SSR', c1: '#6c7cff', c2: '#7fe3ff', members: [
+    { id: 'karina', rarity: 'SSR', name: 'Karina', cn: '柳智敏' },
+    { id: 'giselle', rarity: 'SSR', name: 'Giselle', cn: '内永枝利' },
+    { id: 'winter', rarity: 'SSR', name: 'Winter', cn: '金旼炡' },
+    { id: 'ningning', rarity: 'SSR', name: 'Ningning', cn: '宁艺卓' }
   ]},
-  { id: 'ive', name: 'IVE', gen: 4, rarity: 'SSR', c1: '#ff5fa2', c2: '#7fd6ff', members: [
-    { id: 'yujin', name: 'Yujin', cn: '安宥真' },
-    { id: 'gaeul', name: 'Gaeul', cn: '金秋天' },
-    { id: 'rei', name: 'Rei', cn: '直井怜' },
-    { id: 'wonyoung', name: 'Wonyoung', cn: '张员瑛' },
-    { id: 'liz', name: 'Liz' },
-    { id: 'leeseo', name: 'Leeseo' }
+  { id: 'ive', name: 'IVE', gen: 5, rarity: 'SSR', c1: '#ff5fa2', c2: '#7fd6ff', members: [
+    { id: 'yujin', rarity: 'SSR', name: 'Yujin', cn: '安宥真' },
+    { id: 'gaeul', rarity: 'SSR', name: 'Gaeul', cn: '金秋天' },
+    { id: 'rei', rarity: 'SSR', name: 'Rei', cn: '直井怜' },
+    { id: 'wonyoung', rarity: 'SSR', name: 'Wonyoung', cn: '张员瑛' },
+    { id: 'liz', rarity: 'SSR', name: 'Liz' },
+    { id: 'leeseo', rarity: 'SSR', name: 'Leeseo' }
   ]},
-  { id: 'gidle', name: '(G)I-DLE', gen: 4, rarity: 'SSR', c1: '#8a4bff', c2: '#ff5da2', members: [
-    { id: 'miyeon', name: 'Miyeon', cn: '赵美延' },
-    { id: 'minnie', name: 'Minnie', cn: '米妮' },
-    { id: 'soyeon', name: 'Soyeon', cn: '田小娟' },
-    { id: 'yuqi', name: 'Yuqi', cn: '宋雨琦' },
-    { id: 'shuhua', name: 'Shuhua', cn: '叶舒华' }
+  { id: 'gidle', name: '(G)I-DLE', gen: 5, rarity: 'SSR', c1: '#8a4bff', c2: '#ff5da2', members: [
+    { id: 'miyeon', rarity: 'SSR', name: 'Miyeon', cn: '赵美延' },
+    { id: 'minnie', rarity: 'SSR', name: 'Minnie', cn: '米妮' },
+    { id: 'soyeon', rarity: 'SSR', name: 'Soyeon', cn: '田小娟' },
+    { id: 'yuqi', rarity: 'SSR', name: 'Yuqi', cn: '宋雨琦' },
+    { id: 'shuhua', rarity: 'SSR', name: 'Shuhua', cn: '叶舒华' }
   ]},
-  { id: 'itzy', name: 'ITZY', gen: 4, rarity: 'SR', c1: '#ff5bb0', c2: '#ffd54a', members: [
-    { id: 'yeji', name: 'Yeji', cn: '黄礼志' },
-    { id: 'lia', name: 'Lia', cn: '崔智秀' },
-    { id: 'ryujin', name: 'Ryujin', cn: '申留真' },
-    { id: 'chaeryeong', name: 'Chaeryeong', cn: '李彩领' },
-    { id: 'yuna', name: 'Yuna', cn: '申有娜' }
+  { id: 'itzy', name: 'ITZY', gen: 5, rarity: 'SSR', c1: '#ff5bb0', c2: '#ffd54a', members: [
+    { id: 'yeji', rarity: 'SSR', name: 'Yeji', cn: '黄礼志' },
+    { id: 'lia', rarity: 'SSR', name: 'Lia', cn: '崔智秀' },
+    { id: 'ryujin', rarity: 'SSR', name: 'Ryujin', cn: '申留真' },
+    { id: 'chaeryeong', rarity: 'SSR', name: 'Chaeryeong', cn: '李彩领' },
+    { id: 'yuna', rarity: 'SSR', name: 'Yuna', cn: '申有娜' }
   ]},
-  { id: 'stayc', name: 'STAYC', gen: 4, rarity: 'R', c1: '#ff7aa8', c2: '#ffa8d4', members: [
-    { id: 'sumin', name: 'Sumin' },
-    { id: 'sieun', name: 'Sieun' },
-    { id: 'isa', name: 'Isa' },
-    { id: 'seeun', name: 'Seeun' },
-    { id: 'yoon', name: 'Yoon' },
-    { id: 'j', name: 'J' }
+  { id: 'stayc', name: 'STAYC', gen: 5, rarity: 'R', c1: '#ff7aa8', c2: '#ffa8d4', members: [
+    { id: 'sumin', rarity: 'N', name: 'Sumin' },
+    { id: 'sieun', rarity: 'R', name: 'Sieun' },
+    { id: 'isa', rarity: 'N', name: 'Isa' },
+    { id: 'seeun', rarity: 'N', name: 'Seeun' },
+    { id: 'yoon', rarity: 'N', name: 'Yoon' },
+    { id: 'j', rarity: 'N', name: 'J' }
   ]},
 
   // ───────── 五代 ─────────
   { id: 'newjeans', name: 'NewJeans', gen: 5, rarity: 'SSR', c1: '#6ecbff', c2: '#ffd6e8', members: [
-    { id: 'minji', name: 'Minji', cn: '金敏智' },
-    { id: 'hanni', name: 'Hanni' },
-    { id: 'haerin', name: 'Haerin', cn: '姜海琳' },
-    { id: 'hyein', name: 'Hyein', cn: '李惠仁' }
+    { id: 'minji', rarity: 'SSR', name: 'Minji', cn: '金敏智' },
+    { id: 'hanni', rarity: 'SSR', name: 'Hanni' },
+    { id: 'haerin', rarity: 'SR', name: 'Haerin', cn: '姜海琳' },
+    { id: 'hyein', rarity: 'SR', name: 'Hyein', cn: '李惠仁' }
   ]},
   { id: 'lesserafim', name: 'LE SSERAFIM', gen: 5, rarity: 'SSR', c1: '#ff6a3d', c2: '#7a1f4b', members: [
-    { id: 'chaewon', name: 'Chaewon', cn: '金采源' },
-    { id: 'sakura', name: 'Sakura', cn: '宫脇咲良' },
-    { id: 'yunjin', name: 'Yunjin', cn: '许允真' },
-    { id: 'kazuha', name: 'Kazuha', cn: '中村一叶' },
-    { id: 'eunchae', name: 'Eunchae', cn: '洪恩采' }
+    { id: 'chaewon', rarity: 'SSR', name: 'Chaewon', cn: '金采源' },
+    { id: 'sakura', rarity: 'SR', name: 'Sakura', cn: '宫脇咲良' },
+    { id: 'yunjin', rarity: 'SR', name: 'Yunjin', cn: '许允真' },
+    { id: 'kazuha', rarity: 'SSR', name: 'Kazuha', cn: '中村一叶' },
+    { id: 'eunchae', rarity: 'SR', name: 'Eunchae', cn: '洪恩采' }
   ]},
-  { id: 'nmixx', name: 'NMIXX', gen: 5, rarity: 'SR', c1: '#5b8cff', c2: '#c48bff', members: [
-    { id: 'lily', name: 'Lily' },
-    { id: 'haewon', name: 'Haewon' },
-    { id: 'sullyoon', name: 'Sullyoon' },
-    { id: 'bae', name: 'Bae' },
-    { id: 'jiwoo', name: 'Jiwoo' },
-    { id: 'kyujin', name: 'Kyujin' }
+  { id: 'nmixx', name: 'NMIXX', gen: 5, rarity: 'SSR', c1: '#5b8cff', c2: '#c48bff', members: [
+    { id: 'lily', rarity: 'SSR', name: 'Lily' },
+    { id: 'haewon', rarity: 'SSR', name: 'Haewon' },
+    { id: 'sullyoon', rarity: 'SSR', name: 'Sullyoon' },
+    { id: 'bae', rarity: 'SSR', name: 'Bae' },
+    { id: 'jiwoo', rarity: 'SSR', name: 'Jiwoo' },
+    { id: 'kyujin', rarity: 'SSR', name: 'Kyujin' }
   ]},
-  { id: 'kissoflife', name: 'KISS OF LIFE', gen: 5, rarity: 'SR', c1: '#ff4d6d', c2: '#ff9a5a', members: [
-    { id: 'julie', name: 'Julie' },
-    { id: 'natty', name: 'Natty' },
-    { id: 'belle', name: 'Belle' },
-    { id: 'haneul', name: 'Haneul' }
+  { id: 'kissoflife', name: 'KISS OF LIFE', gen: 6, rarity: 'SR', c1: '#ff4d6d', c2: '#ff9a5a', members: [
+    { id: 'julie', rarity: 'SR', name: 'Julie' },
+    { id: 'natty', rarity: 'SR', name: 'Natty' },
+    { id: 'belle', rarity: 'R', name: 'Belle' },
+    { id: 'haneul', rarity: 'R', name: 'Haneul' }
   ]},
-  { id: 'kep1er', name: 'Kep1er', gen: 5, rarity: 'R', c1: '#ffe45e', c2: '#c78bff', members: [
-    { id: 'yujin', name: 'Yujin', cn: '崔有真' },
-    { id: 'xiaoting', name: 'Xiaoting', cn: '沈小婷' },
-    { id: 'chaehyun', name: 'Chaehyun', cn: '金采炫' },
-    { id: 'dayeon', name: 'Dayeon', cn: '金多娟' },
-    { id: 'hikaru', name: 'Hikaru', cn: '江崎光' },
-    { id: 'bahiyyih', name: 'Bahiyyih', cn: '休宁巴伊叶' }
+  { id: 'kep1er', name: 'Kep1er', gen: 5, rarity: 'SR', c1: '#ffe45e', c2: '#c78bff', members: [
+    { id: 'yujin', rarity: 'N', name: 'Yujin', cn: '崔有真' },
+    { id: 'xiaoting', rarity: 'R', name: 'Xiaoting', cn: '沈小婷' },
+    { id: 'chaehyun', rarity: 'R', name: 'Chaehyun', cn: '金采炫' },
+    { id: 'dayeon', rarity: 'SR', name: 'Dayeon', cn: '金多娟' },
+    { id: 'hikaru', rarity: 'SR', name: 'Hikaru', cn: '江崎光' },
+    { id: 'bahiyyih', rarity: 'N', name: 'Bahiyyih', cn: '休宁巴伊叶' }
   ]},
-  { id: 'triples', name: 'tripleS', gen: 5, rarity: 'N', c1: '#6fe3ff', c2: '#b57cff', members: [
-    { id: 'seoyeon', name: 'SeoYeon' },
-    { id: 'hyerin', name: 'HyeRin' },
-    { id: 'jiwoo', name: 'JiWoo' },
-    { id: 'chaeyeon', name: 'ChaeYeon' },
-    { id: 'yooyeon', name: 'YooYeon' },
-    { id: 'soomin', name: 'SooMin' },
-    { id: 'nakyoung', name: 'NaKyoung' },
-    { id: 'yubin', name: 'YuBin' },
-    { id: 'kaede', name: 'Kaede' },
-    { id: 'dahyun', name: 'DaHyun' },
-    { id: 'kotone', name: 'Kotone' },
-    { id: 'yeonji', name: 'YeonJi' },
-    { id: 'nien', name: 'Nien' },
-    { id: 'sohyun', name: 'SoHyun' },
-    { id: 'xinyu', name: 'Xinyu' },
-    { id: 'mayu', name: 'Mayu' },
-    { id: 'lynn', name: 'Lynn' },
-    { id: 'joobin', name: 'JooBin' },
-    { id: 'hayeon', name: 'HaYeon' },
-    { id: 'shion', name: 'ShiOn' },
-    { id: 'chaewon', name: 'ChaeWon' },
-    { id: 'sullin', name: 'Sullin' },
-    { id: 'seoah', name: 'SeoAh' },
-    { id: 'jiyeon', name: 'JiYeon' }
+  { id: 'triples', name: 'tripleS', gen: 6, rarity: 'N', c1: '#6fe3ff', c2: '#b57cff', members: [
+    { id: 'seoyeon', rarity: 'N', name: 'SeoYeon' },
+    { id: 'hyerin', rarity: 'N', name: 'HyeRin' },
+    { id: 'jiwoo', rarity: 'N', name: 'JiWoo' },
+    { id: 'chaeyeon', rarity: 'N', name: 'ChaeYeon' },
+    { id: 'yooyeon', rarity: 'N', name: 'YooYeon' },
+    { id: 'soomin', rarity: 'N', name: 'SooMin' },
+    { id: 'nakyoung', rarity: 'N', name: 'NaKyoung' },
+    { id: 'yubin', rarity: 'N', name: 'YuBin' },
+    { id: 'kaede', rarity: 'N', name: 'Kaede' },
+    { id: 'dahyun', rarity: 'N', name: 'DaHyun' },
+    { id: 'kotone', rarity: 'N', name: 'Kotone' },
+    { id: 'yeonji', rarity: 'N', name: 'YeonJi' },
+    { id: 'nien', rarity: 'N', name: 'Nien' },
+    { id: 'sohyun', rarity: 'N', name: 'SoHyun' },
+    { id: 'xinyu', rarity: 'N', name: 'Xinyu' },
+    { id: 'mayu', rarity: 'N', name: 'Mayu' },
+    { id: 'lynn', rarity: 'N', name: 'Lynn' },
+    { id: 'joobin', rarity: 'N', name: 'JooBin' },
+    { id: 'hayeon', rarity: 'N', name: 'HaYeon' },
+    { id: 'shion', rarity: 'N', name: 'ShiOn' },
+    { id: 'chaewon', rarity: 'N', name: 'ChaeWon' },
+    { id: 'sullin', rarity: 'N', name: 'Sullin' },
+    { id: 'seoah', rarity: 'N', name: 'SeoAh' },
+    { id: 'jiyeon', rarity: 'N', name: 'JiYeon' }
   ]},
 
   // ───────── 六代 ─────────
   { id: 'illit', name: 'ILLIT', gen: 6, rarity: 'SSR', c1: '#ffb6d9', c2: '#ffe9a8', members: [
-    { id: 'yunah', name: 'Yunah' },
-    { id: 'minju', name: 'Minju' },
-    { id: 'moka', name: 'Moka' },
-    { id: 'wonhee', name: 'Wonhee' },
-    { id: 'iroha', name: 'Iroha' }
+    { id: 'yunah', rarity: 'SR', name: 'Yunah' },
+    { id: 'minju', rarity: 'SR', name: 'Minju' },
+    { id: 'moka', rarity: 'SR', name: 'Moka' },
+    { id: 'wonhee', rarity: 'SSR', name: 'Wonhee' },
+    { id: 'iroha', rarity: 'SR', name: 'Iroha' }
   ]},
   { id: 'hearts2hearts', name: 'Hearts2Hearts', gen: 6, rarity: 'SR', c1: '#ff8cc6', c2: '#6bd0ff', members: [
-    { id: 'jiwoo', name: 'Jiwoo' },
-    { id: 'carmen', name: 'Carmen' },
-    { id: 'yuha', name: 'Yuha' },
-    { id: 'stella', name: 'Stella' },
-    { id: 'juun', name: 'Juun' },
-    { id: 'ana', name: 'A-na' },
-    { id: 'ian', name: 'Ian' },
-    { id: 'yeon', name: 'Ye-on' }
+    { id: 'jiwoo', rarity: 'R', name: 'Jiwoo' },
+    { id: 'carmen', rarity: 'R', name: 'Carmen' },
+    { id: 'yuha', rarity: 'R', name: 'Yuha' },
+    { id: 'stella', rarity: 'R', name: 'Stella' },
+    { id: 'juun', rarity: 'SR', name: 'Juun' },
+    { id: 'ana', rarity: 'SR', name: 'A-na' },
+    { id: 'ian', rarity: 'SR', name: 'Ian' },
+    { id: 'yeon', rarity: 'R', name: 'Ye-on' }
   ]},
   { id: 'meovv', name: 'MEOVV', gen: 6, rarity: 'SR', c1: '#ff4fb8', c2: '#2a1d3f', members: [
-    { id: 'sooin', name: 'Sooin' },
-    { id: 'gawon', name: 'Gawon' },
-    { id: 'anna', name: 'Anna' },
-    { id: 'narin', name: 'Narin' },
-    { id: 'ella', name: 'Ella' }
+    { id: 'sooin', rarity: 'SR', name: 'Sooin' },
+    { id: 'gawon', rarity: 'SR', name: 'Gawon' },
+    { id: 'anna', rarity: 'SR', name: 'Anna' },
+    { id: 'narin', rarity: 'SR', name: 'Narin' },
+    { id: 'ella', rarity: 'R', name: 'Ella' }
   ]},
   { id: 'izna', name: 'izna', gen: 6, rarity: 'R', c1: '#ffe14d', c2: '#2b2b3a', members: [
-    { id: 'mai', name: 'Mai' },
-    { id: 'jeemin', name: 'Jeemin' },
-    { id: 'koko', name: 'Koko' },
-    { id: 'sarang', name: 'Sarang' },
-    { id: 'jungeun', name: 'Jungeun' },
-    { id: 'saebi', name: 'Saebi' }
+    { id: 'mai', rarity: 'N', name: 'Mai' },
+    { id: 'jeemin', rarity: 'R', name: 'Jeemin' },
+    { id: 'koko', rarity: 'R', name: 'Koko' },
+    { id: 'sarang', rarity: 'N', name: 'Sarang' },
+    { id: 'jungeun', rarity: 'R', name: 'Jungeun' },
+    { id: 'saebi', rarity: 'N', name: 'Saebi' }
   ]}
 ,
   // ───────── v5 新增 ─────────
-  { id: 'sistar', name: 'SISTAR', gen: 2, rarity: 'SR', c1: '#ff7a5c', c2: '#ffc46b', members: [
-    { id: 'hyorin', name: 'Hyorin', cn: '孝琳' },
-    { id: 'bora', name: 'Bora', cn: '宝拉' },
-    { id: 'soyou', name: 'Soyou', cn: '昭有' },
-    { id: 'dasom', name: 'Dasom', cn: '多顺' }
+  { id: 'sistar', name: 'SISTAR', gen: 3, rarity: 'SR', c1: '#ff7a5c', c2: '#ffc46b', members: [
+    { id: 'hyorin', rarity: 'SR', name: 'Hyorin', cn: '孝琳' },
+    { id: 'bora', rarity: 'SR', name: 'Bora', cn: '宝拉' },
+    { id: 'soyou', rarity: 'R', name: 'Soyou', cn: '昭有' },
+    { id: 'dasom', rarity: 'R', name: 'Dasom', cn: '多顺' }
   ]},
-  { id: 'girlsday', name: 'Girl\'s Day', gen: 2, rarity: 'SR', c1: '#ff8fb1', c2: '#ffd1dc', members: [
-    { id: 'sojin', name: 'Sojin', cn: '素珍' },
-    { id: 'yura', name: 'Yura' },
-    { id: 'minah', name: 'Minah', cn: '敏雅' },
-    { id: 'hyeri', name: 'Hyeri', cn: '惠利' }
+  { id: 'girlsday', name: 'Girl\'s Day', gen: 3, rarity: 'SR', c1: '#ff8fb1', c2: '#ffd1dc', members: [
+    { id: 'sojin', rarity: 'R', name: 'Sojin', cn: '素珍' },
+    { id: 'yura', rarity: 'SR', name: 'Yura' },
+    { id: 'minah', rarity: 'R', name: 'Minah', cn: '敏雅' },
+    { id: 'hyeri', rarity: 'SR', name: 'Hyeri', cn: '惠利' }
   ]},
-  { id: 'missa', name: 'miss A', gen: 2, rarity: 'SR', c1: '#7c5cff', c2: '#3fd0ff', members: [
-    { id: 'fei', name: 'Fei', cn: '霏霏' },
-    { id: 'jia', name: 'Jia', cn: '孟佳' },
-    { id: 'min', name: 'Min' },
-    { id: 'suzy', name: 'Suzy', cn: '秀智' }
+  { id: 'missa', name: 'miss A', gen: 3, rarity: 'SSR', c1: '#7c5cff', c2: '#3fd0ff', members: [
+    { id: 'fei', rarity: 'R', name: 'Fei', cn: '霏霏' },
+    { id: 'jia', rarity: 'SR', name: 'Jia', cn: '孟佳' },
+    { id: 'min', rarity: 'SR', name: 'Min' },
+    { id: 'suzy', rarity: 'SSR', name: 'Suzy', cn: '秀智' }
   ]},
   { id: 'secret', name: 'Secret', gen: 2, rarity: 'R', c1: '#e0457b', c2: '#ffb3c7', members: [
-    { id: 'hyosung', name: 'Hyosung', cn: '孝成' },
-    { id: 'zinger', name: 'Zinger' },
-    { id: 'sunhwa', name: 'Sunhwa' },
-    { id: 'jieun', name: 'Jieun' }
+    { id: 'hyosung', rarity: 'R', name: 'Hyosung', cn: '孝成' },
+    { id: 'zinger', rarity: 'R', name: 'Zinger' },
+    { id: 'sunhwa', rarity: 'R', name: 'Sunhwa' },
+    { id: 'jieun', rarity: 'R', name: 'Jieun' }
   ]},
-  { id: 'afterschool', name: 'After School', gen: 2, rarity: 'R', c1: '#2fb3c9', c2: '#ffe36b', members: [
-    { id: 'kahi', name: 'Kahi' },
-    { id: 'jungah', name: 'Jungah' },
-    { id: 'jooyeon', name: 'Jooyeon' },
-    { id: 'uee', name: 'UEE' },
-    { id: 'raina', name: 'Raina' },
-    { id: 'bekah', name: 'Bekah' },
-    { id: 'nana', name: 'Nana' },
-    { id: 'lizzy', name: 'Lizzy' },
-    { id: 'eyoung', name: 'E-Young' },
-    { id: 'kaeun', name: 'Kaeun' }
+  { id: 'afterschool', name: 'After School', gen: 2, rarity: 'SR', c1: '#2fb3c9', c2: '#ffe36b', members: [
+    { id: 'kahi', rarity: 'SR', name: 'Kahi' },
+    { id: 'jungah', rarity: 'R', name: 'Jungah' },
+    { id: 'jooyeon', rarity: 'R', name: 'Jooyeon' },
+    { id: 'uee', rarity: 'SR', name: 'UEE' },
+    { id: 'raina', rarity: 'R', name: 'Raina' },
+    { id: 'bekah', rarity: 'R', name: 'Bekah' },
+    { id: 'nana', rarity: 'SR', name: 'Nana' },
+    { id: 'lizzy', rarity: 'R', name: 'Lizzy' },
+    { id: 'eyoung', rarity: 'N', name: 'E-Young' },
+    { id: 'kaeun', rarity: 'R', name: 'Kaeun' }
   ]},
-  { id: 'rainbow', name: 'Rainbow', gen: 2, rarity: 'R', c1: '#ff5d8f', c2: '#ffcf5d', members: [
-    { id: 'jaekyung', name: 'Jaekyung' },
-    { id: 'woori', name: 'Woori' },
-    { id: 'seungah', name: 'Seungah' },
-    { id: 'noeul', name: 'Noeul' },
-    { id: 'yoonhye', name: 'Yoonhye' },
-    { id: 'jisook', name: 'Jisook' },
-    { id: 'hyunyoung', name: 'Hyunyoung' }
+  { id: 'rainbow', name: 'Rainbow', gen: 2, rarity: 'SR', c1: '#ff5d8f', c2: '#ffcf5d', members: [
+    { id: 'jaekyung', rarity: 'SR', name: 'Jaekyung' },
+    { id: 'woori', rarity: 'R', name: 'Woori' },
+    { id: 'seungah', rarity: 'N', name: 'Seungah' },
+    { id: 'noeul', rarity: 'N', name: 'Noeul' },
+    { id: 'yoonhye', rarity: 'N', name: 'Yoonhye' },
+    { id: 'jisook', rarity: 'R', name: 'Jisook' },
+    { id: 'hyunyoung', rarity: 'R', name: 'Hyunyoung' }
   ]},
-  { id: 'browneyedgirls', name: 'Brown Eyed Girls', gen: 2, rarity: 'R', c1: '#7a5a3a', c2: '#d9b48a', members: [
-    { id: 'jea', name: 'JeA' },
-    { id: 'miryo', name: 'Miryo' },
-    { id: 'narsha', name: 'Narsha' },
-    { id: 'gain', name: 'Gain' }
+  { id: 'browneyedgirls', name: 'Brown Eyed Girls', gen: 2, rarity: 'SR', c1: '#7a5a3a', c2: '#d9b48a', members: [
+    { id: 'jea', rarity: 'R', name: 'JeA' },
+    { id: 'miryo', rarity: 'R', name: 'Miryo' },
+    { id: 'narsha', rarity: 'N', name: 'Narsha' },
+    { id: 'gain', rarity: 'SR', name: 'Gain' }
   ]},
-  { id: 'dalshabet', name: 'Dal Shabet', gen: 2, rarity: 'R', c1: '#ff6fa3', c2: '#b48aff', members: [
-    { id: 'serri', name: 'Serri' },
-    { id: 'ayoung', name: 'Ayoung' },
-    { id: 'jiyul', name: 'Jiyul' },
-    { id: 'woohee', name: 'Woohee' },
-    { id: 'gaeun', name: 'Gaeun' },
-    { id: 'subin', name: 'Subin' },
-    { id: 'viki', name: 'Viki', former: true }
+  { id: 'dalshabet', name: 'Dal Shabet', gen: 3, rarity: 'SR', c1: '#ff6fa3', c2: '#b48aff', members: [
+    { id: 'serri', rarity: 'SR', name: 'Serri' },
+    { id: 'ayoung', rarity: 'R', name: 'Ayoung' },
+    { id: 'jiyul', rarity: 'R', name: 'Jiyul' },
+    { id: 'woohee', rarity: 'R', name: 'Woohee' },
+    { id: 'gaeun', rarity: 'R', name: 'Gaeun' },
+    { id: 'subin', rarity: 'R', name: 'Subin' },
+    { id: 'viki', rarity: 'SR', name: 'Viki', former: true }
   ]},
-  { id: 'ioi', name: 'I.O.I', gen: 3, rarity: 'SR', c1: '#ff9a3d', c2: '#ff5db1', members: [
-    { id: 'nayoung', name: 'Nayoung', cn: '娜英' },
-    { id: 'chungha', name: 'Chungha' },
-    { id: 'sejeong', name: 'Sejeong', cn: '世正' },
-    { id: 'somi', name: 'Somi', cn: '田小萱' },
-    { id: 'chaeyeon', name: 'Chaeyeon', cn: '彩妍' },
-    { id: 'doyeon', name: 'Doyeon' },
-    { id: 'kyulkyung', name: 'Kyulkyung', cn: '周洁琼' },
-    { id: 'yoojung', name: 'Yoojung', cn: '有贞' },
-    { id: 'sohye', name: 'Sohye' },
-    { id: 'mina', name: 'Mina', cn: '米娜' },
-    { id: 'yeonjung', name: 'Yeonjung', cn: '延贞' }
+  { id: 'ioi', name: 'I.O.I', gen: 4, rarity: 'SSR', c1: '#ff9a3d', c2: '#ff5db1', members: [
+    { id: 'nayoung', rarity: 'SR', name: 'Nayoung', cn: '娜英' },
+    { id: 'chungha', rarity: 'SR', name: 'Chungha' },
+    { id: 'sejeong', rarity: 'SR', name: 'Sejeong', cn: '世正' },
+    { id: 'somi', rarity: 'SSR', name: 'Somi', cn: '田小萱' },
+    { id: 'chaeyeon', rarity: 'R', name: 'Chaeyeon', cn: '彩妍' },
+    { id: 'doyeon', rarity: 'R', name: 'Doyeon' },
+    { id: 'kyulkyung', rarity: 'SR', name: 'Kyulkyung', cn: '周洁琼' },
+    { id: 'yoojung', rarity: 'R', name: 'Yoojung', cn: '有贞' },
+    { id: 'sohye', rarity: 'R', name: 'Sohye' },
+    { id: 'mina', rarity: 'R', name: 'Mina', cn: '米娜' },
+    { id: 'yeonjung', rarity: 'R', name: 'Yeonjung', cn: '延贞' }
   ]},
-  { id: 'exid', name: 'EXID', gen: 3, rarity: 'SR', c1: '#ff3d6e', c2: '#6a3dff', members: [
-    { id: 'solji', name: 'Solji' },
-    { id: 'elly', name: 'Elly' },
-    { id: 'hani', name: 'Hani' },
-    { id: 'hyelin', name: 'Hyelin' },
-    { id: 'jeonghwa', name: 'Jeonghwa' },
-    { id: 'dami', name: 'Dami', former: true },
-    { id: 'yuji', name: 'Yuji', former: true }
+  { id: 'exid', name: 'EXID', gen: 3, rarity: 'SSR', c1: '#ff3d6e', c2: '#6a3dff', members: [
+    { id: 'solji', rarity: 'R', name: 'Solji' },
+    { id: 'elly', rarity: 'SR', name: 'Elly' },
+    { id: 'hani', rarity: 'SSR', name: 'Hani' },
+    { id: 'hyelin', rarity: 'R', name: 'Hyelin' },
+    { id: 'jeonghwa', rarity: 'SR', name: 'Jeonghwa' },
+    { id: 'dami', rarity: 'SR', name: 'Dami', former: true },
+    { id: 'yuji', rarity: 'SR', name: 'Yuji', former: true }
   ]},
   { id: 'aoa', name: 'AOA', gen: 3, rarity: 'SR', c1: '#ff5a6e', c2: '#1f2a44', members: [
-    { id: 'hyejeong', name: 'Hyejeong' },
-    { id: 'seolhyun', name: 'Seolhyun', cn: '雪炫' },
-    { id: 'chanmi', name: 'Chanmi' },
-    { id: 'yuna', name: 'Yuna', former: true },
-    { id: 'choa', name: 'Choa', former: true },
-    { id: 'mina', name: 'Mina', former: true }
+    { id: 'hyejeong', rarity: 'SR', name: 'Hyejeong' },
+    { id: 'seolhyun', rarity: 'SR', name: 'Seolhyun', cn: '雪炫' },
+    { id: 'chanmi', rarity: 'SR', name: 'Chanmi' },
+    { id: 'yuna', rarity: 'R', name: 'Yuna', former: true },
+    { id: 'choa', rarity: 'R', name: 'Choa', former: true },
+    { id: 'mina', rarity: 'R', name: 'Mina', former: true }
   ]},
-  { id: 'lovelyz', name: 'Lovelyz', gen: 3, rarity: 'R', c1: '#ffa9d6', c2: '#9ad8ff', members: [
-    { id: 'babysoul', name: 'Baby Soul' },
-    { id: 'jiae', name: 'Jiae' },
-    { id: 'jisoo', name: 'Jisoo' },
-    { id: 'mijoo', name: 'Mijoo' },
-    { id: 'kei', name: 'Kei' },
-    { id: 'jin', name: 'Jin' },
-    { id: 'sujeong', name: 'Sujeong' },
-    { id: 'yein', name: 'Yein' }
+  { id: 'lovelyz', name: 'Lovelyz', gen: 4, rarity: 'SR', c1: '#ffa9d6', c2: '#9ad8ff', members: [
+    { id: 'babysoul', rarity: 'R', name: 'Baby Soul' },
+    { id: 'jiae', rarity: 'R', name: 'Jiae' },
+    { id: 'jisoo', rarity: 'SR', name: 'Jisoo' },
+    { id: 'mijoo', rarity: 'R', name: 'Mijoo' },
+    { id: 'kei', rarity: 'R', name: 'Kei' },
+    { id: 'jin', rarity: 'R', name: 'Jin' },
+    { id: 'sujeong', rarity: 'N', name: 'Sujeong' },
+    { id: 'yein', rarity: 'R', name: 'Yein' }
   ]},
-  { id: 'gugudan', name: 'gugudan', gen: 3, rarity: 'R', c1: '#ff8ab3', c2: '#7fd8ff', members: [
-    { id: 'hana', name: 'Hana' },
-    { id: 'mimi', name: 'Mimi' },
-    { id: 'haebin', name: 'Haebin' },
-    { id: 'nayoung', name: 'Nayoung' },
-    { id: 'sejeong', name: 'Sejeong', cn: '世正' },
-    { id: 'sally', name: 'Sally' },
-    { id: 'soyee', name: 'Soyee' },
-    { id: 'mina', name: 'Mina', cn: '米娜' }
+  { id: 'gugudan', name: 'gugudan', gen: 4, rarity: 'SR', c1: '#ff8ab3', c2: '#7fd8ff', members: [
+    { id: 'hana', rarity: 'SR', name: 'Hana' },
+    { id: 'mimi', rarity: 'R', name: 'Mimi' },
+    { id: 'haebin', rarity: 'R', name: 'Haebin' },
+    { id: 'nayoung', rarity: 'R', name: 'Nayoung' },
+    { id: 'sejeong', rarity: 'R', name: 'Sejeong', cn: '世正' },
+    { id: 'sally', rarity: 'R', name: 'Sally' },
+    { id: 'soyee', rarity: 'R', name: 'Soyee' },
+    { id: 'mina', rarity: 'SR', name: 'Mina', cn: '米娜' }
   ]},
-  { id: 'clc', name: 'CLC', gen: 3, rarity: 'R', c1: '#c9a24a', c2: '#2a2a3a', members: [
-    { id: 'seunghee', name: 'Seunghee' },
-    { id: 'yujin', name: 'Yujin' },
-    { id: 'eunbin', name: 'Eunbin' },
-    { id: 'sorn', name: 'Sorn', former: true },
-    { id: 'elkie', name: 'Elkie', former: true },
-    { id: 'seungyeon', name: 'Seungyeon', former: true },
-    { id: 'yeeun', name: 'Yeeun', former: true }
+  { id: 'clc', name: 'CLC', gen: 4, rarity: 'SR', c1: '#c9a24a', c2: '#2a2a3a', members: [
+    { id: 'seunghee', rarity: 'R', name: 'Seunghee' },
+    { id: 'yujin', rarity: 'SR', name: 'Yujin' },
+    { id: 'eunbin', rarity: 'N', name: 'Eunbin' },
+    { id: 'sorn', rarity: 'N', name: 'Sorn', former: true },
+    { id: 'elkie', rarity: 'R', name: 'Elkie', former: true },
+    { id: 'seungyeon', rarity: 'R', name: 'Seungyeon', former: true },
+    { id: 'yeeun', rarity: 'R', name: 'Yeeun', former: true }
   ]},
-  { id: 'pristin', name: 'PRISTIN', gen: 3, rarity: 'R', c1: '#ff9ec9', c2: '#c5a8ff', members: [
-    { id: 'nayoung', name: 'Nayoung' },
-    { id: 'roa', name: 'Roa' },
-    { id: 'yuha', name: 'Yuha' },
-    { id: 'eunwoo', name: 'Eunwoo' },
-    { id: 'rena', name: 'Rena' },
-    { id: 'kyulkyung', name: 'Kyulkyung', cn: '周洁琼' },
-    { id: 'yehana', name: 'Yehana' },
-    { id: 'sungyeon', name: 'Sungyeon' },
-    { id: 'xiyeon', name: 'Xiyeon' },
-    { id: 'kyla', name: 'Kyla' }
+  { id: 'pristin', name: 'PRISTIN', gen: 4, rarity: 'SR', c1: '#ff9ec9', c2: '#c5a8ff', members: [
+    { id: 'nayoung', rarity: 'R', name: 'Nayoung' },
+    { id: 'roa', rarity: 'R', name: 'Roa' },
+    { id: 'yuha', rarity: 'N', name: 'Yuha' },
+    { id: 'eunwoo', rarity: 'R', name: 'Eunwoo' },
+    { id: 'rena', rarity: 'R', name: 'Rena' },
+    { id: 'kyulkyung', rarity: 'SR', name: 'Kyulkyung', cn: '周洁琼' },
+    { id: 'yehana', rarity: 'R', name: 'Yehana' },
+    { id: 'sungyeon', rarity: 'R', name: 'Sungyeon' },
+    { id: 'xiyeon', rarity: 'SR', name: 'Xiyeon' },
+    { id: 'kyla', rarity: 'R', name: 'Kyla' }
   ]},
-  { id: 'dia', name: 'DIA', gen: 3, rarity: 'R', c1: '#ff7fb0', c2: '#ffe0a8', members: [
-    { id: 'huihyeon', name: 'Huihyeon' },
-    { id: 'eunice', name: 'Eunice' },
-    { id: 'jueun', name: 'Jueun' },
-    { id: 'yebin', name: 'Yebin' },
-    { id: 'chaeyeon', name: 'Chaeyeon', cn: '彩妍' },
-    { id: 'eunchae', name: 'Eunchae' },
-    { id: 'somyi', name: 'Somyi', former: true },
-    { id: 'jenny', name: 'Jenny', former: true },
-    { id: 'eunjin', name: 'Eunjin', former: true },
-    { id: 'seunghee', name: 'Seunghee', former: true }
+  { id: 'dia', name: 'DIA', gen: 4, rarity: 'SR', c1: '#ff7fb0', c2: '#ffe0a8', members: [
+    { id: 'huihyeon', rarity: 'R', name: 'Huihyeon' },
+    { id: 'eunice', rarity: 'R', name: 'Eunice' },
+    { id: 'jueun', rarity: 'R', name: 'Jueun' },
+    { id: 'yebin', rarity: 'N', name: 'Yebin' },
+    { id: 'chaeyeon', rarity: 'SR', name: 'Chaeyeon', cn: '彩妍' },
+    { id: 'eunchae', rarity: 'R', name: 'Eunchae' },
+    { id: 'somyi', rarity: 'R', name: 'Somyi', former: true },
+    { id: 'jenny', rarity: 'R', name: 'Jenny', former: true },
+    { id: 'eunjin', rarity: 'R', name: 'Eunjin', former: true },
+    { id: 'seunghee', rarity: 'R', name: 'Seunghee', former: true }
   ]},
-  { id: 'wekimeki', name: 'Weki Meki', gen: 3, rarity: 'R', c1: '#ff6bb5', c2: '#6bd0ff', members: [
-    { id: 'suyeon', name: 'Suyeon' },
-    { id: 'elly', name: 'Elly' },
-    { id: 'yoojung', name: 'Yoojung' },
-    { id: 'doyeon', name: 'Doyeon' },
-    { id: 'sei', name: 'Sei' },
-    { id: 'lua', name: 'Lua' },
-    { id: 'rina', name: 'Rina' },
-    { id: 'lucy', name: 'Lucy' }
+  { id: 'wekimeki', name: 'Weki Meki', gen: 4, rarity: 'SSR', c1: '#ff6bb5', c2: '#6bd0ff', members: [
+    { id: 'suyeon', rarity: 'R', name: 'Suyeon' },
+    { id: 'elly', rarity: 'N', name: 'Elly' },
+    { id: 'yoojung', rarity: 'SSR', name: 'Yoojung' },
+    { id: 'doyeon', rarity: 'SR', name: 'Doyeon' },
+    { id: 'sei', rarity: 'N', name: 'Sei' },
+    { id: 'lua', rarity: 'R', name: 'Lua' },
+    { id: 'rina', rarity: 'R', name: 'Rina' },
+    { id: 'lucy', rarity: 'R', name: 'Lucy' }
   ]},
-  { id: 'fromis9', name: 'fromis_9', gen: 3, rarity: 'R', c1: '#7ad7ff', c2: '#ffb3e6', members: [
-    { id: 'hayoung', name: 'Hayoung' },
-    { id: 'jiwon', name: 'Jiwon' },
-    { id: 'chaeyoung', name: 'Chaeyoung' },
-    { id: 'nagyung', name: 'Nagyung' },
-    { id: 'jiheon', name: 'Jiheon' },
-    { id: 'saerom', name: 'Saerom', former: true },
-    { id: 'gyuri', name: 'Gyuri', former: true },
-    { id: 'jisun', name: 'Jisun', former: true },
-    { id: 'seoyeon', name: 'Seoyeon', former: true }
+  { id: 'fromis9', name: 'fromis_9', gen: 5, rarity: 'SSR', c1: '#7ad7ff', c2: '#ffb3e6', members: [
+    { id: 'hayoung', rarity: 'SR', name: 'Hayoung' },
+    { id: 'jiwon', rarity: 'R', name: 'Jiwon' },
+    { id: 'chaeyoung', rarity: 'SSR', name: 'Chaeyoung' },
+    { id: 'nagyung', rarity: 'R', name: 'Nagyung' },
+    { id: 'jiheon', rarity: 'N', name: 'Jiheon' },
+    { id: 'saerom', rarity: 'R', name: 'Saerom', former: true },
+    { id: 'gyuri', rarity: 'R', name: 'Gyuri', former: true },
+    { id: 'jisun', rarity: 'R', name: 'Jisun', former: true },
+    { id: 'seoyeon', rarity: 'SR', name: 'Seoyeon', former: true }
   ]},
-  { id: 'dreamcatcher', name: 'Dreamcatcher', gen: 3, rarity: 'SR', c1: '#8a1f3d', c2: '#2a1a3a', members: [
-    { id: 'jiu', name: 'JiU' },
-    { id: 'sua', name: 'SuA' },
-    { id: 'siyeon', name: 'Siyeon' },
-    { id: 'handong', name: 'Handong', cn: '韩东' },
-    { id: 'yoohyeon', name: 'Yoohyeon' },
-    { id: 'dami', name: 'Dami' },
-    { id: 'gahyun', name: 'Gahyun' }
+  { id: 'dreamcatcher', name: 'Dreamcatcher', gen: 4, rarity: 'SR', c1: '#8a1f3d', c2: '#2a1a3a', members: [
+    { id: 'jiu', rarity: 'SR', name: 'JiU' },
+    { id: 'sua', rarity: 'SR', name: 'SuA' },
+    { id: 'siyeon', rarity: 'R', name: 'Siyeon' },
+    { id: 'handong', rarity: 'R', name: 'Handong', cn: '韩东' },
+    { id: 'yoohyeon', rarity: 'R', name: 'Yoohyeon' },
+    { id: 'dami', rarity: 'SR', name: 'Dami' },
+    { id: 'gahyun', rarity: 'R', name: 'Gahyun' }
   ]},
-  { id: 'loona', name: 'LOONA', gen: 3, rarity: 'SR', c1: '#ff4d9e', c2: '#3a1f6e', members: [
-    { id: 'haseul', name: 'HaSeul' },
-    { id: 'vivi', name: 'ViVi' },
-    { id: 'yves', name: 'Yves' },
-    { id: 'jinsoul', name: 'JinSoul' },
-    { id: 'kimlip', name: 'Kim Lip' },
-    { id: 'heejin', name: 'HeeJin' },
-    { id: 'hyunjin', name: 'HyunJin' },
-    { id: 'gowon', name: 'Go Won' },
-    { id: 'choerry', name: 'Choerry' },
-    { id: 'hyeju', name: 'HyeJu' },
-    { id: 'yeojin', name: 'YeoJin' },
-    { id: 'chuu', name: 'Chuu', former: true }
+  { id: 'loona', name: 'LOONA', gen: 4, rarity: 'SR', c1: '#ff4d9e', c2: '#3a1f6e', members: [
+    { id: 'haseul', rarity: 'R', name: 'HaSeul' },
+    { id: 'vivi', rarity: 'R', name: 'ViVi' },
+    { id: 'yves', rarity: 'R', name: 'Yves' },
+    { id: 'jinsoul', rarity: 'R', name: 'JinSoul' },
+    { id: 'kimlip', rarity: 'R', name: 'Kim Lip' },
+    { id: 'heejin', rarity: 'SR', name: 'HeeJin' },
+    { id: 'hyunjin', rarity: 'R', name: 'HyunJin' },
+    { id: 'gowon', rarity: 'R', name: 'Go Won' },
+    { id: 'choerry', rarity: 'R', name: 'Choerry' },
+    { id: 'hyeju', rarity: 'R', name: 'HyeJu' },
+    { id: 'yeojin', rarity: 'R', name: 'YeoJin' },
+    { id: 'chuu', rarity: 'R', name: 'Chuu', former: true }
   ]},
-  { id: 'izone', name: 'IZ*ONE', gen: 3, rarity: 'SR', c1: '#ff7fd1', c2: '#b99cff', members: [
-    { id: 'eunbi', name: 'Eunbi', cn: '恩妃' },
-    { id: 'sakura', name: 'Sakura', cn: '宫脇咲良' },
-    { id: 'hyewon', name: 'Hyewon', cn: '惠元' },
-    { id: 'yena', name: 'Yena', cn: '叶娜' },
-    { id: 'chaeyeon', name: 'Chaeyeon', cn: '采演' },
-    { id: 'chaewon', name: 'Chaewon', cn: '采源' },
-    { id: 'minju', name: 'Minju', cn: '玟周' },
-    { id: 'nako', name: 'Nako', cn: '奈子' },
-    { id: 'hitomi', name: 'Hitomi', cn: '仁美' },
-    { id: 'yuri', name: 'Yuri', cn: '幼利' },
-    { id: 'yujin', name: 'Yujin', cn: '宥真' },
-    { id: 'wonyoung', name: 'Wonyoung', cn: '元英' }
+  { id: 'izone', name: 'IZ*ONE', gen: 5, rarity: 'SSR', c1: '#ff7fd1', c2: '#b99cff', members: [
+    { id: 'eunbi', rarity: 'SR', name: 'Eunbi', cn: '恩妃' },
+    { id: 'sakura', rarity: 'SSR', name: 'Sakura', cn: '宫脇咲良' },
+    { id: 'hyewon', rarity: 'SR', name: 'Hyewon', cn: '惠元' },
+    { id: 'yena', rarity: 'SSR', name: 'Yena', cn: '叶娜' },
+    { id: 'chaeyeon', rarity: 'SSR', name: 'Chaeyeon', cn: '采演' },
+    { id: 'chaewon', rarity: 'SSR', name: 'Chaewon', cn: '采源' },
+    { id: 'minju', rarity: 'SR', name: 'Minju', cn: '玟周' },
+    { id: 'nako', rarity: 'R', name: 'Nako', cn: '奈子' },
+    { id: 'hitomi', rarity: 'R', name: 'Hitomi', cn: '仁美' },
+    { id: 'yuri', rarity: 'SR', name: 'Yuri', cn: '幼利' },
+    { id: 'yujin', rarity: 'SSR', name: 'Yujin', cn: '宥真' },
+    { id: 'wonyoung', rarity: 'SSR', name: 'Wonyoung', cn: '元英' }
   ]},
-  { id: 'viviz', name: 'VIVIZ', gen: 3, rarity: 'R', c1: '#5fb8ff', c2: '#c9a8ff', members: [
-    { id: 'eunha', name: 'Eunha', cn: '银河' },
-    { id: 'sinb', name: 'SinB', cn: '信' },
-    { id: 'umji', name: 'Umji', cn: '嘉然' }
+  { id: 'viviz', name: 'VIVIZ', gen: 6, rarity: 'R', c1: '#5fb8ff', c2: '#c9a8ff', members: [
+    { id: 'eunha', rarity: 'R', name: 'Eunha', cn: '银河' },
+    { id: 'sinb', rarity: 'R', name: 'SinB', cn: '信' },
+    { id: 'umji', rarity: 'R', name: 'Umji', cn: '嘉然' }
   ]},
-  { id: 'everglow', name: 'EVERGLOW', gen: 3, rarity: 'R', c1: '#ff5da2', c2: '#7a5cff', members: [
-    { id: 'sihyeon', name: 'Sihyeon' },
-    { id: 'eu', name: 'E:U' },
-    { id: 'onda', name: 'Onda' },
-    { id: 'aisha', name: 'Aisha' },
-    { id: 'mia', name: 'Mia', former: true },
-    { id: 'yiren', name: 'Yiren', former: true }
+  { id: 'everglow', name: 'EVERGLOW', gen: 5, rarity: 'SR', c1: '#ff5da2', c2: '#7a5cff', members: [
+    { id: 'sihyeon', rarity: 'R', name: 'Sihyeon' },
+    { id: 'eu', rarity: 'R', name: 'E:U' },
+    { id: 'onda', rarity: 'N', name: 'Onda' },
+    { id: 'aisha', rarity: 'SR', name: 'Aisha' },
+    { id: 'mia', rarity: 'R', name: 'Mia', former: true },
+    { id: 'yiren', rarity: 'SR', name: 'Yiren', former: true }
   ]},
-  { id: 'momoland', name: 'MOMOLAND', gen: 3, rarity: 'R', c1: '#ff8fd0', c2: '#ffd86b', members: [
-    { id: 'hyebin', name: 'Hyebin' },
-    { id: 'jane', name: 'Jane' },
-    { id: 'nayun', name: 'Nayun' },
-    { id: 'jooe', name: 'JooE' },
-    { id: 'ahin', name: 'Ahin' },
-    { id: 'nancy', name: 'Nancy' },
-    { id: 'daisy', name: 'Daisy', former: true },
-    { id: 'yeonwoo', name: 'Yeonwoo', former: true },
-    { id: 'taeha', name: 'Taeha', former: true }
+  { id: 'momoland', name: 'MOMOLAND', gen: 4, rarity: 'SR', c1: '#ff8fd0', c2: '#ffd86b', members: [
+    { id: 'hyebin', rarity: 'N', name: 'Hyebin' },
+    { id: 'jane', rarity: 'R', name: 'Jane' },
+    { id: 'nayun', rarity: 'N', name: 'Nayun' },
+    { id: 'jooe', rarity: 'R', name: 'JooE' },
+    { id: 'ahin', rarity: 'R', name: 'Ahin' },
+    { id: 'nancy', rarity: 'SR', name: 'Nancy' },
+    { id: 'daisy', rarity: 'R', name: 'Daisy', former: true },
+    { id: 'yeonwoo', rarity: 'R', name: 'Yeonwoo', former: true },
+    { id: 'taeha', rarity: 'R', name: 'Taeha', former: true }
   ]},
-  { id: 'weeekly', name: 'Weeekly', gen: 3, rarity: 'R', c1: '#ff8ad8', c2: '#9be0ff', members: [
-    { id: 'soojin', name: 'Soojin' },
-    { id: 'lunedi', name: 'LUNEDI' },
-    { id: 'soeun', name: 'Soeun' },
-    { id: 'jaehee', name: 'Jaehee' },
-    { id: 'jihan', name: 'Jihan' },
-    { id: 'zoa', name: 'Zoa' },
-    { id: 'jiyoon', name: 'Jiyoon', former: true }
+  { id: 'weeekly', name: 'Weeekly', gen: 5, rarity: 'SR', c1: '#ff8ad8', c2: '#9be0ff', members: [
+    { id: 'soojin', rarity: 'SR', name: 'Soojin' },
+    { id: 'lunedi', rarity: 'SR', name: 'LUNEDI' },
+    { id: 'soeun', rarity: 'SR', name: 'Soeun' },
+    { id: 'jaehee', rarity: 'N', name: 'Jaehee' },
+    { id: 'jihan', rarity: 'R', name: 'Jihan' },
+    { id: 'zoa', rarity: 'R', name: 'Zoa' },
+    { id: 'jiyoon', rarity: 'R', name: 'Jiyoon', former: true }
   ]},
-  { id: 'billlie', name: 'Billlie', gen: 3, rarity: 'R', c1: '#5b4bff', c2: '#ff7fb0', members: [
-    { id: 'suhyeon', name: 'Suhyeon' },
-    { id: 'sheon', name: 'Sheon' },
-    { id: 'tsuki', name: 'Tsuki' },
-    { id: 'siyoon', name: 'Siyoon' },
-    { id: 'haram', name: 'Haram' },
-    { id: 'moonsua', name: 'Moon Sua' },
-    { id: 'haruna', name: 'Haruna' }
+  { id: 'billlie', name: 'Billlie', gen: 6, rarity: 'R', c1: '#5b4bff', c2: '#ff7fb0', members: [
+    { id: 'suhyeon', rarity: 'R', name: 'Suhyeon' },
+    { id: 'sheon', rarity: 'R', name: 'Sheon' },
+    { id: 'tsuki', rarity: 'R', name: 'Tsuki' },
+    { id: 'siyoon', rarity: 'R', name: 'Siyoon' },
+    { id: 'haram', rarity: 'R', name: 'Haram' },
+    { id: 'moonsua', rarity: 'R', name: 'Moon Sua' },
+    { id: 'haruna', rarity: 'R', name: 'Haruna' }
   ]},
-  { id: 'cherrybullet', name: 'Cherry Bullet', gen: 3, rarity: 'R', c1: '#ff4d6d', c2: '#ffb3c1', members: [
-    { id: 'haeyoon', name: 'Haeyoon' },
-    { id: 'yuju', name: 'Yuju' },
-    { id: 'bora', name: 'Bora' },
-    { id: 'jiwon', name: 'Jiwon' },
-    { id: 'remi', name: 'Remi' },
-    { id: 'chaerin', name: 'Chaerin' },
-    { id: 'may', name: 'May' }
+  { id: 'cherrybullet', name: 'Cherry Bullet', gen: 4, rarity: 'R', c1: '#ff4d6d', c2: '#ffb3c1', members: [
+    { id: 'haeyoon', rarity: 'N', name: 'Haeyoon' },
+    { id: 'yuju', rarity: 'R', name: 'Yuju' },
+    { id: 'bora', rarity: 'N', name: 'Bora' },
+    { id: 'jiwon', rarity: 'N', name: 'Jiwon' },
+    { id: 'remi', rarity: 'R', name: 'Remi' },
+    { id: 'chaerin', rarity: 'R', name: 'Chaerin' },
+    { id: 'may', rarity: 'N', name: 'May' }
   ]},
-  { id: 'rocketpunch', name: 'Rocket Punch', gen: 3, rarity: 'R', c1: '#ff9a3d', c2: '#ff4d7a', members: [
-    { id: 'yeonhee', name: 'Yeonhee' },
-    { id: 'suyun', name: 'Suyun' },
-    { id: 'yunkyoung', name: 'Yunkyoung' },
-    { id: 'sohee', name: 'Sohee' },
-    { id: 'dahyun', name: 'Dahyun' },
-    { id: 'juri', name: 'Juri', former: true }
+  { id: 'rocketpunch', name: 'Rocket Punch', gen: 5, rarity: 'N', c1: '#ff9a3d', c2: '#ff4d7a', members: [
+    { id: 'yeonhee', rarity: 'N', name: 'Yeonhee' },
+    { id: 'suyun', rarity: 'N', name: 'Suyun' },
+    { id: 'yunkyoung', rarity: 'N', name: 'Yunkyoung' },
+    { id: 'sohee', rarity: 'N', name: 'Sohee' },
+    { id: 'dahyun', rarity: 'N', name: 'Dahyun' },
+    { id: 'juri', rarity: 'N', name: 'Juri', former: true }
   ]},
-  { id: 'purplekiss', name: 'Purple Kiss', gen: 3, rarity: 'R', c1: '#a65cff', c2: '#ff6bd0', members: [
-    { id: 'goeun', name: 'Na Goeun' },
-    { id: 'dosie', name: 'Dosie' },
-    { id: 'ireh', name: 'Ireh' },
-    { id: 'yuki', name: 'Yuki' },
-    { id: 'chaein', name: 'Chaein' },
-    { id: 'swan', name: 'Swan' }
+  { id: 'purplekiss', name: 'Purple Kiss', gen: 6, rarity: 'R', c1: '#a65cff', c2: '#ff6bd0', members: [
+    { id: 'goeun', rarity: 'R', name: 'Na Goeun' },
+    { id: 'dosie', rarity: 'R', name: 'Dosie' },
+    { id: 'ireh', rarity: 'R', name: 'Ireh' },
+    { id: 'yuki', rarity: 'R', name: 'Yuki' },
+    { id: 'chaein', rarity: 'R', name: 'Chaein' },
+    { id: 'swan', rarity: 'R', name: 'Swan' }
   ]},
-  { id: 'fiftyfifty', name: 'FIFTY FIFTY', gen: 5, rarity: 'SR', c1: '#ff7ab8', c2: '#7ad7ff', members: [
-    { id: 'keena', name: 'Keena' },
-    { id: 'chanelle', name: 'Chanelle Moon' },
-    { id: 'yewon', name: 'Yewon' },
-    { id: 'athena', name: 'Athena' },
-    { id: 'hana', name: 'Hana' },
-    { id: 'saena', name: 'Saena', former: true },
-    { id: 'sio', name: 'Sio', former: true },
-    { id: 'aran', name: 'Aran', former: true }
+  { id: 'fiftyfifty', name: 'FIFTY FIFTY', gen: 6, rarity: 'SR', c1: '#ff7ab8', c2: '#7ad7ff', members: [
+    { id: 'keena', rarity: 'SR', name: 'Keena' },
+    { id: 'chanelle', rarity: 'SR', name: 'Chanelle Moon' },
+    { id: 'yewon', rarity: 'R', name: 'Yewon' },
+    { id: 'athena', rarity: 'R', name: 'Athena' },
+    { id: 'hana', rarity: 'SR', name: 'Hana' },
+    { id: 'saena', rarity: 'SR', name: 'Saena', former: true },
+    { id: 'sio', rarity: 'SR', name: 'Sio', former: true },
+    { id: 'aran', rarity: 'SR', name: 'Aran', former: true }
   ]},
   { id: 'babymonster', name: 'BABYMONSTER', gen: 6, rarity: 'SSR', c1: '#ff2e63', c2: '#1a1a2e', members: [
-    { id: 'ruka', name: 'Ruka' },
-    { id: 'pharita', name: 'Pharita' },
-    { id: 'asa', name: 'Asa' },
-    { id: 'ahyeon', name: 'Ahyeon', cn: '郑雅贤' },
-    { id: 'rora', name: 'Rora' },
-    { id: 'chiquita', name: 'Chiquita' },
-    { id: 'rami', name: 'Rami' }
+    { id: 'ruka', rarity: 'SSR', name: 'Ruka' },
+    { id: 'pharita', rarity: 'SSR', name: 'Pharita' },
+    { id: 'asa', rarity: 'SSR', name: 'Asa' },
+    { id: 'ahyeon', rarity: 'SSR', name: 'Ahyeon', cn: '郑雅贤' },
+    { id: 'rora', rarity: 'SSR', name: 'Rora' },
+    { id: 'chiquita', rarity: 'SSR', name: 'Chiquita' },
+    { id: 'rami', rarity: 'SSR', name: 'Rami' }
   ]},
   { id: 'kiiikiii', name: 'KiiiKiii', gen: 6, rarity: 'SR', c1: '#ff9fd0', c2: '#9fe8ff', members: [
-    { id: 'jiyu', name: 'Jiyu' },
-    { id: 'leesol', name: 'Leesol' },
-    { id: 'sui', name: 'Sui' },
-    { id: 'haum', name: 'Haum' },
-    { id: 'kya', name: 'Kya' }
+    { id: 'jiyu', rarity: 'R', name: 'Jiyu' },
+    { id: 'leesol', rarity: 'R', name: 'Leesol' },
+    { id: 'sui', rarity: 'R', name: 'Sui' },
+    { id: 'haum', rarity: 'SR', name: 'Haum' },
+    { id: 'kya', rarity: 'R', name: 'Kya' }
   ]},
-  { id: 'katseye', name: 'KATSEYE', gen: 6, rarity: 'SR', c1: '#ffcf4a', c2: '#ff6b9a', members: [
-    { id: 'sophia', name: 'Sophia' },
-    { id: 'manon', name: 'Manon' },
-    { id: 'daniela', name: 'Daniela' },
-    { id: 'lara', name: 'Lara' },
-    { id: 'megan', name: 'Megan' },
-    { id: 'yoonchae', name: 'Yoonchae' }
+  { id: 'katseye', name: 'KATSEYE', gen: 6, rarity: 'R', c1: '#ffcf4a', c2: '#ff6b9a', members: [
+    { id: 'sophia', rarity: 'R', name: 'Sophia' },
+    { id: 'manon', rarity: 'R', name: 'Manon' },
+    { id: 'daniela', rarity: 'R', name: 'Daniela' },
+    { id: 'lara', rarity: 'R', name: 'Lara' },
+    { id: 'megan', rarity: 'R', name: 'Megan' },
+    { id: 'yoonchae', rarity: 'R', name: 'Yoonchae' }
   ]},
   { id: 'unis', name: 'UNIS', gen: 6, rarity: 'N', c1: '#7fb8ff', c2: '#ffd1ec', members: [
-    { id: 'hyeonju', name: 'Hyeonju' },
-    { id: 'nana', name: 'Nana' },
-    { id: 'gehlee', name: 'Gehlee' },
-    { id: 'kotoko', name: 'Kotoko' },
-    { id: 'yunha', name: 'Yunha' },
-    { id: 'elisia', name: 'Elisia' },
-    { id: 'yoona', name: 'Yoona' },
-    { id: 'seowon', name: 'Seowon' }
+    { id: 'hyeonju', rarity: 'N', name: 'Hyeonju' },
+    { id: 'nana', rarity: 'N', name: 'Nana' },
+    { id: 'gehlee', rarity: 'N', name: 'Gehlee' },
+    { id: 'kotoko', rarity: 'N', name: 'Kotoko' },
+    { id: 'yunha', rarity: 'N', name: 'Yunha' },
+    { id: 'elisia', rarity: 'N', name: 'Elisia' },
+    { id: 'yoona', rarity: 'N', name: 'Yoona' },
+    { id: 'seowon', rarity: 'N', name: 'Seowon' }
   ]},
   { id: 'tuide', name: 'TUIDE', gen: 6, rarity: 'N', c1: '#6bffd0', c2: '#a07cff', members: [
-    { id: 'seohee', name: 'Seohee' },
-    { id: 'seoyeon', name: 'Seoyeon' },
-    { id: 'elena', name: 'Elena' },
-    { id: 'jia', name: 'Jia' },
-    { id: 'saki', name: 'Saki' },
-    { id: 'seah', name: 'Seah' },
-    { id: 'yihani', name: 'Yi Hani' }
+    { id: 'seohee', rarity: 'N', name: 'Seohee' },
+    { id: 'seoyeon', rarity: 'N', name: 'Seoyeon' },
+    { id: 'elena', rarity: 'N', name: 'Elena' },
+    { id: 'jia', rarity: 'N', name: 'Jia' },
+    { id: 'saki', rarity: 'N', name: 'Saki' },
+    { id: 'seah', rarity: 'N', name: 'Seah' },
+    { id: 'yihani', rarity: 'N', name: 'Yi Hani' }
   ]},
   { id: 'ourbirthday', name: 'OURBIRTHDAY', gen: 6, rarity: 'N', c1: '#ffb36b', c2: '#ff7fb0', members: [
-    { id: 'hyejin', name: 'Cho Hyejin' },
-    { id: 'chorok', name: 'Kuk Chorok' },
-    { id: 'hyewon', name: 'Shin Hyewon' },
-    { id: 'u', name: 'U' },
-    { id: 'baby', name: 'Baby' },
-    { id: 'achiraya', name: 'Achiraya' },
-    { id: 'kilala', name: 'Kilala' }
+    { id: 'hyejin', rarity: 'N', name: 'Cho Hyejin' },
+    { id: 'chorok', rarity: 'N', name: 'Kuk Chorok' },
+    { id: 'hyewon', rarity: 'N', name: 'Shin Hyewon' },
+    { id: 'u', rarity: 'N', name: 'U' },
+    { id: 'baby', rarity: 'N', name: 'Baby' },
+    { id: 'achiraya', rarity: 'N', name: 'Achiraya' },
+    { id: 'kilala', rarity: 'N', name: 'Kilala' }
   ]},
   { id: 'babydontcry', name: 'Baby DONT Cry', gen: 6, rarity: 'N', c1: '#ff5d8f', c2: '#2a1a3a', members: [
-    { id: 'yihyun', name: 'Yihyun' },
-    { id: 'kumi', name: 'Kumi' },
-    { id: 'mia', name: 'Mia' },
-    { id: 'beni', name: 'Beni' }
+    { id: 'yihyun', rarity: 'N', name: 'Yihyun' },
+    { id: 'kumi', rarity: 'N', name: 'Kumi' },
+    { id: 'mia', rarity: 'N', name: 'Mia' },
+    { id: 'beni', rarity: 'N', name: 'Beni' }
   ]},
   { id: 'badvillain', name: 'BADVILLAIN', gen: 6, rarity: 'N', c1: '#b01e3a', c2: '#1a1a1a', members: [
-    { id: 'chloeyoung', name: 'Chloe Young' },
-    { id: 'emma', name: 'Emma' },
-    { id: 'hue', name: 'HU\'E' },
-    { id: 'ina', name: 'INA' },
-    { id: 'yunseo', name: 'YunSeo' },
-    { id: 'vin', name: 'Vin' },
-    { id: 'kelly', name: 'Kelly' }
+    { id: 'chloeyoung', rarity: 'N', name: 'Chloe Young' },
+    { id: 'emma', rarity: 'N', name: 'Emma' },
+    { id: 'hue', rarity: 'N', name: 'HU\'E' },
+    { id: 'ina', rarity: 'N', name: 'INA' },
+    { id: 'yunseo', rarity: 'N', name: 'YunSeo' },
+    { id: 'vin', rarity: 'N', name: 'Vin' },
+    { id: 'kelly', rarity: 'N', name: 'Kelly' }
   ]},
   { id: 'girlset', name: 'GIRLSET', gen: 6, rarity: 'N', c1: '#ff8ad8', c2: '#7fd8ff', members: [
-    { id: 'lexi', name: 'Lexi' },
-    { id: 'camila', name: 'Camila' },
-    { id: 'kendall', name: 'Kendall' },
-    { id: 'savanna', name: 'Savanna' }
+    { id: 'lexi', rarity: 'N', name: 'Lexi' },
+    { id: 'camila', rarity: 'N', name: 'Camila' },
+    { id: 'kendall', rarity: 'N', name: 'Kendall' },
+    { id: 'savanna', rarity: 'N', name: 'Savanna' }
   ]},
   { id: 'ifeye', name: 'ifeye', gen: 6, rarity: 'N', c1: '#6bb8ff', c2: '#ffd16b', members: [
-    { id: 'hwayeon', name: 'Won Hwayeon' },
-    { id: 'taerin', name: 'Taerin' },
-    { id: 'rahee', name: 'Rahee' },
-    { id: 'kasia', name: 'Kasia' },
-    { id: 'meu', name: 'Meu' },
-    { id: 'sasha', name: 'Sasha' }
+    { id: 'hwayeon', rarity: 'N', name: 'Won Hwayeon' },
+    { id: 'taerin', rarity: 'N', name: 'Taerin' },
+    { id: 'rahee', rarity: 'N', name: 'Rahee' },
+    { id: 'kasia', rarity: 'N', name: 'Kasia' },
+    { id: 'meu', rarity: 'N', name: 'Meu' },
+    { id: 'sasha', rarity: 'N', name: 'Sasha' }
   ]},
   { id: 'a2olite', name: 'A2O LITE', gen: 6, rarity: 'R', c1: '#7cf7ff', c2: '#c07bff', members: [
-    { id: 'yeong', name: 'Yeong' },
-    { id: 'himeki', name: 'Himeki' },
-    { id: 'bora', name: 'Bora' },
-    { id: 'siri', name: 'Siri', cn: '梁淅沥' },
-    { id: 'rada', name: 'Rada' },
-    { id: 'merci', name: 'Merci', cn: '马西桐' },
-    { id: 'ahyoon', name: 'Ah Yoon' },
-    { id: 'oa', name: 'Oa' },
-    { id: 'aiching', name: 'Ai Ching' }
+    { id: 'yeong', rarity: 'R', name: 'Yeong' },
+    { id: 'himeki', rarity: 'N', name: 'Himeki' },
+    { id: 'bora', rarity: 'N', name: 'Bora' },
+    { id: 'siri', rarity: 'R', name: 'Siri', cn: '梁淅沥' },
+    { id: 'rada', rarity: 'R', name: 'Rada' },
+    { id: 'merci', rarity: 'R', name: 'Merci', cn: '马西桐' },
+    { id: 'ahyoon', rarity: 'N', name: 'Ah Yoon' },
+    { id: 'oa', rarity: 'N', name: 'Oa' },
+    { id: 'aiching', rarity: 'N', name: 'Ai Ching' }
   ]},
   { id: 'hpeprincess', name: 'H//PE PRINCESS', gen: 6, rarity: 'N', c1: '#ff6b9a', c2: '#ffd25a', members: [
-    { id: 'yuju', name: 'Yuju' },
-    { id: 'koko', name: 'Koko' },
-    { id: 'niko', name: 'Niko' },
-    { id: 'seoyoung', name: 'Seoyoung' },
-    { id: 'doyi', name: 'Doyi' },
-    { id: 'rino', name: 'Rino' },
-    { id: 'sujin', name: 'Sujin' }
+    { id: 'yuju', rarity: 'N', name: 'Yuju' },
+    { id: 'koko', rarity: 'N', name: 'Koko' },
+    { id: 'niko', rarity: 'N', name: 'Niko' },
+    { id: 'seoyoung', rarity: 'N', name: 'Seoyoung' },
+    { id: 'doyi', rarity: 'N', name: 'Doyi' },
+    { id: 'rino', rarity: 'N', name: 'Rino' },
+    { id: 'sujin', rarity: 'N', name: 'Sujin' }
   ]},
-  { id: 'rescene', name: 'RESCENE', gen: 6, rarity: 'R', c1: '#ff7bb0', c2: '#7ec8ff', members: [
-    { id: 'woni', name: 'Woni' },
-    { id: 'liv', name: 'Liv' },
-    { id: 'minami', name: 'Minami' },
-    { id: 'may', name: 'May' },
-    { id: 'zena', name: 'Zena' }
+  { id: 'rescene', name: 'RESCENE', gen: 6, rarity: 'SR', c1: '#ff7bb0', c2: '#7ec8ff', members: [
+    { id: 'woni', rarity: 'SR', name: 'Woni' },
+    { id: 'liv', rarity: 'SR', name: 'Liv' },
+    { id: 'minami', rarity: 'SR', name: 'Minami' },
+    { id: 'may', rarity: 'SR', name: 'May' },
+    { id: 'zena', rarity: 'SR', name: 'Zena' }
   ]},
-  { id: 'h1key', name: 'H1-KEY', gen: 5, rarity: 'R', c1: '#ff8fa3', c2: '#ffd9a8', members: [
-    { id: 'seoi', name: 'Seoi' },
-    { id: 'riina', name: 'Riina' },
-    { id: 'hwiseo', name: 'Hwiseo' },
-    { id: 'yel', name: 'Yel' }
+  { id: 'h1key', name: 'H1-KEY', gen: 6, rarity: 'N', c1: '#ff8fa3', c2: '#ffd9a8', members: [
+    { id: 'seoi', rarity: 'N', name: 'Seoi' },
+    { id: 'riina', rarity: 'N', name: 'Riina' },
+    { id: 'hwiseo', rarity: 'N', name: 'Hwiseo' },
+    { id: 'yel', rarity: 'N', name: 'Yel' }
   ]},
-  { id: 'artms', name: 'ARTMS', gen: 5, rarity: 'R', c1: '#d65cff', c2: '#2d1b69', members: [
-    { id: 'heejin', name: 'HeeJin' },
-    { id: 'haseul', name: 'HaSeul' },
-    { id: 'kimlip', name: 'Kim Lip' },
-    { id: 'jinsoul', name: 'JinSoul' },
-    { id: 'choerry', name: 'Choerry' }
+  { id: 'artms', name: 'ARTMS', gen: 6, rarity: 'R', c1: '#d65cff', c2: '#2d1b69', members: [
+    { id: 'heejin', rarity: 'R', name: 'HeeJin' },
+    { id: 'haseul', rarity: 'N', name: 'HaSeul' },
+    { id: 'kimlip', rarity: 'N', name: 'Kim Lip' },
+    { id: 'jinsoul', rarity: 'N', name: 'JinSoul' },
+    { id: 'choerry', rarity: 'R', name: 'Choerry' }
   ]}
 ];
 
@@ -2687,11 +2687,18 @@ window.ROLES = {
   var BY_ID = {};
   GROUPS.forEach(function (g) {
     g.members.forEach(function (m) {
-      var c = { id: g.id + '/' + m.id, group: g, member: m, rarity: g.rarity, gen: g.gen };
+      var c = { id: g.id + '/' + m.id, group: g, member: m, rarity: m.rarity || g.rarity, gen: g.gen };
       CARDS.push(c);
       BY_ID[c.id] = c;
     });
   });
+  // 团内稀有度分布，如 SSR2 SR3
+  function gSum(g) {
+    return ['SSR', 'SR', 'R', 'N'].map(function (r) {
+      var n = g.members.filter(function (m) { return (m.rarity || g.rarity) === r; }).length;
+      return n ? r + n : '';
+    }).filter(Boolean).join(' ');
+  }
   var GENS = [];
   CARDS.forEach(function (c) { if (GENS.indexOf(c.gen) < 0) GENS.push(c.gen); });
   GENS.sort();
@@ -3078,7 +3085,7 @@ window.ROLES = {
     var gs = el('div', 'groups');
     GROUPS.forEach(function (g) {
       if (state.banner !== 'all' && g.gen !== state.banner) return;
-      gs.appendChild(el('span', 'tag ' + g.rarity, g.name + ' · ' + g.rarity));
+      gs.appendChild(el('span', 'tag ' + g.rarity, g.name + ' · ' + gSum(g)));
     });
     info.appendChild(gs);
 
@@ -3118,7 +3125,7 @@ window.ROLES = {
     var row = el('div', 'row field');
     var sg = el('select');
     sg.appendChild(new Option('选择团…', ''));
-    GROUPS.forEach(function (g) { sg.appendChild(new Option(g.name + '（' + GEN_NAMES[g.gen] + ' · ' + g.rarity + '）', g.id)); });
+    GROUPS.forEach(function (g) { sg.appendChild(new Option(g.name + '（' + GEN_NAMES[g.gen] + ' · ' + gSum(g) + '）', g.id)); });
     sg.value = wishG;
     var sm = el('select');
     sm.appendChild(new Option('整个团', ''));
@@ -3284,7 +3291,7 @@ window.ROLES = {
         var blk = el('div', 'group-block');
         var title = el('div', 'group-title');
         title.appendChild(el('h3', '', g.name + (g.cn ? ' ' + g.cn : '')));
-        title.appendChild(el('span', '', GEN_NAMES[g.gen] + ' · ' + g.rarity + ' · ' + got.length + '/' + cards.length));
+        title.appendChild(el('span', '', GEN_NAMES[g.gen] + ' · ' + gSum(g) + ' · ' + got.length + '/' + cards.length));
         blk.appendChild(title);
         var grid = el('div', 'grid');
         shown.forEach(function (c) { grid.appendChild(cardNode(c)); });
