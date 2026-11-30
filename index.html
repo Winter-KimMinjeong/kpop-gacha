@@ -1391,6 +1391,13 @@ body[data-season="stars"] { background-color: #e6dcc8; }
 .vs-show { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important; }
 .vs-msg { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .vs-preview-t { margin: 18px 0 4px; font-family: var(--hand); color: var(--muted); }
+/* v8.3 猜歌 */
+.mu-mode { font-family: var(--body, inherit); font-size: 12px; background: #ef6f93; color: #fff; border-radius: 999px; padding: 2px 9px; vertical-align: middle; }
+.mu-hints .mu-paid { background: #eef7ff; border-color: #9cc3e6; }
+.mu-hintbtn { margin: 0 0 10px; }
+.mu-opts { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 560px) { .mu-opts { grid-template-columns: 1fr 1fr; } }
+.mu-opt.out { opacity: .3; text-decoration: line-through; }
 
 </style>
 </head>
@@ -8638,77 +8645,77 @@ window.ROLES = {
 <script>
 /*
  * v8.1 歌曲库：每个团收录几首真实的代表曲（只有歌名和发行年份，不含歌词、不播放音频）。
- * 歌名和年份在 2026 年 12 月对照各团公开的作品资料核对过；新团资料少，收得少一些。
+ * 歌名和年份在 2026 年 12 月对照各团公开的作品资料核对过；新团资料少，收得少一些。v8.3 起新歌只追加在每个团末尾（保证旧存档里的歌曲编号不变）。
  * 风格标签是游戏里用来算「这首歌考验哪些能力」的，属于游戏设定：
  *   d 强舞曲  b 抒情  r Hip-hop / Rap  c 可爱  g Girl Crush  o 复古  m 梦幻  f 清新
  * 格式：[歌名, 年份, '标签']
  */
 window.SONGS = {
   // ── 二代 ──
-  snsd: [['Gee', 2009, 'cf'], ['Genie', 2009, 'd'], ['Run Devil Run', 2010, 'dg'], ['The Boys', 2011, 'dg'], ['I Got a Boy', 2013, 'd'], ['Lion Heart', 2015, 'oc'], ['FOREVER 1', 2022, 'df']],
-  '2ne1': [['Fire', 2009, 'rg'], ['I Don\'t Care', 2009, 'ro'], ['I Am the Best', 2011, 'gr'], ['Lonely', 2011, 'b'], ['Come Back Home', 2014, 'rb']],
-  wondergirls: [['Tell Me', 2007, 'oc'], ['So Hot', 2008, 'oc'], ['Nobody', 2008, 'o'], ['Be My Baby', 2011, 'od'], ['Why So Lonely', 2016, 'ob']],
-  kara: [['Pretty Girl', 2008, 'c'], ['Mister', 2009, 'd'], ['Lupin', 2010, 'dg'], ['Step', 2011, 'df'], ['When I Move', 2022, 'd']],
-  fx: [['La Cha Ta', 2009, 'dg'], ['NU ABO', 2010, 'dc'], ['Hot Summer', 2011, 'df'], ['Electric Shock', 2012, 'd'], ['4 Walls', 2015, 'm']],
-  tara: [['Bo Peep Bo Peep', 2009, 'c'], ['Cry Cry', 2011, 'db'], ['Roly-Poly', 2011, 'o'], ['Lovey-Dovey', 2012, 'd'], ['Sexy Love', 2012, 'd']],
-  '4minute': [['Muzik', 2009, 'dr'], ['HuH', 2011, 'gr'], ['Volume Up', 2012, 'g'], ['What\'s Your Name?', 2013, 'rc'], ['Crazy', 2015, 'gr']],
-  sistar: [['So Cool', 2011, 'd'], ['Alone', 2012, 'b'], ['Loving U', 2012, 'f'], ['Touch My Body', 2014, 'df'], ['Shake It', 2015, 'df']],
-  girlsday: [['Female President', 2013, 'c'], ['Expectation', 2013, 'd'], ['Something', 2014, 'gb'], ['Darling', 2014, 'f'], ['Ring My Bell', 2015, 'df']],
-  missa: [['Bad Girl Good Girl', 2010, 'dg'], ['Breathe', 2010, 'd'], ['Touch', 2012, 'b'], ['Hush', 2013, 'dg'], ['Only You', 2015, 'rb']],
-  secret: [['Magic', 2010, 'dc'], ['Madonna', 2010, 'dg'], ['Shy Boy', 2011, 'oc'], ['Starlight Moonlight', 2011, 'c'], ['Poison', 2012, 'dg']],
-  afterschool: [['Diva', 2009, 'dg'], ['Because of You', 2009, 'd'], ['Bang!', 2010, 'dg'], ['Flashback', 2012, 'dg'], ['First Love', 2013, 'db']],
+  snsd: [['Gee', 2009, 'cf'], ['Genie', 2009, 'd'], ['Run Devil Run', 2010, 'dg'], ['The Boys', 2011, 'dg'], ['I Got a Boy', 2013, 'd'], ['Lion Heart', 2015, 'oc'], ['FOREVER 1', 2022, 'df'], ['Into the New World', 2007, 'f'], ['Kissing You', 2008, 'c'], ['Oh!', 2010, 'c'], ['Hoot', 2010, 'od'], ['Mr.Mr.', 2014, 'd'], ['PARTY', 2015, 'f'], ['Holiday', 2017, 'df']],
+  '2ne1': [['Fire', 2009, 'rg'], ['I Don\'t Care', 2009, 'ro'], ['I Am the Best', 2011, 'gr'], ['Lonely', 2011, 'b'], ['Come Back Home', 2014, 'rb'], ['Can\'t Nobody', 2010, 'gr'], ['Go Away', 2010, 'g'], ['Ugly', 2011, 'b'], ['I Love You', 2012, 'd'], ['Missing You', 2013, 'b'], ['Gotta Be You', 2014, 'b']],
+  wondergirls: [['Tell Me', 2007, 'oc'], ['So Hot', 2008, 'oc'], ['Nobody', 2008, 'o'], ['Be My Baby', 2011, 'od'], ['Why So Lonely', 2016, 'ob'], ['Irony', 2007, 'd'], ['2 Different Tears', 2010, 'o'], ['Like This', 2012, 'd'], ['I Feel You', 2015, 'o']],
+  kara: [['Pretty Girl', 2008, 'c'], ['Mister', 2009, 'd'], ['Lupin', 2010, 'dg'], ['Step', 2011, 'df'], ['When I Move', 2022, 'd'], ['Honey', 2009, 'c'], ['Jumping', 2010, 'd'], ['Pandora', 2012, 'd'], ['Damaged Lady', 2013, 'd']],
+  fx: [['La Cha Ta', 2009, 'dg'], ['NU ABO', 2010, 'dc'], ['Hot Summer', 2011, 'df'], ['Electric Shock', 2012, 'd'], ['4 Walls', 2015, 'm'], ['Chu~♡', 2009, 'c'], ['Pinocchio (Danger)', 2011, 'd'], ['Rum Pum Pum Pum', 2013, 'd'], ['Red Light', 2014, 'g']],
+  tara: [['Bo Peep Bo Peep', 2009, 'c'], ['Cry Cry', 2011, 'db'], ['Roly-Poly', 2011, 'o'], ['Lovey-Dovey', 2012, 'd'], ['Sexy Love', 2012, 'd'], ['Lies', 2009, 'd'], ['Day by Day', 2012, 'd'], ['Number 9', 2013, 'd']],
+  '4minute': [['Muzik', 2009, 'dr'], ['HuH', 2011, 'gr'], ['Volume Up', 2012, 'g'], ['What\'s Your Name?', 2013, 'rc'], ['Crazy', 2015, 'gr'], ['Hot Issue', 2009, 'd'], ['I My Me Mine', 2010, 'c'], ['Heart to Heart', 2011, 'f'], ['Whatcha Doin\' Today', 2014, 'r']],
+  sistar: [['So Cool', 2011, 'd'], ['Alone', 2012, 'b'], ['Loving U', 2012, 'f'], ['Touch My Body', 2014, 'df'], ['Shake It', 2015, 'df'], ['Push Push', 2010, 'd'], ['How Dare You', 2010, 'd'], ['Give It to Me', 2013, 'd'], ['I Swear', 2014, 'f'], ['I Like That', 2016, 'o']],
+  girlsday: [['Female President', 2013, 'c'], ['Expectation', 2013, 'd'], ['Something', 2014, 'gb'], ['Darling', 2014, 'f'], ['Ring My Bell', 2015, 'df'], ['Twinkle Twinkle', 2011, 'c'], ['I\'ll Be Yours', 2015, 'd']],
+  missa: [['Bad Girl Good Girl', 2010, 'dg'], ['Breathe', 2010, 'd'], ['Touch', 2012, 'b'], ['Hush', 2013, 'dg'], ['Only You', 2015, 'rb'], ['Good-bye Baby', 2011, 'd'], ['I Don\'t Need a Man', 2012, 'g']],
+  secret: [['Magic', 2010, 'dc'], ['Madonna', 2010, 'dg'], ['Shy Boy', 2011, 'oc'], ['Starlight Moonlight', 2011, 'c'], ['Poison', 2012, 'dg'], ['Love is Move', 2011, 'd'], ['Talk That', 2012, 'b'], ['YooHoo', 2013, 'c'], ['I\'m in Love', 2014, 'd']],
+  afterschool: [['Diva', 2009, 'dg'], ['Because of You', 2009, 'd'], ['Bang!', 2010, 'dg'], ['Flashback', 2012, 'dg'], ['First Love', 2013, 'db'], ['Ah!', 2009, 'd'], ['Shampoo', 2011, 'd']],
   rainbow: [['A', 2010, 'dc'], ['Mach', 2010, 'd'], ['To Me', 2011, 'd'], ['Tell Me Tell Me', 2012, 'c'], ['Sunshine', 2014, 'f']],
   browneyedgirls: [['L.O.V.E', 2008, 'd'], ['Abracadabra', 2009, 'dg'], ['Sixth Sense', 2011, 'g'], ['Kill Bill', 2013, 'og']],
   dalshabet: [['Supa Dupa Diva', 2011, 'c'], ['Pink Rocket', 2011, 'dc'], ['Hit U', 2012, 'dg'], ['B.B.B (Big Baby Baby)', 2014, 'd']],
   // ── 三代 ──
-  apink: [['My My', 2011, 'cf'], ['NoNoNo', 2013, 'fb'], ['Mr. Chu', 2014, 'c'], ['LUV', 2014, 'fb'], ['Dumhdurum', 2020, 'd']],
-  exid: [['Up & Down', 2014, 'dg'], ['Ah Yeah', 2015, 'dr'], ['Hot Pink', 2015, 'dc'], ['L.I.E', 2016, 'gb'], ['DDD', 2017, 'd']],
-  aoa: [['Miniskirt', 2014, 'g'], ['Short Hair', 2014, 'd'], ['Like a Cat', 2014, 'dc'], ['Heart Attack', 2015, 'c'], ['Excuse Me', 2017, 'g']],
+  apink: [['My My', 2011, 'cf'], ['NoNoNo', 2013, 'fb'], ['Mr. Chu', 2014, 'c'], ['LUV', 2014, 'fb'], ['Dumhdurum', 2020, 'd'], ['Hush', 2013, 'c'], ['Remember', 2015, 'f'], ['Only One', 2016, 'b'], ['FIVE', 2017, 'f'], ['I\'m so sick', 2018, 'd'], ['Eung Eung', 2019, 'd'], ['Dilemma', 2022, 'd']],
+  exid: [['Up & Down', 2014, 'dg'], ['Ah Yeah', 2015, 'dr'], ['Hot Pink', 2015, 'dc'], ['L.I.E', 2016, 'gb'], ['DDD', 2017, 'd'], ['Every Night', 2012, 'dg'], ['Night Rather Than Day', 2017, 'd'], ['Lady', 2018, 'b'], ['Me & You', 2019, 'd']],
+  aoa: [['Miniskirt', 2014, 'g'], ['Short Hair', 2014, 'd'], ['Like a Cat', 2014, 'dc'], ['Heart Attack', 2015, 'c'], ['Excuse Me', 2017, 'g'], ['Elvis', 2012, 'o'], ['Moya', 2013, 'd'], ['Good Luck', 2016, 'f'], ['Bingle Bangle', 2018, 'd']],
   // ── 四代 ──
-  blackpink: [['Whistle', 2016, 'rm'], ['BOOMBAYAH', 2016, 'dgr'], ['As If It\'s Your Last', 2017, 'df'], ['DDU-DU DDU-DU', 2018, 'gr'], ['Kill This Love', 2019, 'gd'], ['How You Like That', 2020, 'gr'], ['Pink Venom', 2022, 'gr'], ['Shut Down', 2022, 'rg'], ['JUMP', 2025, 'dg']],
-  twice: [['Like OOH-AHH', 2015, 'cd'], ['CHEER UP', 2016, 'c'], ['TT', 2016, 'c'], ['Likey', 2017, 'cf'], ['What is Love?', 2018, 'c'], ['Fancy', 2019, 'd'], ['Feel Special', 2019, 'db'], ['The Feels', 2021, 'df']],
-  redvelvet: [['Ice Cream Cake', 2015, 'm'], ['Dumb Dumb', 2015, 'dc'], ['Russian Roulette', 2016, 'c'], ['Red Flavor', 2017, 'fc'], ['Bad Boy', 2018, 'g'], ['Psycho', 2019, 'mb'], ['Feel My Rhythm', 2022, 'm']],
-  mamamoo: [['Mr. Ambiguous', 2014, 'o'], ['Um Oh Ah Yeh', 2015, 'o'], ['You\'re the Best', 2016, 'b'], ['Decalcomanie', 2016, 'dg'], ['Starry Night', 2018, 'fb'], ['HIP', 2019, 'gr']],
-  gfriend: [['Glass Bead', 2015, 'fd'], ['Me Gustas Tu', 2015, 'fd'], ['Rough', 2016, 'fd'], ['Navillera', 2016, 'fd'], ['Time for the Moon Night', 2018, 'mb'], ['Apple', 2020, 'm']],
-  ohmygirl: [['CLOSER', 2015, 'm'], ['Secret Garden', 2018, 'm'], ['Remember Me', 2018, 'd'], ['The Fifth Season', 2019, 'mb'], ['Nonstop', 2020, 'dc'], ['Dun Dun Dance', 2021, 'df']],
-  wjsn: [['Secret', 2016, 'm'], ['Happy', 2017, 'c'], ['Save Me, Save You', 2018, 'm'], ['Boogie Up', 2019, 'df'], ['As You Wish', 2019, 'md'], ['Butterfly', 2020, 'd']],
+  blackpink: [['Whistle', 2016, 'rm'], ['BOOMBAYAH', 2016, 'dgr'], ['As If It\'s Your Last', 2017, 'df'], ['DDU-DU DDU-DU', 2018, 'gr'], ['Kill This Love', 2019, 'gd'], ['How You Like That', 2020, 'gr'], ['Pink Venom', 2022, 'gr'], ['Shut Down', 2022, 'rg'], ['JUMP', 2025, 'dg'], ['Playing with Fire', 2016, 'd'], ['Stay', 2016, 'b'], ['Ice Cream', 2020, 'c'], ['Lovesick Girls', 2020, 'd']],
+  twice: [['Like OOH-AHH', 2015, 'cd'], ['CHEER UP', 2016, 'c'], ['TT', 2016, 'c'], ['Likey', 2017, 'cf'], ['What is Love?', 2018, 'c'], ['Fancy', 2019, 'd'], ['Feel Special', 2019, 'db'], ['The Feels', 2021, 'df'], ['SIGNAL', 2017, 'c'], ['KNOCK KNOCK', 2017, 'c'], ['Heart Shaker', 2017, 'c'], ['Dance The Night Away', 2018, 'f'], ['YES or YES', 2018, 'c'], ['MORE & MORE', 2020, 'd'], ['I CAN\'T STOP ME', 2020, 'od'], ['Alcohol-Free', 2021, 'f'], ['SCIENTIST', 2021, 'd'], ['Talk that Talk', 2022, 'd'], ['SET ME FREE', 2023, 'g'], ['ONE SPARK', 2024, 'd'], ['Strategy', 2024, 'f'], ['THIS IS FOR', 2025, 'd']],
+  redvelvet: [['Ice Cream Cake', 2015, 'm'], ['Dumb Dumb', 2015, 'dc'], ['Russian Roulette', 2016, 'c'], ['Red Flavor', 2017, 'fc'], ['Bad Boy', 2018, 'g'], ['Psycho', 2019, 'mb'], ['Feel My Rhythm', 2022, 'm'], ['Happiness', 2014, 'd'], ['Be Natural', 2014, 'b'], ['Automatic', 2015, 'm'], ['One of These Nights', 2016, 'b'], ['Rookie', 2017, 'c'], ['Peek-A-Boo', 2017, 'd'], ['Power Up', 2018, 'f'], ['RBB (Really Bad Boy)', 2018, 'g'], ['Umpah Umpah', 2019, 'f'], ['Zimzalabim', 2019, 'd'], ['Queendom', 2021, 'f'], ['Chill Kill', 2023, 'm'], ['Cosmic', 2024, 'o']],
+  mamamoo: [['Mr. Ambiguous', 2014, 'o'], ['Um Oh Ah Yeh', 2015, 'o'], ['You\'re the Best', 2016, 'b'], ['Decalcomanie', 2016, 'dg'], ['Starry Night', 2018, 'fb'], ['HIP', 2019, 'gr'], ['Piano Man', 2014, 'o'], ['Yes I Am', 2017, 'd'], ['Wind Flower', 2018, 'b'], ['Egotistic', 2018, 'g'], ['gogobebe', 2019, 'd'], ['AYA', 2020, 'g'], ['Dingga', 2020, 'o'], ['ILLELLA', 2022, 'f']],
+  gfriend: [['Glass Bead', 2015, 'fd'], ['Me Gustas Tu', 2015, 'fd'], ['Rough', 2016, 'fd'], ['Navillera', 2016, 'fd'], ['Time for the Moon Night', 2018, 'mb'], ['Apple', 2020, 'm'], ['Fingertip', 2017, 'g'], ['Love Whisper', 2017, 'f'], ['Sunny Summer', 2018, 'f'], ['Sunrise', 2019, 'm'], ['Fever', 2019, 'd'], ['Crossroads', 2020, 'm'], ['MAGO', 2020, 'od']],
+  ohmygirl: [['CLOSER', 2015, 'm'], ['Secret Garden', 2018, 'm'], ['Remember Me', 2018, 'd'], ['The Fifth Season', 2019, 'mb'], ['Nonstop', 2020, 'dc'], ['Dun Dun Dance', 2021, 'df'], ['Cupid', 2015, 'c'], ['Liar Liar', 2016, 'c'], ['Windy Day', 2016, 'f'], ['Coloring Book', 2017, 'c'], ['Real Love', 2022, 'f']],
+  wjsn: [['Secret', 2016, 'm'], ['Happy', 2017, 'c'], ['Save Me, Save You', 2018, 'm'], ['Boogie Up', 2019, 'df'], ['As You Wish', 2019, 'md'], ['Butterfly', 2020, 'd'], ['MoMoMo', 2016, 'c'], ['I Wish', 2017, 'f'], ['Dreams Come True', 2018, 'm'], ['Unnatural', 2021, 'd'], ['Last Sequence', 2022, 'm']],
   ioi: [['Dream Girls', 2016, 'cf'], ['Whatta Man', 2016, 'dg'], ['Very Very Very', 2016, 'c'], ['Downpour', 2017, 'b']],
-  lovelyz: [['Ah-Choo', 2015, 'f'], ['Destiny', 2016, 'm'], ['WoW!', 2016, 'c'], ['Now, We', 2017, 'f'], ['That Day', 2018, 'mb']],
+  lovelyz: [['Ah-Choo', 2015, 'f'], ['Destiny', 2016, 'm'], ['WoW!', 2016, 'c'], ['Now, We', 2017, 'f'], ['That Day', 2018, 'mb'], ['Candy Jelly Love', 2014, 'c'], ['Hi~', 2015, 'f']],
   gugudan: [['A Girl Like Me', 2016, 'c'], ['Wonderland', 2016, 'm'], ['Chococo', 2017, 'c'], ['The Boots', 2018, 'dg']],
-  clc: [['Pepe', 2015, 'c'], ['Hobgoblin', 2017, 'g'], ['Black Dress', 2018, 'g'], ['No', 2019, 'gr']],
+  clc: [['Pepe', 2015, 'c'], ['Hobgoblin', 2017, 'g'], ['Black Dress', 2018, 'g'], ['No', 2019, 'gr'], ['Devil', 2019, 'g'], ['Helicopter', 2020, 'g']],
   pristin: [['Wee Woo', 2017, 'c'], ['We Like', 2017, 'f'], ['Get It', 2018, 'g']],
   dia: [['Somehow', 2015, 'f'], ['Will You Go Out with Me?', 2017, 'cb'], ['WooWoo', 2018, 'f'], ['Woowa', 2019, 'df']],
   momoland: [['Bboom Bboom', 2018, 'oc'], ['BAAM', 2018, 'dc'], ['I\'m So Hot', 2019, 'dg']],
   wekimeki: [['I Don\'t Like Your Girlfriend', 2017, 'f'], ['La La La', 2018, 'dc'], ['Picky Picky', 2019, 'c']],
-  dreamcatcher: [['Chase Me', 2017, 'g'], ['Good Night', 2017, 'g'], ['PIRI', 2019, 'dg'], ['Scream', 2020, 'g'], ['BOCA', 2021, 'dg'], ['MAISON', 2022, 'g']],
+  dreamcatcher: [['Chase Me', 2017, 'g'], ['Good Night', 2017, 'g'], ['PIRI', 2019, 'dg'], ['Scream', 2020, 'g'], ['BOCA', 2021, 'dg'], ['MAISON', 2022, 'g'], ['Fly High', 2017, 'g'], ['What', 2018, 'g'], ['You and I', 2018, 'g'], ['Deja Vu', 2019, 'g'], ['Odd Eye', 2021, 'g'], ['VISION', 2022, 'g'], ['OOTD', 2023, 'g']],
   loona: [['Hi High', 2018, 'f'], ['Butterfly', 2019, 'm'], ['So What', 2020, 'gd'], ['Why Not?', 2020, 'd'], ['PTT (Paint The Town)', 2021, 'gd'], ['Flip That', 2022, 'f']],
   cherrybullet: [['Q&A', 2019, 'c'], ['Love So Sweet', 2021, 'f']],
   // ── 五代 ──
-  gidle: [['LATATA', 2018, 'gr'], ['Senorita', 2019, 'd'], ['Uh-Oh', 2019, 'ro'], ['Oh my god', 2020, 'g'], ['TOMBOY', 2022, 'gr'], ['Nxde', 2022, 'g'], ['Queencard', 2023, 'dc'], ['Klaxon', 2024, 'df']],
-  itzy: [['DALLA DALLA', 2019, 'dg'], ['ICY', 2019, 'df'], ['WANNABE', 2020, 'dg'], ['Not Shy', 2020, 'd'], ['LOCO', 2021, 'dg'], ['SNEAKERS', 2022, 'df'], ['CAKE', 2023, 'c'], ['GOLD', 2024, 'dg']],
-  everglow: [['Bon Bon Chocolat', 2019, 'd'], ['Adios', 2019, 'dg'], ['DUN DUN', 2020, 'dg'], ['LA DI DA', 2020, 'od'], ['FIRST', 2021, 'g'], ['Pirate', 2021, 'df']],
+  gidle: [['LATATA', 2018, 'gr'], ['Senorita', 2019, 'd'], ['Uh-Oh', 2019, 'ro'], ['Oh my god', 2020, 'g'], ['TOMBOY', 2022, 'gr'], ['Nxde', 2022, 'g'], ['Queencard', 2023, 'dc'], ['Klaxon', 2024, 'df'], ['HANN (Alone)', 2018, 'm'], ['Lion', 2019, 'g'], ['Dumdi Dumdi', 2020, 'f'], ['HWAA', 2021, 'm'], ['Super Lady', 2024, 'g']],
+  itzy: [['DALLA DALLA', 2019, 'dg'], ['ICY', 2019, 'df'], ['WANNABE', 2020, 'dg'], ['Not Shy', 2020, 'd'], ['LOCO', 2021, 'dg'], ['SNEAKERS', 2022, 'df'], ['CAKE', 2023, 'c'], ['GOLD', 2024, 'dg'], ['BORN TO BE', 2024, 'g'], ['Imaginary Friend', 2024, 'b']],
+  everglow: [['Bon Bon Chocolat', 2019, 'd'], ['Adios', 2019, 'dg'], ['DUN DUN', 2020, 'dg'], ['LA DI DA', 2020, 'od'], ['FIRST', 2021, 'g'], ['Pirate', 2021, 'df'], ['SLAY', 2023, 'g']],
   rocketpunch: [['BIM BAM BUM', 2019, 'c'], ['Bouncy', 2020, 'f'], ['JUICY', 2020, 'df'], ['Ring Ring', 2021, 'd'], ['CHIQUITA', 2022, 'dg']],
   weeekly: [['Tag Me', 2020, 'f'], ['Zig Zag', 2020, 'c'], ['After School', 2021, 'fc'], ['Holiday Party', 2022, 'f']],
-  aespa: [['Black Mamba', 2020, 'gd'], ['Next Level', 2021, 'gr'], ['Savage', 2021, 'gr'], ['Girls', 2022, 'g'], ['Spicy', 2023, 'dc'], ['Drama', 2023, 'gd'], ['Supernova', 2024, 'dm'], ['Whiplash', 2024, 'dg'], ['Dirty Work', 2025, 'rg']],
-  stayc: [['SO BAD', 2020, 'c'], ['ASAP', 2021, 'cf'], ['STEREOTYPE', 2021, 'c'], ['RUN2U', 2022, 'd'], ['Teddy Bear', 2023, 'cf'], ['Bubble', 2023, 'df']],
+  aespa: [['Black Mamba', 2020, 'gd'], ['Next Level', 2021, 'gr'], ['Savage', 2021, 'gr'], ['Girls', 2022, 'g'], ['Spicy', 2023, 'dc'], ['Drama', 2023, 'gd'], ['Supernova', 2024, 'dm'], ['Whiplash', 2024, 'dg'], ['Dirty Work', 2025, 'rg'], ['Better Things', 2023, 'f'], ['Armageddon', 2024, 'g']],
+  stayc: [['SO BAD', 2020, 'c'], ['ASAP', 2021, 'cf'], ['STEREOTYPE', 2021, 'c'], ['RUN2U', 2022, 'd'], ['Teddy Bear', 2023, 'cf'], ['Bubble', 2023, 'df'], ['BEAUTIFUL MONSTER', 2022, 'd'], ['Cheeky Icy Thang', 2024, 'c']],
   izone: [['La Vie en Rose', 2018, 'dm'], ['Violeta', 2019, 'm'], ['Fiesta', 2020, 'd'], ['Secret Story of the Swan', 2020, 'm'], ['Panorama', 2020, 'df']],
-  fromis9: [['To Heart', 2018, 'f'], ['DKDK', 2018, 'c'], ['Love Bomb', 2018, 'c'], ['Fun!', 2019, 'f'], ['Feel Good', 2020, 'd'], ['WE GO', 2021, 'f'], ['DM', 2022, 'df']],
-  ive: [['ELEVEN', 2021, 'dm'], ['LOVE DIVE', 2022, 'dm'], ['After LIKE', 2022, 'do'], ['Kitsch', 2023, 'f'], ['I AM', 2023, 'db'], ['Baddie', 2023, 'rg'], ['HEYA', 2024, 'g'], ['REBEL HEART', 2025, 'd'], ['ATTITUDE', 2025, 'f']],
-  lesserafim: [['FEARLESS', 2022, 'g'], ['ANTIFRAGILE', 2022, 'dg'], ['UNFORGIVEN', 2023, 'dg'], ['Perfect Night', 2023, 'f'], ['EASY', 2024, 'rg'], ['CRAZY', 2024, 'd'], ['HOT', 2025, 'dg']],
-  newjeans: [['Attention', 2022, 'f'], ['Hype Boy', 2022, 'f'], ['Ditto', 2022, 'mb'], ['OMG', 2023, 'f'], ['Super Shy', 2023, 'df'], ['ETA', 2023, 'd'], ['How Sweet', 2024, 'f']],
-  nmixx: [['O.O', 2022, 'dg'], ['DICE', 2022, 'dg'], ['Love Me Like This', 2023, 'd'], ['DASH', 2024, 'dg']],
+  fromis9: [['To Heart', 2018, 'f'], ['DKDK', 2018, 'c'], ['Love Bomb', 2018, 'c'], ['Fun!', 2019, 'f'], ['Feel Good', 2020, 'd'], ['WE GO', 2021, 'f'], ['DM', 2022, 'df'], ['Stay This Way', 2022, 'f'], ['#menow', 2023, 'f'], ['Supersonic', 2024, 'd']],
+  ive: [['ELEVEN', 2021, 'dm'], ['LOVE DIVE', 2022, 'dm'], ['After LIKE', 2022, 'do'], ['Kitsch', 2023, 'f'], ['I AM', 2023, 'db'], ['Baddie', 2023, 'rg'], ['HEYA', 2024, 'g'], ['REBEL HEART', 2025, 'd'], ['ATTITUDE', 2025, 'f'], ['Accendio', 2024, 'g'], ['XOXZ', 2025, 'c']],
+  lesserafim: [['FEARLESS', 2022, 'g'], ['ANTIFRAGILE', 2022, 'dg'], ['UNFORGIVEN', 2023, 'dg'], ['Perfect Night', 2023, 'f'], ['EASY', 2024, 'rg'], ['CRAZY', 2024, 'd'], ['HOT', 2025, 'dg'], ['Eve, Psyche & the Bluebeard\'s wife', 2023, 'd'], ['Smart', 2024, 'r'], ['SPAGHETTI', 2025, 'c']],
+  newjeans: [['Attention', 2022, 'f'], ['Hype Boy', 2022, 'f'], ['Ditto', 2022, 'mb'], ['OMG', 2023, 'f'], ['Super Shy', 2023, 'df'], ['ETA', 2023, 'd'], ['How Sweet', 2024, 'f'], ['Cookie', 2022, 'f'], ['Bubble Gum', 2024, 'f'], ['Right Now', 2024, 'd'], ['Supernatural', 2024, 'o']],
+  nmixx: [['O.O', 2022, 'dg'], ['DICE', 2022, 'dg'], ['Love Me Like This', 2023, 'd'], ['DASH', 2024, 'dg'], ['Party O\'Clock', 2022, 'd'], ['Roller Coaster', 2023, 'd']],
   kep1er: [['WA DA DA', 2022, 'dc'], ['Up!', 2022, 'f'], ['Giddy', 2023, 'd']],
   // ── 六代 ──
   triples: [['Rising', 2023, 'm'], ['Girls Never Die', 2024, 'dg']],
-  kissoflife: [['Shhh', 2023, 'rg'], ['Midas Touch', 2024, 'o'], ['Sticky', 2024, 'f']],
+  kissoflife: [['Shhh', 2023, 'rg'], ['Midas Touch', 2024, 'o'], ['Sticky', 2024, 'f'], ['Bad News', 2023, 'r'], ['Igloo', 2024, 'o']],
   fiftyfifty: [['Higher', 2022, 'd'], ['Cupid', 2023, 'fm']],
   viviz: [['BOP BOP!', 2022, 'd'], ['Rum Pum Pum', 2022, 'd'], ['MANIAC', 2023, 'dg']],
   billlie: [['RING X RING', 2021, 'g'], ['GingaMingaYo (The Strange World)', 2022, 'dm'], ['RING ma Bell (What a Wonderful World)', 2022, 'g'], ['EUNOIA', 2023, 'dr']],
   purplekiss: [['Ponzona', 2021, 'g'], ['Zombie', 2021, 'dg'], ['memeM', 2022, 'c'], ['Sweet Juice', 2023, 'f']],
   h1key: [['Athletic Girl', 2022, 'df'], ['Rose Blossom', 2023, 'b']],
   artms: [['Birth', 2023, 'm'], ['Virtual Angel', 2024, 'dm'], ['BURN', 2025, 'g'], ['Icarus', 2025, 'd']],
-  babymonster: [['BATTER UP', 2023, 'rg'], ['SHEESH', 2024, 'gr'], ['DRIP', 2024, 'rg'], ['HOT SAUCE', 2025, 'rd'], ['WE GO UP', 2025, 'g'], ['CHOOM', 2026, 'dr']],
-  illit: [['Magnetic', 2024, 'cf'], ['Cherish (My Love)', 2024, 'c'], ['Lucky Girl Syndrome', 2024, 'c'], ['Almond Chocolate', 2025, 'b']],
+  babymonster: [['BATTER UP', 2023, 'rg'], ['SHEESH', 2024, 'gr'], ['DRIP', 2024, 'rg'], ['HOT SAUCE', 2025, 'rd'], ['WE GO UP', 2025, 'g'], ['CHOOM', 2026, 'dr'], ['Stuck In The Middle', 2024, 'b'], ['FOREVER', 2024, 'd']],
+  illit: [['Magnetic', 2024, 'cf'], ['Cherish (My Love)', 2024, 'c'], ['Lucky Girl Syndrome', 2024, 'c'], ['Almond Chocolate', 2025, 'b'], ['Do the Dance', 2025, 'c']],
   hearts2hearts: [['The Chase', 2025, 'm'], ['STYLE', 2025, 'df'], ['Pretty Please', 2025, 'c'], ['FOCUS', 2025, 'd']],
   meovv: [['MEOW', 2024, 'rg'], ['TOXIC', 2024, 'b'], ['BODY', 2024, 'g'], ['HANDS UP', 2025, 'dg'], ['DROP TOP', 2025, 'r'], ['BURNING UP', 2025, 'd']],
   izna: [['IZNA', 2024, 'dg'], ['SIGN', 2025, 'd']],
@@ -8725,6 +8732,7 @@ window.SONGS = {
   ourbirthday: [['HUNGRY', 2026, 'dg'], ['SQUEEZY', 2026, 'oc']],
   a2olite: [['NEON', 2026, 'd']]
 };
+
 
 </script>
 <script>
@@ -9338,49 +9346,146 @@ window.SONGS = {
   function collabFor(y) { return S().collab[y] || null; }
 
   // ───── 猜歌 ─────
-  function newQuestion() {
-    var all = songs(), r = Math.random;
-    var ans = all[Math.floor(r() * all.length)];
-    var pool = all.filter(function (x) { return x.key !== ans.key && x.t !== ans.t && Math.abs(x.y - ans.y) <= 3; });
-    if (pool.length < 3) pool = all.filter(function (x) { return x.key !== ans.key && x.t !== ans.t; });
-    var opts = [ans.key];
-    while (opts.length < 4 && pool.length) opts.push(pool.splice(Math.floor(r() * pool.length), 1)[0].key);
-    opts.sort(function () { return r() - .5; });
-    return { a: ans.key, o: opts, done: '' };
+  // v8.3：三种题型、6 个选项、干扰项尽量“像”答案；默认只给很少的线索，想要更多线索得花奖励换。
+  var GUESS_REW = [30, 20, 12, 6];          // 用了 0/1/2/3 个提示时，猜对拿多少钻
+  var GUESS_N = 6;
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickFrom(pool, n, out, ok) {
+    shuffle(pool);
+    for (var i = 0; i < pool.length && out.length < n; i++) if (ok(pool[i])) out.push(pool[i]);
   }
+  function initial(t) { return (t.replace(/^[^A-Za-z0-9]+/, '').charAt(0) || '').toUpperCase(); }
+  function sameTag(a, b) { for (var i = 0; i < a.length; i++) if (b.indexOf(a[i]) >= 0) return true; return false; }
+  function titleQ(all, ans) {
+    var titles = {}; titles[ans.t.toLowerCase()] = 1;
+    var picks = [];
+    function ok(x) { var k = x.t.toLowerCase(); if (titles[k]) return false; titles[k] = 1; return true; }
+    var near = function (x, d) { return Math.abs(x.y - ans.y) <= d; };
+    // 同一个团的其他歌（不看线索就分不出来）
+    pickFrom(all.filter(function (x) { return x.g.id === ans.g.id; }), 2, picks, ok);
+    // 同年、风格相近
+    pickFrom(all.filter(function (x) { return near(x, 1) && sameTag(x.tags, ans.tags); }), 4, picks, ok);
+    // 首字母一样的（防止靠首字母提示一下排除）
+    pickFrom(all.filter(function (x) { return initial(x.t) === initial(ans.t) && near(x, 4); }), 5, picks, ok);
+    // 同代女团、年份接近
+    pickFrom(all.filter(function (x) { return x.g.gen === ans.g.gen && near(x, 2); }), GUESS_N - 1, picks, ok);
+    pickFrom(all.slice(), GUESS_N - 1, picks, ok);
+    return { m: 't', a: ans.key, o: shuffle([ans.key].concat(picks.slice(0, GUESS_N - 1).map(function (x) { return x.key; }))) };
+  }
+  function groupQ(all, ans) {
+    var low = ans.t.toLowerCase();
+    var bad = {}; all.forEach(function (x) { if (x.t.toLowerCase() === low) bad[x.g.id] = 1; });
+    var gs = C.GROUPS.filter(function (g) { return !bad[g.id]; });
+    var picks = [];
+    function ok(g) { if (picks.indexOf(g) >= 0) return false; return true; }
+    // 同代、而且那一年前后也在活动的团最难分
+    var active = {}; all.forEach(function (x) { if (Math.abs(x.y - ans.y) <= 2) active[x.g.id] = 1; });
+    pickFrom(gs.filter(function (g) { return g.gen === ans.g.gen && active[g.id]; }), 3, picks, ok);
+    pickFrom(gs.filter(function (g) { return active[g.id]; }), GUESS_N - 1, picks, ok);
+    pickFrom(gs.filter(function (g) { return Math.abs(g.gen - ans.g.gen) <= 1; }), GUESS_N - 1, picks, ok);
+    pickFrom(gs.slice(), GUESS_N - 1, picks, ok);
+    return { m: 'g', a: ans.key, o: shuffle([ans.g.id].concat(picks.slice(0, GUESS_N - 1).map(function (g) { return g.id; }))) };
+  }
+  function yearQ(all, ans) {
+    var start = ans.y - Math.floor(Math.random() * GUESS_N);
+    var maxY = 2026, minY = 2006;
+    if (start + GUESS_N - 1 > maxY) start = maxY - GUESS_N + 1;
+    if (start < minY) start = minY;
+    var o = []; for (var y = start; y < start + GUESS_N; y++) o.push(y);
+    return { m: 'y', a: ans.key, o: o };
+  }
+  function newQuestion() {
+    var all = songs(), r = Math.random();
+    var ans = all[Math.floor(Math.random() * all.length)];
+    var q = r < 0.55 ? titleQ(all, ans) : r < 0.8 ? groupQ(all, ans) : yearQ(all, ans);
+    q.h = 0; q.x = []; q.done = '';
+    return q;
+  }
+  function optVal(q) { var ans = find(q.a); return !ans ? '' : q.m === 'g' ? ans.g.id : q.m === 'y' ? String(ans.y) : ans.key; }
+  function optText(q, v) {
+    if (q.m === 'g') { var g = C.GROUPS.filter(function (x) { return x.id === v; })[0]; return g ? g.name : v; }
+    if (q.m === 'y') return v + ' 年';
+    var sg = find(v); return sg ? sg.t : v;
+  }
+  function tagText(ans) { return ans.tags.split('').map(function (t) { return TAG[t].e + TAG[t].n; }).join(' '); }
+  function hintList(q, ans) {
+    if (q.m === 'g') return [
+      ['🏷️ 风格', tagText(ans)],
+      ['👥 人数', ans.g.members.length + ' 人（' + C.GEN_NAMES[ans.g.gen] + '）'],
+      ['✂️ 排除', '去掉两个错误选项']
+    ];
+    if (q.m === 'y') {
+      var sib = songs().filter(function (x) { return x.g.id === ans.g.id && x.key !== ans.key; })
+        .sort(function (a, b) { return Math.abs(a.y - ans.y) - Math.abs(b.y - ans.y); })[0];
+      return [
+        ['🏷️ 风格', tagText(ans)],
+        ['🎵 参照', sib ? '同团的《' + sib.t + '》是 ' + sib.y + ' 年' : '这个团的作品不多，没有参照'],
+        ['✂️ 排除', '去掉两个错误选项']
+      ];
+    }
+    return [
+      ['👥 哪一代', C.GEN_NAMES[ans.g.gen] + '女团，' + ans.g.members.length + ' 人'],
+      ['🔠 团名', '团名首字母「' + initial(ans.g.name) + '」'],
+      ['✂️ 排除', '去掉两个错误选项']
+    ];
+  }
+  function baseClues(q, ans) {
+    if (q.m === 'g') return [['❓ 题目', '《' + ans.t + '》是哪个团的歌？'], ['📅 年份', ans.y + ' 年']];
+    if (q.m === 'y') return [['❓ 题目', ans.g.name + '《' + ans.t + '》是哪一年发的？']];
+    return [['❓ 题目', '猜猜是哪首歌'], ['📅 年份', ans.y + ' 年'], ['🏷️ 风格', tagText(ans)]];
+  }
+  var MODE_NAME = { t: '猜歌名', g: '猜原唱', y: '猜年份' };
   function renderGuess(box, rerender) {
     var s = S(), g = s.guess;
     if (g.day !== C.today()) { g.day = C.today(); g.n = 0; g.ok = 0; g.q = null; }
     var p = el('div', 'panel');
     p.appendChild(el('h2', '', '猜歌'));
-    p.appendChild(el('p', '', '根据线索猜歌名（不出歌词）。每天 ' + GUESS_DAILY + ' 题，猜对一题 ◆' + GUESS_GEM + '。题目来自唱片架里的全部歌曲，没解锁的也会出。'));
-    U.stat(p, [['今天', g.n + ' / ' + GUESS_DAILY], ['今天猜对', g.ok], ['累计猜对', s.gOk || 0]]);
+    p.appendChild(el('p', '', '三种题型随机出：猜歌名 / 猜原唱 / 猜年份，每题 ' + GUESS_N + ' 个选项。每天 ' + GUESS_DAILY + ' 题。不用提示猜对 ◆' + GUESS_REW[0] + '，每多看一个提示奖励就少一些（' + GUESS_REW.join(' → ') + '）。'));
+    U.stat(p, [['今天', g.n + ' / ' + GUESS_DAILY], ['今天猜对', g.ok], ['累计猜对', s.gOk || 0], ['不看提示猜对', s.gPure || 0]]);
     box.appendChild(p);
     if (g.n >= GUESS_DAILY && !(g.q && g.q.done)) { box.appendChild(el('p', 'hint', '今天的题目答完了，明天再来！')); return; }
-    if (!g.q) { g.q = newQuestion(); C.save(); }
+    if (!g.q || !g.q.m) { g.q = newQuestion(); C.save(); }
     var q = g.q, ans = find(q.a);
     if (!ans) { g.q = null; rerender(); return; }
+    if (!q.x) q.x = [];
+    var right = optVal(q);
     var p2 = el('div', 'panel mu-quiz');
-    p2.appendChild(el('h3', '', '第 ' + (g.n + (q.done ? 0 : 1)) + ' 题'));
+    var hd = el('h3', '', '第 ' + (g.n + (q.done ? 0 : 1)) + ' 题 ');
+    hd.appendChild(el('span', 'mu-mode', MODE_NAME[q.m]));
+    p2.appendChild(hd);
     var hints = el('div', 'mu-hints');
-    hints.appendChild(el('span', '', '📅 ' + ans.y + ' 年'));
-    hints.appendChild(el('span', '', '🏷️ ' + ans.tags.split('').map(function (t) { return TAG[t].e + TAG[t].n; }).join(' ')));
-    hints.appendChild(el('span', '', '👥 ' + C.GEN_NAMES[ans.g.gen] + '女团，团名首字母「' + ans.g.name.replace(/^[^A-Za-z0-9一-龥]+/, '').charAt(0).toUpperCase() + '」，' + ans.g.members.length + ' 人'));
-    hints.appendChild(el('span', '', '🔤 歌名 ' + ans.t.replace(/[^A-Za-z0-9]/g, '').length + ' 个字母 / 数字，首字母「' + ans.t.charAt(0).toUpperCase() + '」'));
+    baseClues(q, ans).forEach(function (c) { hints.appendChild(el('span', '', c[0] + '：' + c[1])); });
+    var hl = hintList(q, ans);
+    for (var i = 0; i < q.h; i++) if (hl[i][0].indexOf('排除') < 0) hints.appendChild(el('span', 'mu-paid', hl[i][0] + '：' + hl[i][1]));
     p2.appendChild(hints);
+    if (!q.done && q.h < hl.length) {
+      var hb = el('button', 'btn small mu-hintbtn', '💡 看提示：' + hl[q.h][0].replace(/^\S+\s/, '') + '（奖励 ◆' + GUESS_REW[q.h] + ' → ◆' + GUESS_REW[q.h + 1] + '）');
+      hb.onclick = function () {
+        if (hl[q.h][0].indexOf('排除') >= 0) {
+          var wrong = q.o.filter(function (v) { return String(v) !== right && q.x.indexOf(String(v)) < 0; });
+          shuffle(wrong).slice(0, 2).forEach(function (v) { q.x.push(String(v)); });
+        }
+        q.h++; C.save(); rerender();
+      };
+      p2.appendChild(hb);
+    }
     var opts = el('div', 'mu-opts');
-    q.o.forEach(function (k) {
-      var sg = find(k); if (!sg) return;
+    q.o.forEach(function (v) {
+      v = String(v);
       var cls = 'btn mu-opt';
-      if (q.done) cls += k === q.a ? ' right' : (k === q.done ? ' wrong' : '');
-      var b = el('button', cls, sg.t);
-      b.disabled = !!q.done;
+      if (q.done) cls += v === right ? ' right' : (v === q.done ? ' wrong' : '');
+      if (q.x.indexOf(v) >= 0) cls += ' out';
+      var b = el('button', cls, optText(q, v));
+      b.disabled = !!q.done || q.x.indexOf(v) >= 0;
       b.onclick = function () {
-        q.done = k; g.n++;
-        if (k === q.a) { g.ok++; s.gOk = (s.gOk || 0) + 1; U.addGems(GUESS_GEM); C.toast('答对了！◆' + GUESS_GEM); if (window.Sound) Sound.play('win'); }
-        else { C.toast('答错啦，答案是《' + ans.t + '》'); if (window.Sound) Sound.play('lose'); }
+        q.done = v; g.n++;
+        var rew = GUESS_REW[Math.min(q.h, GUESS_REW.length - 1)];
+        if (v === right) {
+          g.ok++; s.gOk = (s.gOk || 0) + 1; if (!q.h) s.gPure = (s.gPure || 0) + 1;
+          U.addGems(rew); C.toast('答对了！◆' + rew); if (window.Sound) Sound.play('win');
+        } else { C.toast('答错啦，答案是「' + optText(q, right) + '」'); if (window.Sound) Sound.play('lose'); }
         C.save(); C.refreshHUD();
-        if (window.Meta) Meta.event('guess', { ok: k === q.a });
+        if (window.Meta) Meta.event('guess', { ok: v === right, hints: q.h, mode: q.m });
         rerender();
       };
       opts.appendChild(b);
@@ -9396,6 +9501,7 @@ window.SONGS = {
     }
     box.appendChild(p2);
   }
+  function guessAnswerText() { var q = S().guess.q; return q ? optText(q, optVal(q)) : ''; }
 
   // ───── 年度歌单 ─────
   var listScope = 'year';
@@ -9492,11 +9598,12 @@ window.SONGS = {
     Meta.ACH.push({ id: 'coverS', name: '神仙舞台', desc: '翻唱拿到一次 S 评价', reward: 300, test: function (s) { return !!(s.music && s.music.covers && s.music.covers.some(function (c) { return c.grade === 'S'; })); } });
     Meta.ACH.push({ id: 'orig1', name: '创作型偶像', desc: '发表 1 首原创歌', reward: 150, test: function (s) { return !!(s.music && s.music.orig && s.music.orig.length); } });
     Meta.ACH.push({ id: 'guess10', name: '行走的曲库', desc: '猜歌累计猜对 10 首', reward: 200, cur: function (s) { return (s.music && s.music.gOk) || 0; }, max: 10 });
+    Meta.ACH.push({ id: 'guessPure', name: '金耳朵', desc: '不看任何提示猜对 20 题', reward: 300, cur: function (s) { return (s.music && s.music.gPure) || 0; }, max: 20 });
     Meta.ACH.push({ id: 'collab1', name: '梦幻联动', desc: '完成 1 次合作舞台', reward: 150, cur: function (s) { return (s.music && s.music.colN) || 0; }, max: 1 });
   }
 
   window.Music = {
-    renderShelf: renderShelf, renderCover: renderCover, renderOrig: renderOrig, renderCollab: renderCollab, renderGuess: renderGuess, renderList: renderList,
+    renderShelf: renderShelf, renderCover: renderCover, renderOrig: renderOrig, renderCollab: renderCollab, renderGuess: renderGuess, guessAnswerText: guessAnswerText, _newQ: newQuestion, renderList: renderList,
     songs: songs, find: find, perform: perform, parts: parts, autoAssign: autoAssign, finalW: finalW,
     takeNext: takeNext, mainTitle: mainTitle, collabFor: collabFor, ARR: ARR, TAG: TAG,
     _setCur: function (k, a) { curKey = k; curArr = a || 'orig'; curAssign = null; lastRes = null; }
