@@ -1281,6 +1281,10 @@ body[data-season="stars"] { background-color: #e6dcc8; }
 .mu-plist li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .mu-plist li b { font-family: var(--hand); font-size: 16px; }
 
+/* v8.1.1 修复：抽卡时「← 划开卡包 →」提示左右晃动会超出屏幕几像素，导致底部横向滚动条一闪一闪 */
+.stage { overflow-x: hidden; }
+.orb-wrap { overflow: hidden; }
+
 </style>
 </head>
 <body>
